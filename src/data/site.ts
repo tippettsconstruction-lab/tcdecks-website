@@ -96,7 +96,7 @@ export const services = [
   {
     slug: 'porches-railings',
     name: 'Porches & Railings',
-    short: 'Front porches, stairs, and Fortress steel, glass or cable railing.',
+    short: 'Front porches, stairs, and Fortress steel, glass, cable or vinyl railing.',
   },
   {
     slug: 'deck-replacement',
