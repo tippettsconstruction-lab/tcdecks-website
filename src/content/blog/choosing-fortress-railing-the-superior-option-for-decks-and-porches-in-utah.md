@@ -43,9 +43,9 @@ Not every railing should be see-through. Utah subdivisions often put backyards c
 
 On the [Highland hot tub deck](/project-showcase#highland-english-walnut-hideaway), black HideAway screens close in the sides of a timber-frame pavilion. On the [Sundance cabin deck](/project-showcase#sundance-cabin-english-walnut), they screen a sauna and hot tub area.
 
-## Composite and vinyl railing
+## Composite railing
 
-Composite railing, like the Trex railing on the [Lindon deck](/project-showcase#lindon-trex-pebble-grey), matches the warmth of composite decking and comes in white, black and wood tones. Posts can be wrapped to match the fascia, and under-rail lights tuck into the top rail. Vinyl railing works well on traditional porches, like our [back porch with storage](/project-showcase#back-porch-storage).
+Composite railing, like the Trex railing on the [Lindon deck](/project-showcase#lindon-trex-pebble-grey), matches the warmth of composite decking and comes in white, black and wood tones. Posts can be wrapped to match the fascia, and under-rail lights tuck into the top rail.
 
 ## Porches need good railing too
 
@@ -60,7 +60,7 @@ Most decks more than 30 inches off the ground need guards along open sides, and 
 - **Big view?** Glass or cable.
 - **Strong, modern and low maintenance?** Fortress FE26 in Black Sand.
 - **Need privacy or wind block?** TimberTech HideAway screens.
-- **Traditional or matched look?** Composite or vinyl.
+- **Traditional or matched look?** Composite railing that matches your decking.
 
 Many decks combine more than one, like glass on the view side and privacy screens on the side facing the neighbor. Browse more in our [railing ideas guide](/design-ideas/railings).
 

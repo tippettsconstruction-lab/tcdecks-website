@@ -75,8 +75,8 @@ export const ideaPages: IdeaPage[] = [
     gallery: ["/images/ideas/gray-composite-deck-mountain-view-railing", "/images/ideas/white-and-black-deck-railing-corner", "/images/ideas/white-vinyl-railing-wide-stairs", "/images/ideas/white-railing-front-deck", "/images/ideas/deck-bench-black-railing"],
     name: 'Railings',
     title: 'Deck Railing Ideas: Aluminum, Glass & Cable | TC Decks',
-    description: 'Deck railing options: Fortress FE26 aluminum, frameless glass, cable, horizontal rod, Wild Hog mesh, privacy railing, drink rails and gates.',
-    intro: 'Railing is one of the most visible parts of a deck. Our go-to is Fortress FE26 aluminum in Black Sand, a sleek, strong, low-maintenance rail that suits almost any home. When you want something different, these are the options we install.',
+    description: 'Deck railing options: Fortress FE26 steel, frameless glass, cable, horizontal rod, Wild Hog mesh, privacy railing, drink rails and gates.',
+    intro: 'Railing is one of the most visible parts of a deck. Our go-to is Fortress FE26 steel in Black Sand, a sleek, strong, low-maintenance rail that suits almost any home. When you want something different, these are the options we install.',
     features: [
       { name: 'Our go-to: Fortress FE26 in Black Sand', image: '/images/ideas/black-aluminum-deck-railing', text: 'Powder-coated aluminum with slim balusters and a textured black finish. Strong, rust-resistant and never needs painting.' },
       { name: 'Drink rail', text: 'A wide top cap on the railing gives you a place to set drinks and plates, and turns the edge of the deck into a bar-height counter.' },
