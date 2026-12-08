@@ -5,6 +5,11 @@ http://www.utahdeckbuilders.com/*  https://www.tcdecksutah.com/:splat  301!
 https://www.utahdeckbuilders.com/*  https://www.tcdecksutah.com/:splat  301!
 https://brilliant-heliotrope-ee7437.netlify.app/*  https://www.tcdecksutah.com/:splat  301!
 
+# Short Google review link for cards, texts and truck decals (302 so it can change)
+/review   https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+/reviews  https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+/Review   https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+
 # Old site pages
 /sitemap.xml  /sitemap-0.xml  200
 /home/highland  /service-areas/highland  301
