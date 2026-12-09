@@ -1,54 +1,550 @@
 ---
+// Deck pricing guide. Kept at its original URL because it already ranks; /pricing and /deck-pricing 301 here.
+// Every TC Decks number comes from src/data/pricing.ts (derived from the owner's own proposals).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faqs from '../components/Faqs.astro';
+import Photo from '../components/Photo.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import QuoteFormSlim from '../components/QuoteFormSlim.astro';
+import YouTubeVideo from '../components/YouTubeVideo.astro';
 import { business } from '../data/site';
+import { videos } from '../data/videos';
 import { faqSchema, breadcrumbSchema } from '../lib/schema';
+import {
+  basis, typicalProject, mostProjects, smallestProject, costTable, estimator, ownTrend, examples,
+  woodRefinishPerSqFt, woodRefinishSource, costVsValue, costVsValueNational2025, costVsValueSource, fmtRange,
+} from '../data/pricing';
 
-// Kept at its old URL because it already ranks; deliberately has no prices (owner's choice).
-const factors = [
-  { name: 'Size and shape', detail: 'Square footage is the biggest driver. Angles, curves and multiple levels add framing and labor.' },
-  { name: 'Height off the ground', detail: 'Taller decks need longer posts, more bracing, bigger footings and longer stairs.' },
-  { name: 'Decking material', detail: 'Pressure-treated wood costs least up front. Composite and PVC cost more to install but skip the staining and sealing.' },
-  { name: 'Railing', detail: 'Railing is a big line item. Composite, Fortress steel, cable and glass each land at a different price, and a view-friendly style usually costs more.' },
-  { name: 'Stairs and landings', detail: 'Each step and landing adds materials and labor, especially on second-story decks.' },
-  { name: 'Add-ons', detail: 'Pergolas, lighting, built-in benches, under-deck drainage and hot tub framing.' },
-  { name: 'Removing an old deck', detail: 'Demolition and haul-away, plus patching the siding where the old deck was attached.' },
-  { name: 'Site conditions', detail: 'Slopes and tight access affect the final number.' },
-];
-const faqs = [
-  { q: 'Do you charge for estimates?', a: 'No. Estimates are free over the phone. If your project is a good fit, we follow up with a site visit to measure and finalize the quote.' },
-  { q: 'Is composite worth the extra cost?', a: 'For most Utah homeowners planning to stay more than a few years, yes. Composite avoids the recurring cost and work of staining and sealing and holds up better to sun and snow.' },
-  { q: 'How can I keep my deck project on budget?', a: 'Simple rectangular shapes, a lower height, a good-better-best composite line that fits your budget, and adding features like lighting later are all ways to save. We are happy to show you options at the estimate.' },
-  { q: 'What warranty comes with my deck?', a: 'Every deck includes a 7-year workmanship warranty, plus the manufacturer warranty on your decking and railing.' },
-];
 const path = '/how-much-does-a-deck-cost-in-utah';
+const wisetack = 'https://wisetack.us/#/97z1eyt/prequalify';
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const row = (item: string) => costTable.find((r) => r.item.startsWith(item))!;
+const std = row('New TimberTech deck');
+const better = row('Upgrade to TimberTech Harvest');
+const best = row('Upgrade to TimberTech Legacy');
+const steel = row('Fortress Evolution steel');
+const groups: { id: (typeof costTable)[number]['group']; title: string }[] = [
+  { id: 'deck', title: 'The deck itself (installed, per square foot of deck)' },
+  { id: 'upgrade', title: 'Upgrades' },
+  { id: 'addon', title: 'Add-ons' },
+  { id: 'cover', title: 'Shade, covers and outdoor living' },
+];
+
+const priceUp = [
+  { name: 'Height', detail: 'A second-story deck needs taller posts, bracing and long stair runs. In our proposals, elevated decks ran about $70 to $100 per square foot versus $50 to $70 for a low deck.' },
+  { name: 'Premium boards', detail: `TimberTech Legacy and Vintage have richer color blends and thicker caps. Upgrading to them added ${fmtRange(best.range, best.unit)}.` },
+  { name: 'Specialty railing', detail: 'Cable and frameless glass keep the view open, and decks with them came in around $80 to $95 per square foot.' },
+  { name: 'Steel framing', detail: `Fortress Evolution steel won't rot, warp or twist. It added ${fmtRange(steel.range, steel.unit)} over wood framing.` },
+  { name: 'Roofs and covers', detail: 'A solid roof matched to the house is close to building a small addition: posts, beams, roofing, soffit and gutters.' },
+  { name: 'Complex shapes', detail: 'Angles, curves, multiple levels, inlays and picture-frame borders add cutting time and waste.' },
+  { name: 'Hard sites', detail: 'Steep slopes, tight side yards and no equipment access mean more hand work.' },
+  { name: 'Small decks', detail: 'Setup, footings and stairs cost about the same on a small deck as a big one, so the price per square foot is higher.' },
+];
+const priceDown = [
+  { name: 'Simple shape', detail: 'A rectangle uses full-length boards with little waste and the fastest framing.' },
+  { name: 'Lower height', detail: 'A deck close to the ground needs shorter posts, fewer stairs and often no railing at all.' },
+  { name: 'Good-line boards', detail: 'TimberTech\'s Prime+, Premier and Terrain lines look great and are what our base prices include.' },
+  { name: 'Standard railing', detail: 'Fortress FE26 aluminum is strong, low-maintenance and included in our standard price.' },
+  { name: 'Larger decks', detail: 'Fixed costs spread over more square feet, so larger decks cost less per foot.' },
+  { name: 'Adding features later', detail: 'Plan the wiring and structure now, then add lighting, a cover or a privacy wall in a later season.' },
+];
+const tiers = [
+  { tier: 'Good', add: 'Included', boards: 'TimberTech Prime+, Premier, Terrain, Terrain+', who: 'A durable, low-maintenance deck at the best price per foot. Most of our decks start here.' },
+  { tier: 'Better', add: `+${fmtRange(better.range, ' / sq ft')}`, boards: 'TimberTech Harvest, Harvest+, Landmark, Reserve', who: 'Richer color variation and more texture. A popular step up.' },
+  { tier: 'Best', add: `+${fmtRange(best.range, ' / sq ft')}`, boards: 'TimberTech Legacy, Vintage', who: 'Premium textures and color depth for showpiece decks.' },
+];
+const hidden = [
+  { name: 'Removing the old deck', detail: 'Demolition and haul-away are part of most of our rebuild quotes. When a quote lists them separately, they ran $500 to $2,500.' },
+  { name: 'What\'s behind the old ledger', detail: 'Water damage to siding or the rim board often shows up only once the old deck comes off. Ask how a quote handles it.' },
+  { name: 'Electrical', detail: 'Lighting, hot tubs and covered-deck fans or heaters need power. Ask whether a quote includes that work.' },
+  { name: 'Drainage under the deck', detail: 'For a dry patio under a second-story deck, under-deck drainage ($3,000 to $8,300 in our proposals) has to be planned from the start.' },
+  { name: 'Finishing the underside', detail: 'Skirting, post wraps and soffit make a deck look finished but are often left out of a low bid.' },
+  { name: 'HOA approval', detail: 'Many Utah County neighborhoods require HOA sign-off on color and design. Build in time for it.' },
+  { name: 'Change orders', detail: 'Adding stairs, lighting or a cover after framing starts costs more than planning it at the beginning.' },
+  { name: 'Wood upkeep', detail: 'A wood deck\'s real cost includes sanding, staining and sealing every few years (see the lifetime chart below).' },
+];
+
+// --- Historical trend chart (Cost vs. Value, Salt Lake City) ---
+const hc = { w: 640, h: 300, l: 56, r: 12, t: 16, b: 36 };
+const hMax = 30000;
+const hy = (v: number) => hc.t + (hc.h - hc.t - hc.b) * (1 - v / hMax);
+const groupW = (hc.w - hc.l - hc.r) / costVsValue.length;
+const barW = 26;
+const hTicks = [0, 10000, 20000, 30000];
+const latest = costVsValue[costVsValue.length - 1];
+const prior = costVsValue[costVsValue.length - 2];
+
+// --- Our own price trend chart ---
+const oc = { w: 640, h: 240, l: 56, r: 12, t: 24, b: 52 };
+const oMax = 80;
+const oy = (v: number) => oc.t + (oc.h - oc.t - oc.b) * (1 - v / oMax);
+const oGroup = (oc.w - oc.l - oc.r) / ownTrend.length;
+const oBar = 44;
+const oTicks = [0, 20, 40, 60, 80];
+
+// --- Lifetime cost chart: 16 x 20 ft deck over 25 years ---
+const lifeArea = 320;
+const lifeYears = 25;
+const refinishEvery = 3;
+const refinishCost = ((woodRefinishPerSqFt.low + woodRefinishPerSqFt.high) / 2) * lifeArea;
+const lifePoints = Array.from({ length: lifeYears + 1 }, (_, yr) => ({
+  yr,
+  wood: latest.wood + refinishCost * Math.floor(yr / refinishEvery),
+  composite: latest.composite,
+}));
+const lc = { w: 640, h: 300, l: 56, r: 150, t: 16, b: 36 };
+const lMax = 30000;
+const lx = (yr: number) => lc.l + ((lc.w - lc.l - lc.r) * yr) / lifeYears;
+const ly = (v: number) => lc.t + (lc.h - lc.t - lc.b) * (1 - v / lMax);
+const lTicks = [0, 10000, 20000, 30000];
+const line = (key: 'wood' | 'composite') => lifePoints.map((p, i) => `${i ? 'L' : 'M'}${lx(p.yr).toFixed(1)},${ly(p[key]).toFixed(1)}`).join(' ');
+const crossover = lifePoints.find((p) => p.wood >= p.composite)?.yr;
+
+const faqs = [
+  { q: 'How much does a new deck cost in Utah?', a: `In ${basis.proposals} TC Decks proposals for new decks and tear-out rebuilds written from ${basis.from} to ${basis.to}, the middle half came in between ${fmtRange(typicalProject)}, and 8 in 10 fell between ${fmtRange(mostProjects)}. Covers and pergolas are extra.` },
+  { q: 'How much does a composite deck cost per square foot?', a: `A new TimberTech deck with Fortress railing and stairs ran ${fmtRange(std.range, ' per square foot')} installed in our proposals. Low decks without railing ran $50 to $70, and elevated or second-story decks $70 to $100.` },
+  { q: 'Why do deck quotes vary so much between companies?', a: 'Quotes cover different things. One may include tear-out, joist tape, footings, railing, stairs and a warranty while another leaves them out. Compare the decking line, framing, railing, stairs, what\'s included and the warranty, not only the total.' },
+  { q: 'Is steel framing worth the extra cost?', a: `If you plan to keep the deck for decades, often yes. Fortress Evolution steel added ${fmtRange(steel.range, ' per square foot')} in our proposals, and it does not rot, warp or twist, so the frame lasts as long as the composite boards on top of it.` },
+  { q: 'Does a deck pay for itself when I sell?', a: `Usually not fully. The Cost vs. Value report showed a Salt Lake City composite deck addition recouping ${latest.compositeRecouped}% of its cost at resale in ${latest.year}, and that number swings a lot from year to year. Build a deck because you will use it.` },
+  { q: 'Can I finance a deck?', a: 'Yes. We offer financing through Wisetack for projects up to $65,000. Checking your options takes a few minutes and does not affect your credit score.' },
+  { q: 'Do you charge for estimates?', a: 'No. Estimates are free over the phone. If your project is a good fit, we follow up with a site visit to measure and finalize the quote.' },
+  { q: 'Is there a discount for paying cash?', a: 'Yes. Our proposals include a 2% discount for paying in cash.' },
+  { q: 'What warranty comes with my deck?', a: 'Every deck includes our 7-year workmanship warranty. As a certified pro installer for TimberTech, Trex, Deckorators and Fortress, we can also offer manufacturer warranty coverage on materials and labor.' },
+  { q: 'How long is a quote good for?', a: 'Our written proposals are good for 30 days, because material prices change through the year.' },
+];
+
+const jump = [
+  ['#cost-table', 'Cost table'], ['#examples', 'Examples'], ['#factors', 'What moves the price'], ['#levels', 'Good, better, best'],
+  ['#cheap-vs-expensive', 'Cheap vs. expensive'], ['#hidden-costs', 'Hidden costs'], ['#lifetime', 'Lifetime cost'], ['#trends', 'Price trends'],
+  ['#worth-it', 'Is it worth it?'], ['#financing', 'Financing'], ['#faq', 'FAQ'], ['#estimator', 'Estimator'],
+];
 ---
 <Base
-  title="How Much Does a Deck Cost in Utah? | TC Decks"
-  description="What drives the cost of a new deck in Utah County: size, height, materials, railing, stairs and add-ons. Get a free, no-obligation estimate from TC Decks."
-  schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Deck Costs', path }])]}
+  title="What a Deck Costs in Utah: Real Prices | TC Decks"
+  description={`Real Utah deck prices from ${basis.proposals} TC Decks proposals: cost per sq ft, upgrades, covers, hidden costs, financing and a quick estimator.`}
+  schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Deck Pricing', path }])]}
 >
-  <PageHero eyebrow="Planning your budget" title="How much does a deck cost in Utah?" lead="Every deck is different, so the honest answer is: it depends on a handful of choices. Here's what moves the price, and how to get an exact number for free." crumbs={[{ name: 'Deck Costs', path }]}>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
-      <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
-    </div>
-  </PageHero>
-  <section class="section">
-    <div class="wrap prose">
-      <h2>What affects the cost of a deck</h2>
-      <div class="grid grid-2">
-        {factors.map((f) => <div class="card"><h3>{f.name}</h3><p>{f.detail}</p></div>)}
+  <PageHero eyebrow="Pricing transparency" title="What a deck actually costs in Utah" crumbs={[{ name: 'Deck Pricing', path }]}>
+    <div class="hero-grid">
+      <div>
+        <p class="basis small">Real prices from {basis.proposals} TC Decks proposals written {basis.from} to {basis.to}.</p>
+        <p class="lead">Based on {basis.proposals} new-deck and tear-out-and-rebuild proposals we wrote between {basis.from} and {basis.to}, <strong>most decks came in between {fmtRange(typicalProject)}</strong>, and a standard TimberTech deck with Fortress railing and stairs ran <strong>{fmtRange(std.range, ' per square foot')}</strong> installed. Your price depends on size, height, materials and your yard.</p>
+        <p>A lot of contractors won't talk about price until you've sat through a sales pitch. We think you should know the ballpark first. Below are the numbers, what moves them, and a quick estimator.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#estimator">Estimate My Deck</a>
+          <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+        </div>
       </div>
+      <QuoteFormSlim />
+    </div>
+    <nav class="jump" aria-label="On this page">
+      {jump.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+  </PageHero>
 
-      <h2>Wood vs. composite over time</h2>
-      <p>Wood is cheaper to build, but in Utah's sun and snow it needs sanding, staining and sealing every few years. Composite costs more on day one and then needs little more than washing. Read more in <a href="/blog/wood-vs-composite-performance-in-utahs-weather">wood vs. composite in Utah's weather</a>.</p>
+  <section class="section" id="cost-table">
+    <div class="wrap">
+      <h2>Deck costs at a glance</h2>
+      <div class="grid grid-3 headline">
+        <div class="card stat"><span class="small">Most projects (middle half)</span><strong>{fmtRange(typicalProject)}</strong></div>
+        <div class="card stat"><span class="small">8 in 10 projects</span><strong>{fmtRange(mostProjects)}</strong></div>
+        <div class="card stat"><span class="small">Small decks and landings</span><strong>{fmtRange(smallestProject)}</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table class="cost">
+          <thead><tr><th scope="col">Item</th><th scope="col">Typical cost</th><th scope="col">What affects the price</th></tr></thead>
+          {groups.map((g) => (
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="3">{g.title}</th></tr>
+              {costTable.filter((r) => r.group === g.id).map((r) => (
+                <tr><td>{r.item}</td><td class="num">{fmtRange(r.range, r.unit)}</td><td>{r.affects}</td></tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="small note">Installed prices from our own proposals, {basis.from} to {basis.to}, including materials, labor, cleanup and our 7-year workmanship warranty. Deck prices include footings (usually American Ground Screw), pressure-treated framing with G-Tape, TimberTech Good-line boards with hidden fasteners, Fortress FE26 railing and stairs. Ranges show what most proposals came in at, not the extremes. Updated {basis.updated}.</p>
+    </div>
+  </section>
 
-      <h2>Get an exact number</h2>
-      <p>The fastest way to know what your deck will cost is a free phone estimate. Tell us the size, height and materials you have in mind and we'll give you a ballpark. If it's a good fit, we'll come measure and finalize the quote. <a href="/contact">Request an estimate</a> or call <a href={business.phoneHref}>{business.phone}</a>.</p>
+  <section class="section alt" id="examples">
+    <div class="wrap">
+      <h2>Real decks and what projects like them cost</h2>
+      <p class="lead">Each range is what our proposals for similar decks have run, not the homeowner's price.</p>
+      <div class="grid grid-3">
+        {examples.map((e) => (
+          <article class="card example">
+            <Photo src={e.photo} alt={e.alt} sizes="grid-3" />
+            <h3>{e.title}</h3>
+            <p class="price">{fmtRange(e.range)}</p>
+            <p class="small">{e.spec}</p>
+            <a class="more" href={e.href}>See the project</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <Faqs faqs={faqs} />
+  <section class="section" id="factors">
+    <div class="wrap">
+      <h2>What drives the price of a deck</h2>
+      <div class="grid grid-2">
+        <div>
+          <h3 class="col-head up">Pushes the price up</h3>
+          {priceUp.map((f) => <div class="factor"><strong>{f.name}.</strong> {f.detail}</div>)}
+        </div>
+        <div>
+          <h3 class="col-head down">Brings the price down</h3>
+          {priceDown.map((f) => <div class="factor"><strong>{f.name}.</strong> {f.detail}</div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="levels">
+    <div class="wrap">
+      <h2>Good, better, best: how deck packages work</h2>
+      <div class="prose">
+        <p>Most deck builders and manufacturers sort decking into levels. With TimberTech, the levels differ in the protective cap, color depth, texture and warranty, not in whether the deck will hold up. All three get the same framing, footings, hidden fasteners and railing from us. When you compare quotes, make sure both companies are quoting the same level.</p>
+      </div>
+      <div class="grid grid-3">
+        {tiers.map((t) => (
+          <div class="card tier">
+            <p class="eyebrow">{t.tier}</p>
+            <p class="price">{t.add}</p>
+            <p><strong>Boards:</strong> {t.boards}</p>
+            <p class="small">{t.who}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small">Any level can sit on <a href="/steel-deck-framing">Fortress steel framing</a> or rot-proof <a href="/oc-lumber">OC Lumber</a> framing, which we recommend for pool and hot tub decks.</p>
+    </div>
+  </section>
+
+  <section class="section" id="cheap-vs-expensive">
+    <div class="wrap">
+      <h2>Why some deck companies cost more and others cost less</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>What makes some companies expensive</h3>
+          <ul class="check-list">
+            <li>Licensed and insured crews, not day labor</li>
+            <li>Manufacturer certifications that unlock extra warranty coverage</li>
+            <li>Joist tape, engineered footings and rated hardware on every deck</li>
+            <li>Design help, 3D renderings and someone managing the job</li>
+            <li>A written workmanship warranty they can stand behind</li>
+            <li>Sometimes just brand and overhead. Ask what you are getting.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What makes some companies cheap</h3>
+          <ul class="check-list cheap">
+            <li>No license or liability insurance, so the risk lands on you</li>
+            <li>Skipping joist protection and flashing you can't see once it's built</li>
+            <li>Undersized footings and framing</li>
+            <li>A low bid that leaves out tear-out, stairs or railing, then change orders</li>
+            <li>No warranty, or a company that won't be around to honor one</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prose">
+        <p>Where we fit: we are not the cheapest bid in Utah County and we don't try to be. We are a licensed (Utah #{business.license}) family company that has built decks since {business.founded}, a TimberTech Platinum Pro and a certified installer for Trex, Deckorators and Fortress. Our proposals list what is included, with upgrade prices spelled out, so you can compare line by line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="hidden-costs">
+    <div class="wrap">
+      <h2>Hidden costs to ask about</h2>
+      <div class="grid grid-2">
+        {hidden.map((h) => <div class="card"><h3>{h.name}</h3><p>{h.detail}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lifetime">
+    <div class="wrap">
+      <h2>Lifetime cost vs. day-one price</h2>
+      <div class="prose">
+        <p>A wood deck costs less to build, but the gap closes over time. Wood in Utah's high-altitude sun and freeze-thaw cycles needs sanding, staining and sealing about every {refinishEvery} years, while composite needs a wash. This chart follows a 16 x 20 ft deck for {lifeYears} years, starting from the {latest.year} Salt Lake City build costs in the Cost vs. Value report. Honestly, on cost alone the two end up close after about 25 years. The bigger difference is your time: no sanding, staining or splinters, and boards that won't rot or split.</p>
+      </div>
+      <figure class="chart">
+        <svg viewBox={`0 0 ${lc.w} ${lc.h}`} role="img" aria-labelledby="life-title">
+          <title id="life-title">Total cost of a 16 x 20 ft wood deck vs. composite deck over {lifeYears} years</title>
+          {lTicks.map((t) => <g><line class="grid-line" x1={lc.l} x2={lc.w - lc.r} y1={ly(t)} y2={ly(t)} /><text class="tick" x={lc.l - 8} y={ly(t) + 4} text-anchor="end">{t ? `$${t / 1000}k` : '$0'}</text></g>)}
+          {[0, 5, 10, 15, 20, 25].map((yr) => <text class="tick" x={lx(yr)} y={lc.h - 12} text-anchor="middle">{`Year ${yr}`}</text>)}
+          <path d={line('composite')} class="ln composite" />
+          <path d={line('wood')} class="ln wood" />
+          {lifePoints.filter((p) => p.yr % refinishEvery === 0 && p.yr).map((p) => <circle class="pt wood" cx={lx(p.yr)} cy={ly(p.wood)} r="4"><title>{`Year ${p.yr}: wood ${usd(p.wood)}, composite ${usd(p.composite)}`}</title></circle>)}
+          <text class="end-label" x={lx(lifeYears) + 8} y={ly(lifePoints[lifeYears].wood) - 2}>Wood {usd(lifePoints[lifeYears].wood)}</text>
+          <text class="end-label" x={lx(lifeYears) + 8} y={ly(latest.composite) + 16}>Composite {usd(latest.composite)}</text>
+        </svg>
+        <figcaption class="small">
+          <span class="key"><i class="sw composite"></i>Composite</span><span class="key"><i class="sw wood"></i>Wood</span>
+          Build cost: <a href={costVsValueSource} target="_blank" rel="noopener">Cost vs. Value {latest.year}, Salt Lake City</a>. Wood upkeep: professional staining at {fmtRange(woodRefinishPerSqFt, ' / sq ft')} (<a href={woodRefinishSource} target="_blank" rel="noopener">Angi</a>) every {refinishEvery} years. Board replacement on wood is not included.
+          {crossover !== undefined && ` Wood passes composite in total cost around year ${crossover}.`}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section alt" id="trends">
+    <div class="wrap">
+      <h2>How deck prices have changed</h2>
+      <div class="prose">
+        <p>Deck prices in Utah jumped after 2020, when lumber and labor costs hit record highs, and have stayed near that higher level since. The industry's Cost vs. Value report prices the same 16 x 20 ft deck addition every year. In Salt Lake City, the composite version went from {usd(costVsValue[0].composite)} in {costVsValue[0].year} to {usd(latest.composite)} in {latest.year}, about {Math.round((latest.composite / costVsValue[0].composite - 1) * 100)}% higher.</p>
+      </div>
+      <figure class="chart">
+        <svg viewBox={`0 0 ${hc.w} ${hc.h}`} role="img" aria-labelledby="trend-title">
+          <title id="trend-title">Cost of a 16 x 20 ft deck addition in Salt Lake City by year, wood vs. composite</title>
+          {hTicks.map((t) => <g><line class="grid-line" x1={hc.l} x2={hc.w - hc.r} y1={hy(t)} y2={hy(t)} /><text class="tick" x={hc.l - 8} y={hy(t) + 4} text-anchor="end">{t ? `$${t / 1000}k` : '$0'}</text></g>)}
+          {costVsValue.map((d, i) => {
+            const cx = hc.l + groupW * i + groupW / 2;
+            return (
+              <g>
+                <rect class="bar wood" x={cx - barW - 1} y={hy(d.wood)} width={barW} height={hy(0) - hy(d.wood)} rx="4"><title>{`${d.year} wood: ${usd(d.wood)}`}</title></rect>
+                <rect class="bar composite" x={cx + 1} y={hy(d.composite)} width={barW} height={hy(0) - hy(d.composite)} rx="4"><title>{`${d.year} composite: ${usd(d.composite)}`}</title></rect>
+                {i === costVsValue.length - 1 && <><text class="val" x={cx + barW / 2 + 1} y={hy(d.composite) - 6} text-anchor="middle">{`$${(d.composite / 1000).toFixed(1)}k`}</text></>}
+                <text class="tick" x={cx} y={hc.h - 12} text-anchor="middle">{d.year}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption class="small">
+          <span class="key"><i class="sw composite"></i>Composite</span><span class="key"><i class="sw wood"></i>Wood</span>
+          Source: <a href={costVsValueSource} target="_blank" rel="noopener">Remodeling / JLC Cost vs. Value report, Salt Lake City</a>. 2021 and 2022 city data not shown. Industry averages, not TC Decks prices.
+        </figcaption>
+        <details class="data">
+          <summary>Show the numbers</summary>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Year</th><th scope="col">Wood deck</th><th scope="col">Composite deck</th><th scope="col">Composite cost recouped at resale</th></tr></thead>
+              <tbody>{costVsValue.map((d) => <tr><td>{d.year}</td><td>{usd(d.wood)}</td><td>{usd(d.composite)}</td><td>{d.compositeRecouped}%</td></tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      </figure>
+
+      <div class="prose"><h3>Our own prices</h3><p>Our median price for a standard TimberTech deck with Fortress railing has climbed more slowly, from about ${ownTrend[0].perSqFt} per square foot in {ownTrend[0].year} to about ${ownTrend[ownTrend.length - 1].perSqFt} in {ownTrend[ownTrend.length - 1].year}. That is roughly 13% over four years.</p></div>
+      <figure class="chart">
+        <svg viewBox={`0 0 ${oc.w} ${oc.h}`} role="img" aria-labelledby="own-title">
+          <title id="own-title">TC Decks median price per square foot for a standard TimberTech deck, {ownTrend[0].year} to {ownTrend[ownTrend.length - 1].year}</title>
+          {oTicks.map((t) => <g><line class="grid-line" x1={oc.l} x2={oc.w - oc.r} y1={oy(t)} y2={oy(t)} /><text class="tick" x={oc.l - 8} y={oy(t) + 4} text-anchor="end">{`$${t}`}</text></g>)}
+          {ownTrend.map((d, i) => {
+            const cx = oc.l + oGroup * i + oGroup / 2;
+            return (
+              <g>
+                <rect class="bar composite" x={cx - oBar / 2} y={oy(d.perSqFt)} width={oBar} height={oy(0) - oy(d.perSqFt)} rx="4"><title>{`${d.year}: $${d.perSqFt} per sq ft (median of ${d.quotes} proposals)`}</title></rect>
+                <text class="val" x={cx} y={oy(d.perSqFt) - 6} text-anchor="middle">{`$${d.perSqFt}`}</text>
+                <text class="tick" x={cx} y={oc.h - 28} text-anchor="middle">{d.year}</text>
+                <text class="tick" x={cx} y={oc.h - 12} text-anchor="middle">{`${d.quotes} proposals`}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption class="small">Median installed price per square foot in TC Decks proposals for new TimberTech decks with Fortress railing. Fewer proposals were in our files for 2023 and 2024, so treat those years as rough.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="wrap prose">
+      <h2>See where the money goes</h2>
+      <p>This Lehi tear-out and rebuild shows every stage behind a deck price: demolition, footings, framing, TimberTech decking with hidden fasteners, Fortress railing and lighting.</p>
+      <YouTubeVideo video={videos.lehiRebuild} />
+      <!-- PRICING VIDEO: add Levi's pricing video here once it's on YouTube (add it to src/data/videos.ts). -->
+    </div>
+  </section>
+
+  <section class="section alt" id="worth-it">
+    <div class="wrap prose">
+      <h2>Is a new deck really worth it?</h2>
+      <p>Honestly, it depends on why you want one.</p>
+      <h3>If you are building to raise your sale price</h3>
+      <p>A deck rarely pays for itself at resale. In the Cost vs. Value report, a Salt Lake City composite deck addition recouped {latest.compositeRecouped}% of its cost in {latest.year} and {prior.compositeRecouped}% in {prior.year}, against {costVsValueNational2025.compositeRecouped}% nationally. Wood recouped a little more ({latest.woodRecouped}% in Salt Lake City) because it costs less to build. If you are selling within a year or two, a big deck is probably not the best use of the money.</p>
+      <h3>If you are building to use it</h3>
+      <p>This is where a deck earns its cost: summer dinners, a hot tub, a covered spot out of the afternoon sun, a safe place for kids to play. If you will be in the home five years or more, a composite deck you never have to stain gives you most of the value without the upkeep.</p>
+      <h3>When to wait</h3>
+      <p>If the budget would only stretch to a deck you'd want to replace in a few years, it is often better to save, finance, or build a smaller deck now that you can add onto later.</p>
+    </div>
+  </section>
+
+  <section class="section" id="financing">
+    <div class="wrap">
+      <div class="card finance">
+        <div>
+          <h2>Financing is part of the plan</h2>
+          <p>Most homeowners pay for a deck over time, the way they pay for a car. We offer financing through Wisetack for projects up to $65,000. Checking your options takes a few minutes and doesn't affect your credit score, so you can know your monthly payment before you pick a design level.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={wisetack} target="_blank" rel="noopener">Check financing options</a>
+          <a class="btn btn-ghost" href="/financing">How financing works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap prose"><Faqs faqs={faqs} heading="Deck pricing questions" /></div>
+  </section>
+
+  <section class="section" id="estimator">
+    <div class="wrap">
+      <h2>Deck cost estimator</h2>
+      <p class="lead">Get a ballpark range in under a minute, built from the same numbers as the table above. It is a starting point, not a quote.</p>
+      <div class="est">
+        <form class="card est-form" id="est" onsubmit="return false">
+          <div class="row2">
+            <label>Width along the house (ft)<input type="number" name="w" value="20" min="4" max="100" inputmode="decimal" /></label>
+            <label>Depth out from the house (ft)<input type="number" name="d" value="16" min="4" max="60" inputmode="decimal" /></label>
+          </div>
+          <label>Type of deck<select name="base">{estimator.base.map((o, i) => <option value={o.id} selected={i === 1}>{o.label}</option>)}</select></label>
+          <label>Decking<select name="boards">{estimator.boards.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
+          <label>Framing<select name="framing">{estimator.framing.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
+          <label>Railing<select name="railing">{estimator.railing.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
+          <div class="row2">
+            <label>Cover<select name="cover">{estimator.covers.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
+            <label>Covered area (sq ft)<input type="number" name="coverArea" value="200" min="0" max="2000" inputmode="decimal" /></label>
+          </div>
+          <div class="row2">
+            <label>Extra stair sets<input type="number" name="extraStairs" value="0" min="0" max="4" /></label>
+            <label class="inline"><input type="checkbox" name="lighting" /> Add a lighting package</label>
+          </div>
+        </form>
+        <div class="card est-result" aria-live="polite">
+          <p class="small">Estimated range</p>
+          <p class="est-total" id="est-total">–</p>
+          <ul class="small" id="est-lines"></ul>
+          <p class="small">Includes footings, framing, hidden fasteners, one set of stairs, cleanup and our 7-year workmanship warranty. Final price depends on your site and design.</p>
+          <a class="btn btn-primary" href="#send">Send this to TC Decks</a>
+          <p class="small"><a href={wisetack} target="_blank" rel="noopener">See monthly payment options</a></p>
+        </div>
+      </div>
+      <script type="application/json" id="est-data" set:html={JSON.stringify(estimator)} />
+
+      <div class="send" id="send">
+        <h2>Get your exact price</h2>
+        <p>Send your details and we'll call you for a free phone estimate. Your estimator choices are sent along with the form.</p>
+        <QuoteForm />
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .hero-grid { display: grid; gap: 28px; margin-top: 0.6rem; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.6fr 1fr; align-items: start; } }
+  .basis { font-style: italic; margin-bottom: 0.6rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 1.6rem; font-size: 0.9rem; }
+  .jump a { color: var(--ink-soft); }
+  .headline { margin: 0 0 1.5rem; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat strong { font-size: 1.8rem; line-height: 1.1; }
+  .cost td.num { white-space: nowrap; font-weight: 700; }
+  .cost tr.group th { background: var(--surface); color: var(--ink); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cost td:last-child { color: var(--ink-soft); font-size: 0.95rem; }
+  .note { margin-top: 10px; }
+  @media (max-width: 700px) {
+    .cost thead { display: none; }
+    .cost, .cost tbody, .cost tr, .cost td, .cost th { display: block; width: 100%; }
+    .cost tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .cost td { border: 0; padding: 2px 0; }
+    .cost tr.group { padding: 0; }
+    .cost tr.group th { padding: 10px 14px; }
+  }
+  .example h3 { margin-top: 14px; }
+  .price { font-size: 1.25rem; font-weight: 800; margin: 0.2rem 0 0.4rem; }
+  .col-head { padding-bottom: 6px; border-bottom: 3px solid var(--dark); }
+  .col-head.up { border-color: var(--accent); }
+  .factor { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tier .eyebrow { margin: 0; }
+  .check-list.cheap li::before { content: '✕'; color: var(--accent); }
+  .chart { margin: 1.5rem 0 2rem; max-width: 760px; }
+  .chart svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .grid-line { stroke: #e6e8eb; stroke-width: 1; }
+  .tick { font-size: 12px; fill: var(--ink-soft); }
+  .val, .end-label { font-size: 12px; font-weight: 700; fill: var(--ink); }
+  .bar.composite { fill: #d0121b; }
+  .bar.wood { fill: #2f6f9f; }
+  .ln { fill: none; stroke-width: 2.5; }
+  .ln.composite { stroke: #d0121b; }
+  .ln.wood { stroke: #2f6f9f; }
+  .pt.wood { fill: #2f6f9f; stroke: #fff; stroke-width: 2; }
+  .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; font-weight: 600; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sw.composite { background: #d0121b; }
+  .sw.wood { background: #2f6f9f; }
+  figcaption { margin-top: 8px; }
+  .data { margin-top: 10px; }
+  .data summary { cursor: pointer; font-weight: 600; }
+  .finance { display: grid; gap: 12px; border-left: 6px solid var(--accent); }
+  @media (min-width: 900px) { .finance { grid-template-columns: 2fr 1fr; align-items: center; } }
+  .est { display: grid; gap: 20px; margin-top: 1rem; }
+  @media (min-width: 900px) { .est { grid-template-columns: 3fr 2fr; align-items: start; } .est-result { position: sticky; top: 90px; } }
+  .est > * { min-width: 0; }
+  .est-form label { display: flex; flex-direction: column; margin-bottom: 14px; min-width: 0; }
+  .est-form select, .est-form input[type=number] { width: 100%; max-width: 100%; }
+  .est-form label.inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 600; margin-top: 1.6rem; }
+  .row2 { display: grid; gap: 0 14px; }
+  @media (min-width: 540px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .est-total { font-size: 2.1rem; font-weight: 800; margin: 0; }
+  #est-lines { padding-left: 1.1rem; }
+  .send { margin-top: 48px; max-width: 46rem; }
+</style>
+
+<script>
+  type R = { low: number; high: number };
+  type Opt = { id: string; label: string; r: R };
+  type Data = { base: Opt[]; boards: Opt[]; framing: Opt[]; railing: Opt[]; covers: Opt[]; extraStairs: R; lighting: R };
+  const el = document.getElementById('est-data');
+  const form = document.getElementById('est') as HTMLFormElement | null;
+  if (el && form) {
+    const data = JSON.parse(el.textContent || '{}') as Data;
+    const total = document.getElementById('est-total')!;
+    const list = document.getElementById('est-lines')!;
+    const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+    const pick = (opts: Opt[], id: string) => opts.find((o) => o.id === id) ?? opts[0];
+    let summary = '';
+
+    const calc = () => {
+      const f = new FormData(form);
+      const num = (k: string, min: number) => Math.max(min, Number(f.get(k)) || 0);
+      const w = num('w', 1), d = num('d', 1), stairs = num('extraStairs', 0), coverArea = num('coverArea', 0);
+      const area = Math.round(w * d);
+      const base = pick(data.base, String(f.get('base')));
+      const boards = pick(data.boards, String(f.get('boards')));
+      const frame = pick(data.framing, String(f.get('framing')));
+      const rail = pick(data.railing, String(f.get('railing')));
+      const cover = pick(data.covers, String(f.get('cover')));
+      const parts: [string, R, number][] = [
+        [`${area} sq ft, ${base.label.toLowerCase()}`, base.r, area],
+        [boards.label, boards.r, area],
+        [`${frame.label} framing`, frame.r, area],
+        [`${rail.label} railing`, rail.r, base.id === 'low' ? 0 : area],
+        [`${cover.label} over ${coverArea} sq ft`, cover.r, cover.id === 'none' ? 0 : coverArea],
+        [`${stairs} extra stair set${stairs === 1 ? '' : 's'}`, data.extraStairs, stairs],
+      ];
+      if (f.get('lighting')) parts.push(['Lighting package', data.lighting, 1]);
+      const used = parts.filter(([, r, q], i) => q > 0 && (i === 0 || r.high > 0));
+      const low = used.reduce((s, [, r, q]) => s + r.low * q, 0);
+      const high = used.reduce((s, [, r, q]) => s + r.high * q, 0);
+      const lo = Math.floor(low / 500) * 500, hi = Math.ceil(high / 500) * 500;
+      total.textContent = `${usd(lo)}–${usd(hi)}`;
+      list.innerHTML = '';
+      used.forEach(([label]) => { const li = document.createElement('li'); li.textContent = label; list.append(li); });
+      summary = `Pricing estimator: ${usd(lo)}–${usd(hi)} for ${used.map(([l]) => l).join('; ')}`;
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+
+    // Copy the estimator result into whichever estimate form is sent, so we see it with the request.
+    document.querySelectorAll<HTMLFormElement>('form[name="estimate"]').forEach((qf) => {
+      qf.addEventListener('submit', () => {
+        const design = qf.elements.namedItem('design') as HTMLInputElement | null;
+        if (design && !design.value) design.value = summary;
+      }, true);
+    });
+  }
+</script>
