@@ -23,7 +23,7 @@ If you wait until the first warm weekend in April to call, you're getting in lin
 
 ### We're not rushed
 
-In winter we aren't juggling a dozen spring deadlines. That means more time with you on the design, more flexibility on start dates, and a crew that can take the time each detail deserves. A deck is a big investment, and it's better built at a steady pace than squeezed between other jobs.
+In winter we aren't juggling a dozen spring deadlines. That means more time with you on the design, more flexibility on start dates, and time to give each detail deserves. A deck is a big investment, and it's better built at a steady pace than squeezed between other jobs.
 
 ### Your deck is ready when you want to use it
 

@@ -37,7 +37,7 @@ JV Custom Decks has been building since 1999 and also has well over 100 Google r
 
 ## TC Decks (Saratoga Springs)
 
-That's us. We've been building since 2005, and the owner, Levi Tippetts, is on every job. We're a TimberTech Platinum Pro, a certified Pro Installer for Trex, Deckorators and Fortress, and part of the Owens Corning OC Lumber Pro Build Team. We offer a **7-year workmanship warranty**, build a lot of decks on [steel framing](/steel-deck-framing), and publish our [price ranges](/how-much-does-a-deck-cost-in-utah). We have fewer Google reviews than the two builders above, at a 4.9 rating; we're working on it.
+That's us. We've been building since 2005, and the owner, Levi Tippetts, is on every job. We're a TimberTech Platinum Pro, a certified Pro Installer for Trex, Deckorators and Fortress, and Levi was hand-selected for Owens Corning's OC Lumber Pro Build Team. We offer a **7-year workmanship warranty**, build a lot of decks on [steel framing](/steel-deck-framing), and publish our [price ranges](/how-much-does-a-deck-cost-in-utah). We have fewer Google reviews than the two builders above, at a 4.9 rating; we're working on it.
 
 **A great fit if:** you want TimberTech or steel framing, the owner on site, and a longer warranty. Not sure? Read [is TC Decks right for you?](/is-tc-decks-right-for-you)
 

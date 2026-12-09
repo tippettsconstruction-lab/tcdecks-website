@@ -32,7 +32,7 @@ For pool decks, I recommend **TimberTech Advanced PVC**. It's fully synthetic, s
 
 The frame is where pool decks really fail. Water runs through the board gaps all summer and soaks the joists underneath. Pool chemicals end up there, too.
 
-That's why OC Lumber is my first recommendation for pool deck framing. [OC Lumber](/oc-lumber) is Owens Corning's Glas-Powered Lumber, made with glass fiber instead of wood. There's no wood to rot and no steel to rust, which is exactly what you want in a frame that stays wet. TC Decks is on the OC Pro Build Team, so we're trained to install it.
+That's why OC Lumber is my first recommendation for pool deck framing. [OC Lumber](/oc-lumber) is Owens Corning's Glas-Powered Lumber, made with glass fiber instead of wood. There's no wood to rot and no steel to rust, which is exactly what you want in a frame that stays wet. I'm a member of Owens Corning's OC Pro Build Team, so I know how it's meant to be installed.
 
 **Steel** is a great frame for most decks, and we build many on [Fortress steel](/steel-deck-framing). Near pools, especially salt-water pools, a frame with no metal at all is the safer choice.
 

@@ -42,7 +42,7 @@ Steel framing makes the most sense for:
 - **Decks with a lot of water exposure,** like hot tub decks or decks under roof drip lines.
 - **Homeowners who plan to stay** and want the frame to last as long as the boards.
 
-We're also on the Owens Corning OC Pro Build Team, so we can build with Glas-Powered [OC Lumber](/oc-lumber), a composite building material that is wood-free, rust-free and rot-proof. It's another way to take rot out of the picture on parts of the build where wood would normally go.
+We also build with Glas-Powered [OC Lumber](/oc-lumber), a composite building material that is wood-free, rust-free and rot-proof (Levi is on Owens Corning's OC Pro Build Team). It's another way to take rot out of the picture on parts of the build where wood would normally go.
 
 Wood framing with G-Tape is still a solid, cost-effective choice for many decks, particularly low decks where the framing is easy to inspect. We'll walk you through both.
 

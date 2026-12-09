@@ -37,7 +37,7 @@ We build many of our decks on [Fortress Evolution steel framing](/steel-deck-fra
 
 Steel also lets us span farther with fewer posts, which opens up the space under second-story decks. That's a big deal on walkout basements where the area below becomes a patio.
 
-The trade-off is cost. Steel is the most expensive of the three, and it needs a crew trained to install it. We're a certified Fortress installer.
+The trade-off is cost. Steel is the most expensive of the three, and it needs an installer trained to install it. We're a certified Fortress installer.
 
 **Good fit for:** premium boards, tall and second-story decks, long-term homes and anyone who never wants to think about the frame again. More in [why we build on Fortress Evolution](/blog/steel-deck-framing-fortress-evolution).
 
@@ -47,7 +47,7 @@ OC Lumber from Owens Corning is the newest option. It's a composite building mat
 
 That makes it my first recommendation when someone is putting premium PVC boards down and wants the frame to keep up. It's especially strong around water, like [pool decks](/blog/best-decking-and-framing-for-pool-decks-in-utah) and hot tubs, where constant splash and chemicals are hard on both wood and metal.
 
-The honest downsides: it's newer, so fewer builders have experience with it, and it costs more than wood. TC Decks is on the OC Pro Build Team, so we're trained to install it. See our [OC Lumber page](/oc-lumber) or the [full OC Lumber write-up](/blog/oc-lumber-glas-powered-lumber-for-decks).
+The honest downsides: it's newer, so fewer builders have experience with it, and it costs more than wood. Levi is a member of Owens Corning's OC Pro Build Team and knows how it's meant to be installed. See our [OC Lumber page](/oc-lumber) or the [full OC Lumber write-up](/blog/oc-lumber-glas-powered-lumber-for-decks).
 
 **Good fit for:** premium PVC decks, wet areas, long-term homes and homeowners who want a rot-proof frame without metal.
 
