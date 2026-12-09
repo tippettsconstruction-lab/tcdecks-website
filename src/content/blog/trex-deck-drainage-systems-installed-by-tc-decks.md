@@ -22,7 +22,7 @@ Once the space under the deck stays dry, it becomes usable in ways a wet one isn
 - **Storage.** Bikes, lawn equipment and seasonal gear stay dry. Add skirting and doors, and it becomes a storage room. See our post on [under-deck storage](/blog/smart-storage-solutions-maximizing-your-space-with-under-deck-storage-in-saratoga-springs-ut).
 - **A finished ceiling.** With drainage in place, the underside can be finished with a soffit ceiling, recessed lights and a ceiling fan, so it feels like an outdoor room instead of the underside of a deck.
 
-The [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak) has a patio underneath with stairs down from the deck above, and the [Parade of Homes Tiger Wood deck](/project-showcase#parade-of-homes-tiger-wood) has a covered patio below a large second-story deck.
+The [Pleasant Grove foothills deck](/projects/pleasant-grove-foothills-french-white-oak) has a patio underneath with stairs down from the deck above, and the [Parade of Homes Tiger Wood deck](/projects/parade-of-homes-tiger-wood) has a covered patio below a large second-story deck.
 
 ## Snowmelt is the real test in Utah
 

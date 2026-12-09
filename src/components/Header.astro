@@ -1,14 +1,68 @@
 ---
 import { business, services } from '../data/site';
-const nav = [
-  { href: '/design-ideas', label: 'Design Guide' },
-  { href: '/deck-planner', label: 'Deck Planner' },
-  { href: '/project-showcase', label: 'Projects' },
-  { href: '/service-areas', label: 'Service Areas' },
-  { href: '/testimonials', label: 'Reviews' },
-  { href: '/financing', label: 'Financing' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
+const svc = (slug: string) => {
+  const s = services.find((x) => x.slug === slug);
+  return { href: `/${slug}`, label: s?.name ?? slug };
+};
+type Link = { href: string; label: string };
+type Menu = { label: string; columns: { heading?: string; links: Link[] }[]; mega?: boolean };
+const menus: Menu[] = [
+  {
+    label: 'Services',
+    mega: true,
+    columns: [
+      {
+        heading: 'Decks',
+        links: [
+          svc('custom-deck-design-construction'),
+          svc('composite-decks'),
+          svc('timbertech-decks'),
+          svc('trex-decks'),
+          { href: '/oc-lumber', label: 'OC Lumber Decks' },
+          svc('steel-deck-framing'),
+          svc('second-story-decks'),
+          svc('deck-replacement'),
+        ],
+      },
+      {
+        heading: 'Outdoor living',
+        links: [
+          svc('covered-decks'),
+          svc('pergolas'),
+          svc('hot-tub-decks'),
+          svc('pool-decks'),
+          svc('rooftop-decks'),
+        ],
+      },
+      {
+        heading: 'Features',
+        links: [svc('deck-railings'), svc('deck-lighting'), svc('porches-railings'), { href: '/design-ideas', label: 'All design ideas' }],
+      },
+    ],
+  },
+  {
+    label: 'Our Work',
+    columns: [{ links: [
+      { href: '/project-showcase', label: 'Projects' },
+      { href: '/design-ideas', label: 'Design Ideas' },
+      { href: '/design-guide', label: 'Free Design Guide' },
+      { href: '/deck-planner', label: 'Deck Planner' },
+      { href: '/testimonials', label: 'Reviews' },
+    ] }],
+  },
+  {
+    label: 'About',
+    columns: [{ links: [
+      { href: '/about', label: 'About Levi & TC Decks' },
+      { href: '/community', label: 'Family, Community & Press' },
+      { href: '/our-process', label: 'Our Process' },
+      { href: '/warranty', label: '7-Year Warranty' },
+      { href: '/certified-pro-installer', label: 'Certified Pro Installer' },
+      { href: '/how-much-does-a-deck-cost-in-utah', label: 'Deck Pricing Guide' },
+      { href: '/financing', label: 'Financing' },
+      { href: '/blog', label: 'Blog' },
+    ] }],
+  },
 ];
 ---
 <header class="site-header">
@@ -19,13 +73,20 @@ const nav = [
     <details class="menu">
       <summary aria-label="Menu">Menu</summary>
       <nav aria-label="Main">
-        <div class="dropdown">
-          <span class="dd-label">Services</span>
-          <ul>
-            {services.map((s) => <li><a href={`/${s.slug}`}>{s.name}</a></li>)}
-          </ul>
-        </div>
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        {menus.map((m) => (
+          <div class:list={['dropdown', { mega: m.mega }]}>
+            <span class="dd-label" tabindex="0">{m.label}</span>
+            <div class="panel">
+              {m.columns.map((c) => (
+                <div class="col">
+                  {c.heading && <span class="col-head">{c.heading}</span>}
+                  <ul>{c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <a href="/service-areas">Service Areas</a>
         <a class="btn btn-primary cta" href="/contact">Free Estimate</a>
       </nav>
     </details>
@@ -40,24 +101,30 @@ const nav = [
   .logo img { display: block; height: 40px; width: auto; }
   .phone { margin-left: auto; font-weight: 800; text-decoration: none; color: var(--silver); white-space: nowrap; }
   .menu { order: 3; }
-  .menu summary { list-style: none; color: #fff; border: 1px solid #555a60; border-radius: 8px; padding: 6px 12px; }
+  .menu summary { list-style: none; color: #fff; border: 1px solid #555a60; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu nav { position: absolute; left: 0; right: 0; top: 71px; background: var(--dark); border-bottom: 3px solid var(--accent); padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .menu nav { position: absolute; left: 0; right: 0; top: 71px; background: var(--dark); border-bottom: 3px solid var(--accent); padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 71px); overflow-y: auto; }
   nav a, .dd-label { text-decoration: none; color: #fff; font-weight: 600; white-space: nowrap; }
   nav a:hover { color: var(--silver); }
   nav a.cta { color: #fff; text-align: center; }
   .dd-label { font-weight: 700; color: var(--silver); font-size: 0.85rem; text-transform: uppercase; }
-  .dropdown ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
+  .panel { display: grid; gap: 10px; margin-top: 6px; }
+  .col-head { display: block; color: var(--silver); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 6px; }
+  .panel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 
   @media (min-width: 1180px) {
     .menu { order: 0; margin-left: auto; }
     .menu summary { display: none; }
-    .menu nav { position: static; flex-direction: row; align-items: center; gap: 18px; padding: 0; border: 0; }
+    .menu nav { position: static; flex-direction: row; align-items: center; gap: 22px; padding: 0; border: 0; max-height: none; overflow: visible; }
     .phone { margin-left: 8px; }
     .dropdown { position: relative; }
     .dd-label { color: #fff; text-transform: none; font-size: 1rem; font-weight: 600; cursor: default; }
-    .dropdown ul { display: none; position: absolute; top: 100%; left: -16px; background: var(--dark); border: 1px solid #33373b; border-top: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; min-width: 240px; box-shadow: var(--shadow); }
-    .dropdown:hover ul, .dropdown:focus-within ul { display: grid; }
+    .dd-label::after { content: ' ▾'; font-size: 0.75em; color: var(--silver); }
+    .panel { display: none; position: absolute; top: 100%; left: -16px; margin-top: 0; background: var(--dark); border: 1px solid #33373b; border-top: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; min-width: 240px; box-shadow: var(--shadow); }
+    .dropdown.mega .panel { grid-template-columns: repeat(3, minmax(190px, auto)); gap: 28px; }
+    .dropdown:hover .panel, .dropdown:focus-within .panel { display: grid; }
+    /* Hover bridge so the panel doesn't close while the pointer moves down to it. */
+    .dropdown::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
   }
 </style>
 

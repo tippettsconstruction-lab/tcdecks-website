@@ -24,6 +24,7 @@ const LABELS = {
   steps: 'Stairs / steps',
   material: 'Material or color',
   message: 'Description',
+  timeline: 'When they want to build',
   design: 'Deck Planner design',
   design_image: 'Deck Planner drawing',
   photo1: 'Photo 1',
@@ -35,11 +36,13 @@ const value = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' && 
 
 export const handler = async (event) => {
   const { payload } = JSON.parse(event.body || '{}');
-  if (payload?.form_name !== 'estimate') return { statusCode: 200, body: 'ignored' };
+  // 'estimate' is the quote form; 'design-guide' is the free design guide download (a lead to follow up).
+  const form = payload?.form_name;
+  if (form !== 'estimate' && form !== 'design-guide') return { statusCode: 200, body: 'ignored' };
 
   const data = payload.data ?? {};
   const { score, likelySpam, reasons } = scoreSubmission(data);
-  console.log(`estimate ${payload.id}: spam score ${score}`, reasons);
+  console.log(`${form} ${payload.id}: spam score ${score}`, reasons);
 
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
@@ -50,7 +53,8 @@ export const handler = async (event) => {
 
   const name = value(data.name) || 'Unknown';
   const city = value(data.city);
-  const subject = `${likelySpam ? '[Likely spam] ' : ''}Estimate request: ${name}${city ? `, ${city}` : ''}`;
+  const kind = form === 'design-guide' ? 'Design guide download' : 'Estimate request';
+  const subject = `${likelySpam ? '[Likely spam] ' : ''}${kind}: ${name}${city ? `, ${city}` : ''}`;
 
   const lines = Object.entries(LABELS)
     .map(([key, label]) => [label, value(data[key])])
@@ -64,7 +68,7 @@ export const handler = async (event) => {
     `Spam score: ${score}${likelySpam ? ' (likely spam)' : ''}`,
     ...reasons.map((r) => `  ${r}`),
     '',
-    'All submissions: https://app.netlify.com/ (Forms > estimate)',
+    `All submissions: https://app.netlify.com/ (Forms > ${form})`,
   ].join('\n');
 
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value(data.email)) ? value(data.email) : undefined;

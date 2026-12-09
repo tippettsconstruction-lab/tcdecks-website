@@ -1,0 +1,56 @@
+---
+import Service from '../layouts/Service.astro';
+import Photo from '../components/Photo.astro';
+
+const faqs = [
+  { q: 'What deck railing do you recommend?', a: 'Our default is Fortress FE26 steel railing in Black Sand. It is powder-coated, won’t rust and has slim balusters that keep the view open. For special spots we also build frameless glass, cable, horizontal rod, privacy screens and custom fabricated railing.' },
+  { q: 'Which railing keeps the view the most open?', a: 'Frameless glass is the most open, followed by cable and horizontal rod. On our Pleasant Grove foothills deck, IG frameless glass railing with an illuminated top edge keeps the whole valley in view.' },
+  { q: 'How do I get privacy on a deck?', a: 'TimberTech HideAway privacy screens, privacy railing panels and privacy walls block the neighbors’ view from a hot tub or seating area without closing in the whole deck.' },
+];
+---
+<Service
+  slug="deck-railings"
+  name="Deck Railings"
+  title="Deck Railing in Utah | Glass, Cable & Steel | TC Decks"
+  description="Fortress steel, frameless glass, cable, rod, privacy screens and custom railing, built with new decks across Utah County and Salt Lake County."
+  h1="Deck railings: steel, glass, cable and privacy"
+  lead="Railing is what you look through every time you sit on your deck. We design it with the deck, so it fits the view, the house and how you use the space, and install it to the manufacturer's specifications."
+  faqs={faqs}
+>
+  <h2>Fortress steel railing, our go-to</h2>
+  <p>Most of our decks get <strong>Fortress FE26 railing in Black Sand</strong>. It is powder-coated steel that won't rust, with slim balusters that disappear when you look out at the mountains. As a certified Fortress Pro Installer we can back it with manufacturer labor and material coverage. Read why in <a href="/blog/choosing-fortress-railing-the-superior-option-for-decks-and-porches-in-utah">choosing Fortress railing</a>.</p>
+
+  <Photo src="/images/projects/saratoga-springs-dark-cocoa/coconut-husk-decking-dark-cocoa-picture-frame" alt="Black Fortress railing on a two-tone TimberTech deck in Saratoga Springs" />
+
+  <h2>Railing styles we build</h2>
+  <ul class="check-list">
+    <li><strong>Frameless glass:</strong> IG glass railing for an uninterrupted view, with an illuminated top edge if you want it to glow at night.</li>
+    <li><strong>Cable railing:</strong> thin cables between black aluminum posts, like our Draper two-tone deck.</li>
+    <li><strong>Horizontal rod:</strong> a clean, modern look that works on stairs and long runs.</li>
+    <li><strong>Privacy screens:</strong> TimberTech HideAway screens and privacy panels around hot tubs and seating areas.</li>
+    <li><strong>Composite and vinyl railing:</strong> white posts with black balusters, or all white, to match the house trim.</li>
+    <li><strong>Hog wire and mesh panels:</strong> wood-framed wire panels for a rustic or cabin look.</li>
+    <li><strong>Custom fabricated:</strong> custom metal railing like our Parade of Homes deck or the geometric railing in Provo.</li>
+    <li><strong>Drink rails and gates:</strong> a wide top board to set a drink on, and gates at the top of the stairs for kids and pets.</li>
+  </ul>
+
+  <div class="grid grid-2">
+    <Photo sizes="grid-3" src="/images/projects/pleasant-grove-foothills-french-white-oak/illuminated-ig-glass-railing-blue-led" alt="IG illuminated glass railing glowing blue along the top edge at night" />
+    <Photo sizes="grid-3" src="/images/projects/draper-brownstone-slate-gray/slate-gray-deck-brownstone-picture-frame-cable-rail" alt="Black cable railing on a two-tone TimberTech deck in Draper" />
+    <Photo sizes="grid-3" src="/images/projects/highland-english-walnut-hideaway/timbertech-hideaway-privacy-screen-sunset" alt="TimberTech HideAway privacy screen panels against a sunset in Highland" />
+    <Photo sizes="grid-3" src="/images/projects/provo-decks/provo-pool-house-rooftop-deck-geometric-white-railing" alt="Custom geometric white railing on a rooftop deck in Provo" />
+  </div>
+
+  <h2>Stairs and lighting</h2>
+  <p>Stair railing has to look right on an angle and feel solid in your hand. We match it to the deck railing and often add lights to the posts, under the top rail and in every riser. See our <a href="/deck-lighting">deck lighting</a> options and <a href="/design-ideas/railings">railing design ideas</a>.</p>
+
+  <h2>Railing on our projects</h2>
+  <ul>
+    <li><a href="/projects/pleasant-grove-foothills-french-white-oak">Pleasant Grove foothills:</a> illuminated IG frameless glass.</li>
+    <li><a href="/projects/draper-brownstone-slate-gray">Draper:</a> black cable railing with a built-in bench.</li>
+    <li><a href="/projects/highland-english-walnut-hideaway">Highland:</a> TimberTech HideAway privacy screens around two hot tubs.</li>
+    <li><a href="/projects/south-jordan-fiber-optic-privacy">South Jordan:</a> black privacy railing panels with turquoise accent lights.</li>
+    <li><a href="/projects/provo-decks">Provo:</a> custom geometric white railing on a rooftop deck.</li>
+  </ul>
+  <p>Building a front porch too? See <a href="/porches-railings">porches and porch railing</a>. Ready to talk railing? <a href="/contact">Get a free estimate</a>.</p>
+</Service>

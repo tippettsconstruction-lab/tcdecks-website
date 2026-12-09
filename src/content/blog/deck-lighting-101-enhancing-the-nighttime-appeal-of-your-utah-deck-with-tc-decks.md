@@ -11,7 +11,7 @@ Summer evenings in Utah are the best part of the day to be outside. The heat bre
 
 The first lights we plan are on the stairs. A step you can't see is how people get hurt, especially on tall second-story stairs, which are common on Utah homes with walk-out basements. Small lights set into each stair riser light every tread without glare.
 
-On the [Sandy project](/project-showcase#sandy-weathered-teak), a switchback stair runs from a second-story TimberTech Weathered Teak deck down to the patio and fire pit. Every riser has a light, so the whole route is clear after dark and the stair looks like part of the design rather than an afterthought.
+On the [Sandy project](/projects/sandy-weathered-teak), a switchback stair runs from a second-story TimberTech Weathered Teak deck down to the patio and fire pit. Every riser has a light, so the whole route is clear after dark and the stair looks like part of the design rather than an afterthought.
 
 After stairs, mark changes in level, edges along open sides and the path to the door.
 
@@ -19,17 +19,17 @@ After stairs, mark changes in level, edges along open sides and the path to the 
 
 **Stair riser lights.** Set into the face of each riser. They're the most useful light on most decks.
 
-**Recessed in-deck lights.** Flush lights set into the deck boards. They mark edges, walkways and built-in benches. On the [Highland hot tub deck](/project-showcase#highland-english-walnut-hideaway) we ran recessed lights along every step and the boulder edge.
+**Recessed in-deck lights.** Flush lights set into the deck boards. They mark edges, walkways and built-in benches. On the [Highland hot tub deck](/projects/highland-english-walnut-hideaway) we ran recessed lights along every step and the boulder edge.
 
 **Post cap lights.** Built into the top of railing posts, they cast a soft glow across the deck surface.
 
-**Under-rail accent lights.** Small lights tucked under the top rail wash light down onto the boards without shining in anyone's eyes. The [Lindon deck](/project-showcase#lindon-trex-pebble-grey) uses them along a Trex railing.
+**Under-rail accent lights.** Small lights tucked under the top rail wash light down onto the boards without shining in anyone's eyes. The [Lindon deck](/projects/lindon-trex-pebble-grey) uses them along a Trex railing.
 
 **Overhead and string lights.** On a pergola or covered deck, recessed ceiling lights or bistro string lights give general light for dining and gatherings.
 
 ## Illuminated glass railing
 
-One of our favorite builds is the covered deck in the [Pleasant Grove foothills](/project-showcase#pleasant-grove-foothills-french-white-oak). It has TimberTech French White Oak decking and IG frameless glass railing. The glass keeps the view of Utah Valley wide open during the day, and at night the illuminated top edge of the railing glows along the whole perimeter. The stairs down to the patio are lit too, so the deck reads as one lit outline from the yard.
+One of our favorite builds is the covered deck in the [Pleasant Grove foothills](/projects/pleasant-grove-foothills-french-white-oak). It has TimberTech French White Oak decking and IG frameless glass railing. The glass keeps the view of Utah Valley wide open during the day, and at night the illuminated top edge of the railing glows along the whole perimeter. The stairs down to the patio are lit too, so the deck reads as one lit outline from the yard.
 
 Illuminated glass railing is a good choice when the view is the point of the deck and you don't want posts or light fixtures in the way.
 

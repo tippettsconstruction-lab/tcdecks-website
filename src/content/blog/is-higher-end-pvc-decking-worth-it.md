@@ -63,7 +63,7 @@ If any of those describe you, save the money. You'll still get a solid deck.
 
 When customers see all three tiers, about half pick the value option. The rest split roughly evenly: about 25% go mid-tier and 25% go luxury.
 
-The people who upgrade usually do it for the looks, followed by quality and longevity. Vintage Weathered Teak was one of our best sellers this year. It pairs well with brick, stucco, and siding, which covers most homes around here. You can see it on our [Sandy covered deck](/project-showcase#sandy-weathered-teak).
+The people who upgrade usually do it for the looks, followed by quality and longevity. Vintage Weathered Teak was one of our best sellers this year. It pairs well with brick, stucco, and siding, which covers most homes around here. You can see it on our [Sandy covered deck](/projects/sandy-weathered-teak).
 
 ## Does the warranty matter?
 

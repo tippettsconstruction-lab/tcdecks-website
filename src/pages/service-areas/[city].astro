@@ -7,6 +7,8 @@ import Reviews from '../../components/Reviews.astro';
 import Faqs from '../../components/Faqs.astro';
 import YouTubeVideo from '../../components/YouTubeVideo.astro';
 import { cityVideos } from '../../data/videos';
+import { projects } from '../../data/projects';
+import { projectDetails } from '../../data/projectDetails';
 import { cities, business, type City } from '../../data/site';
 import { faqSchema, breadcrumbSchema } from '../../lib/schema';
 
@@ -17,6 +19,12 @@ const { city } = Astro.props as { city: City };
 const path = `/service-areas/${city.slug}`;
 const county = city.county ?? 'Utah County';
 const nearby = cities.filter((c) => c.slug !== city.slug && (c.county ?? 'Utah County') === county);
+// Project pages from this city first, then from the same county, so every city page links to real work.
+const countyOf = (slug?: string) => cities.find((c) => c.slug === slug)?.county ?? 'Utah County';
+const withPages = projects.filter((p) => projectDetails[p.slug]?.citySlug);
+const here = withPages.filter((p) => projectDetails[p.slug].citySlug === city.slug);
+const near = withPages.filter((p) => projectDetails[p.slug].citySlug !== city.slug && countyOf(projectDetails[p.slug].citySlug) === county);
+const cityProjects = [...here, ...near].slice(0, 3);
 // Rotate through real TC Decks photos; cities with a confirmed local project use it.
 const cityPhotos = ['two-tone-deck-mountain-view', 'cascading-wrap-around-deck-stairs', 'covered-two-story-deck-white-columns', 'pergola-deck-view', 'large-second-story-composite-deck', 'hot-tub-surround-deck-lights', 'gable-roof-entry-deck-wide-stairs', 'wrap-around-stairs-lights-dusk', 'blue-gray-composite-deck-sunset', 'gray-composite-deck-black-railing'];
 const localPhotos: Record<string, { src: string; alt: string; project: string }> = {
@@ -62,9 +70,26 @@ const faqs = [
         <h2>Deck cost estimates in {city.name}</h2>
         <p>Most {city.name} decks we build run a similar range to the rest of {county}, with the final number driven by size, framing (wood, OC Lumber composite, or Fortress steel), and decking material. We'll walk your property, talk through what you want, and give you a straight estimate, with no obligation. See <a href="/how-much-does-a-deck-cost-in-utah">what a deck costs in Utah</a>, or <a href="/contact">request a free estimate</a>.</p>
       </div>
-      <div><Photo src={photoSrc} alt={photoAlt} eager />{local && <p class="small"><a href={`/project-showcase#${local.project}`}>See this {city.name} project</a></p>}</div>
+      <div><Photo src={photoSrc} alt={photoAlt} eager />{local && <p class="small"><a href={`/projects/${local.project}`}>See this {city.name} project</a></p>}</div>
     </div>
   </section>
+  {cityProjects.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <h2>{here.length > 0 ? `Decks we've built in ${city.name}` : `Decks we've built near ${city.name}`}</h2>
+        <div class="grid grid-3">
+          {cityProjects.map((p) => (
+            <a class="card city-proj" href={`/projects/${p.slug}`}>
+              {p.photos[0] && <Photo sizes="grid-3" src={p.photos[0].src} alt={p.photos[0].alt} />}
+              <span class="eyebrow">{projectDetails[p.slug].city}</span>
+              <strong>{projectDetails[p.slug].name}</strong>
+            </a>
+          ))}
+        </div>
+        <p style="margin-top:20px"><a href="/project-showcase">See all projects →</a></p>
+      </div>
+    </section>
+  )}
   {video && (
     <section class="section">
       <div class="wrap prose">
@@ -86,3 +111,4 @@ const faqs = [
     </div>
   </section>
 </Base>
+<style>.city-proj { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; } .city-proj .eyebrow { margin: 8px 0 0; }</style>

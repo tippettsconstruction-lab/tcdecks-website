@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { business } from '../../data/site';
+
+// The guide people get after the design-guide form. Not in the sitemap and noindex,
+// so it works as a lead magnet. Content mirrors the TC Decks customer Design & Selection Guide.
+const sections = [
+  {
+    title: 'Decking: good, better, best',
+    photo: { src: '/images/projects/highland-legacy-pecan-covered/timbertech-legacy-pecan-board-texture-closeup', alt: 'Close-up of TimberTech Legacy Pecan board texture' },
+    intro: 'TimberTech is the brand we recommend most, and we are a TimberTech Platinum Pro. We also build with Trex and Deckorators.',
+    items: [
+      ['Good', 'TimberTech Prime+, Premier, Terrain and Terrain+. Solid capped boards with clean, simple looks.'],
+      ['Better', 'TimberTech Harvest, Harvest+, Landmark and Reserve. Richer wood grain and more color options.'],
+      ['Best', 'TimberTech Legacy and Vintage. The most realistic hardwood looks and multi-tonal colors.'],
+      ['Fasteners', 'Cortex plugs or hidden fasteners, so you see boards, not screw heads.'],
+      ['Natural wood', 'If you want real wood, we finish it with Messmer’s UV Plus.'],
+    ],
+  },
+  {
+    title: 'What’s under the boards',
+    photo: { src: '/images/ideas/steel-frame-second-story-deck', alt: 'Steel deck framing under a second-story deck' },
+    intro: 'The frame decides how long your deck lasts. Choose this before colors.',
+    items: [
+      ['Fortress Evolution steel', 'Stays flat and straight, will not rot. Great for tall decks and long spans.'],
+      ['OC Lumber', 'Owens Corning Glas-Powered Lumber: no wood to rot, no steel to rust. Our pick around pools.'],
+      ['Wood with G-Tape', 'Joist tape keeps water off the tops of the joists, where wood rots first.'],
+      ['American Ground Screws', 'Footings that go in fast with less mess, and work in colder months.'],
+      ['Dry space below', 'Trex RainEscape drainage keeps the patio under a second-story deck dry.'],
+    ],
+  },
+  {
+    title: 'Railing',
+    photo: { src: '/images/projects/draper-brownstone-slate-gray/slate-gray-deck-brownstone-picture-frame-cable-rail', alt: 'Black cable railing on a two-tone TimberTech deck' },
+    intro: 'Our standard is Fortress FE26 steel railing in Black Sand. Specialty options:',
+    items: [
+      ['Frameless glass', 'IG glass for the most open view, with an optional illuminated top edge.'],
+      ['Cable and horizontal rod', 'Thin lines that keep the view and look modern.'],
+      ['Privacy', 'TimberTech HideAway screens, privacy panels and privacy walls.'],
+      ['Mesh and hog wire', 'Wild Hog mesh and wood-framed wire panels for a cabin look.'],
+      ['Extras', 'Drink rails, gates for kids and pets, and matching stair rail.'],
+    ],
+  },
+  {
+    title: 'Roofs and shade',
+    photo: { src: '/images/projects/highland-legacy-pecan-covered/covered-deck-vaulted-ceiling-stone-columns', alt: 'Vaulted covered deck ceiling with recessed lights' },
+    intro: 'Utah sun is strong in July and August. Shade makes a deck usable all summer.',
+    items: [
+      ['Covered decks', 'Wood-framed roofs tied into the house, open-soffit timber roofs, or timber with polycarbonate panels.'],
+      ['Louvered roofs', 'Sundance louvered roofs that open and close.'],
+      ['Pergolas', 'Natural wood or aluminum, from simple to timber-frame.'],
+      ['Shade sails and covers', 'SugarHouse shade sails and Evolution aluminum covers.'],
+      ['Finished soffits', 'A finished ceiling under the roof or under a second-story deck.'],
+    ],
+  },
+  {
+    title: 'Lighting',
+    photo: { src: '/images/projects/american-fork-second-story-lit-stairs/deck-stair-lights-night', alt: 'Deck stair riser lights at night' },
+    intro: 'Low-voltage LED lights from in-lite, planned in your 3D design and wired during the build.',
+    items: [
+      ['Stairs', 'Riser and step lights on every stair.'],
+      ['Railing', 'Post cap and under-rail lights.'],
+      ['Deck surface', 'Recessed lights along edges, benches and boulders.'],
+      ['Ceilings', 'Recessed lights or a fiber optic starry-sky ceiling.'],
+      ['Color', 'Bistro string lights and RGBW color-changing lights.'],
+    ],
+  },
+  {
+    title: 'Design details and add-ons',
+    photo: { src: '/images/projects/sundance-cabin-english-walnut/timbertech-waterfall-bench-english-walnut-lights', alt: 'Built-in waterfall bench in TimberTech English Walnut' },
+    intro: 'The details that make a deck look custom.',
+    items: [
+      ['Board layouts', 'Picture-frame borders, breaker boards, two-tone, mixed widths, inlays and curved boards.'],
+      ['Stairs', 'Cascading and wrap-around stairs.'],
+      ['Built-ins', 'Benches, planters, privacy walls and under-deck storage.'],
+      ['Water and fire', 'Hot tubs, cold plunges, saunas and fire pits.'],
+      ['Outdoor kitchens', 'Outdoor kitchens and bars, and Diamond Kote beam wrap for a finished look.'],
+    ],
+  },
+];
+
+const checklist = [
+  'How will you use the deck? (dining, lounging, hot tub, kids, entertaining)',
+  'Rough size you have in mind (for example 16 x 20 ft)',
+  'How high off the ground? (ground level, a few steps, second story)',
+  'Where should the stairs land?',
+  'How much sun does the spot get in the afternoon?',
+  'Do you want a roof, pergola or shade?',
+  'Railing style you like',
+  'Lighting you want',
+  'Anything coming out first? (old deck, patio, landscaping)',
+  'HOA rules or approvals to know about',
+  'When you would like to build',
+  'Photos of your yard and the back of your house',
+];
+---
+<Base title="Your TC Decks Design & Selection Guide" description="The TC Decks Design & Selection Guide for planning a new deck in Utah." noindex>
+  <section class="section guide">
+    <div class="wrap">
+      <div class="guide-head">
+        <img src="/images/brand/tc-decks-logo-stacked.webp" alt="TC Decks" width="120" height="87" />
+        <div>
+          <p class="eyebrow">Thanks for downloading</p>
+          <h1>TC Decks Design &amp; Selection Guide</h1>
+          <p class="lead">Use this to plan your deck, then call {business.phone} for a free estimate over the phone.</p>
+          <div class="btn-row no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print or Save as PDF</button>
+            <a class="btn btn-ghost dark" href="/contact">Get a Free Estimate</a>
+          </div>
+        </div>
+      </div>
+
+      {sections.map((s) => (
+        <article class="gsec">
+          <div class="gtext">
+            <h2>{s.title}</h2>
+            <p>{s.intro}</p>
+            <dl>
+              {s.items.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+            </dl>
+          </div>
+          <div class="gphoto"><Photo sizes="grid-3" src={s.photo.src} alt={s.photo.alt} /></div>
+        </article>
+      ))}
+
+      <article class="gsec checklist">
+        <div class="gtext">
+          <h2>Your planning checklist</h2>
+          <p>Jot down answers before you call. It makes your phone estimate faster and more accurate.</p>
+          <ol>{checklist.map((c) => <li>{c}<span class="line"></span></li>)}</ol>
+        </div>
+      </article>
+
+      <article class="gsec">
+        <div class="gtext">
+          <h2>Ready when you are</h2>
+          <p><strong>TC Decks (Tippetts Construction)</strong>, family-owned in {business.city} since {business.founded}. Utah Contractor License #{business.license}. TimberTech Platinum Pro, certified Pro Installer for Trex, Deckorators and Fortress, and OC Lumber Pro Build Team.</p>
+          <p>Every deck comes with a free phone estimate, a 3D design once booked and a 7-year workmanship warranty.</p>
+          <p><strong>Call {business.phone}</strong> or visit www.tcdecksutah.com/contact</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+<style>
+  .guide-head { display: flex; gap: 24px; align-items: center; margin-bottom: 32px; flex-wrap: wrap; }
+  .guide-head h1 { margin: 4px 0 8px; }
+  .btn.dark { color: var(--dark); border-color: var(--dark); }
+  .gsec { display: grid; gap: 24px; padding: 28px 0; border-top: 2px solid var(--line); break-inside: avoid; }
+  @media (min-width: 800px) { .gsec { grid-template-columns: 3fr 2fr; } .checklist { grid-template-columns: 1fr; } }
+  .gsec h2 { margin-top: 0; }
+  dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+  dt { font-weight: 800; }
+  dd { margin: 0; }
+  .checklist ol { display: grid; gap: 14px; padding-left: 1.2rem; }
+  .checklist .line { display: block; border-bottom: 1px solid #bbb; height: 22px; }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.cta-band), :global(.mobile-cta), :global(.skip), .no-print { display: none !important; }
+    .section { padding: 0; }
+    .gsec { page-break-inside: avoid; }
+  }
+</style>

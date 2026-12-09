@@ -43,7 +43,7 @@ Hot tubs need maintenance. The equipment panel has to stay reachable, and the co
 
 A hot tub in a Utah subdivision is often in full view of the neighbors, and an evening breeze off the mountains can cool things off fast. Privacy screens solve both.
 
-On the [Highland project](/project-showcase#highland-english-walnut-hideaway), two hot tubs sit on a TimberTech Vintage English Walnut deck under a rough-sawn timber-frame pavilion, with black TimberTech HideAway privacy screens along the sides. The [Sundance cabin deck](/project-showcase#sundance-cabin-english-walnut) holds a barrel sauna and a hot tub, with HideAway screens and a built-in waterfall bench.
+On the [Highland project](/projects/highland-english-walnut-hideaway), two hot tubs sit on a TimberTech Vintage English Walnut deck under a rough-sawn timber-frame pavilion, with black TimberTech HideAway privacy screens along the sides. The [Sundance cabin deck](/projects/sundance-cabin-english-walnut) holds a barrel sauna and a hot tub, with HideAway screens and a built-in waterfall bench.
 
 A pergola or covered roof adds shade in summer and keeps snow off the cover in winter. See [pergolas and covered patios](/pergolas).
 
@@ -53,7 +53,7 @@ Getting in and out of a hot tub at night, on wet steps, is where people slip. Lo
 
 ## Under a second-story deck
 
-Another popular setup is a hot tub on a patio under a second-story deck, like the [Pleasant Grove Trex deck](/project-showcase#pleasant-grove-trex-slide). The deck above becomes the roof. Adding Trex RainEscape drainage keeps water from dripping through the boards onto the tub area.
+Another popular setup is a hot tub on a patio under a second-story deck, like the [Pleasant Grove Trex deck](/projects/pleasant-grove-trex-slide). The deck above becomes the roof. Adding Trex RainEscape drainage keeps water from dripping through the boards onto the tub area.
 
 ## Plan it with the deck
 

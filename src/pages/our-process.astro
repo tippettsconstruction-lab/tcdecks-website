@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Faqs from '../components/Faqs.astro';
+import Reviews from '../components/Reviews.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const steps = [
+  { title: 'Call or send us your project', text: 'Call Levi or fill out the estimate form. Tell us about your house, the size and height of the deck you have in mind, and what you want on it: stairs, railing, a roof or pergola, lighting, a hot tub. Photos of your yard help a lot.' },
+  { title: 'Free estimate over the phone', text: 'From that conversation we can usually give you a ballpark price over the phone. It is a quick way to see whether the project fits your budget before anyone spends time on a site visit. If it doesn’t, we talk through what to change, like the decking line, railing or size.' },
+  { title: 'Site visit to measure', text: 'If the estimate works and the job is a good fit, we come out to measure. We look at the house wall, the slope and soil, sun exposure, access for equipment, any old deck that has to come out, and HOA rules. Then we finalize your quote.' },
+  { title: 'Book your build', text: 'Once the scope is settled, you book your spot on the schedule. If you want to spread out the cost, financing through Wisetack offers loans up to $65,000.' },
+  { title: 'See it in 3D', text: 'After you book, we create a 3D rendering of your deck on your home. You see the layout, stairs, railing, colors and lights before anything is built, and it is the easiest time to make changes. The rendering is handy for HOA approval too.' },
+  { title: 'Choose your materials', text: 'We walk you through decking colors, railing styles and lighting with our design guide, so every choice is made before construction starts.' },
+  { title: 'The build', text: 'Footings (often American Ground Screws), framing (Fortress steel, OC Lumber or wood with G-Tape), drainage if you want a dry patio below, decking installed to the manufacturer’s specifications, then stairs, railing and lights. Levi stays involved from start to finish.' },
+  { title: 'Walkthrough and warranty', text: 'We walk the finished deck with you, show you how to care for it and clean up. If anything isn’t right, we fix it. Your deck is covered by our 7-year workmanship warranty, on top of manufacturer coverage.' },
+];
+
+const faqs = [
+  { q: 'How long does it take to build a deck?', a: 'Most decks take one to three weeks of construction once we start, depending on size, height and features like roofs or lighting. We give you a schedule with your quote.' },
+  { q: 'Do you charge for estimates?', a: 'No. Estimates are free over the phone. Site visits to measure are for projects that are a good fit after the phone estimate.' },
+  { q: 'When do I get the 3D design?', a: 'Every booked project gets a 3D rendering of the deck on your home before construction, so you can finalize the layout, colors and details.' },
+  { q: 'Can you build in the fall and winter?', a: 'Yes. Ground screw footings let us keep working in colder months, and fall and winter are often the easiest time to get on the schedule.' },
+];
+---
+<Base
+  title="Our Deck Building Process | 8 Steps | TC Decks Utah"
+  description="How a deck gets built with TC Decks: free phone estimate, site visit, booking, 3D design, material selection, the build, final walkthrough and warranty."
+  schema={[breadcrumbSchema([{ name: 'Our Process', path: '/our-process' }]), faqSchema(faqs)]}
+>
+  <PageHero eyebrow="How it works" title="Our deck building process, step by step" lead="Most homeowners build a deck once or twice in their life. Here is exactly what happens with TC Decks, from your first call to the final walkthrough, so there are no surprises." crumbs={[{ name: 'Our Process', path: '/our-process' }]}>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact">Start with a Free Estimate</a>
+      <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-2 align-start">
+      <ol class="process">
+        {steps.map((s, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <div><h2>{s.title}</h2><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="side">
+        <figure><Photo src="/images/projects/covered-deck-roof/3d-rendering-covered-deck-4" alt="3D rendering of a covered second-story deck designed by TC Decks" /><figcaption class="small">Step 5: the 3D rendering</figcaption></figure>
+        <figure><Photo src="/images/projects/covered-deck-roof/covered-deck-roof-framing-1" alt="TC Decks crew framing a new roof over a second-story deck" /><figcaption class="small">Step 7: the build</figcaption></figure>
+        <figure><Photo src="/images/projects/covered-deck-roof/deck-roof-shingle-install-3" alt="TC Decks crew finishing a deck roof with mountain views" /><figcaption class="small">From rendering to finished roof: <a href="/projects/covered-deck-roof">see this project</a></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>What makes our process different</h2>
+      <ul class="check-list">
+        <li><strong>The owner is on your project.</strong> Levi Tippetts has run TC Decks since {business.founded} and stays involved from the first call to the walkthrough.</li>
+        <li><strong>A price before a visit.</strong> Free phone estimates save you time and tell you early whether the project fits your budget.</li>
+        <li><strong>You see it before we build it.</strong> Every booked project gets a 3D design.</li>
+        <li><strong>Installed to spec.</strong> As a TimberTech Platinum Pro and <a href="/certified-pro-installer">certified Pro Installer</a> for Trex, Deckorators and Fortress, we follow each manufacturer's rules so your warranty holds.</li>
+        <li><strong>Backed for 7 years.</strong> Read about our <a href="/warranty">workmanship warranty</a>.</li>
+      </ul>
+      <p>Want more detail on the build itself? Read <a href="/blog/the-process-of-building-a-composite-deck-with-tc-decks">how we build a composite deck</a> <a href="/blog/best-time-to-build-a-deck-in-utah">the best time to build a deck in Utah</a> and <a href="/blog/deck-building-mistakes-to-avoid-in-utah">deck building mistakes to avoid</a>. Wondering about budget? See our <a href="/how-much-does-a-deck-cost-in-utah">deck pricing guide</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap"><h2>What homeowners say</h2><Reviews /></div>
+  </section>
+  <section class="section alt"><div class="wrap prose"><Faqs faqs={faqs} /></div></section>
+</Base>
+<style>
+  .align-start { align-items: start; }
+  .process { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+  .process li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .process h2 { font-size: 1.2rem; margin: 6px 0 6px; }
+  .process p { margin: 0; }
+  .num { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 1.1rem; }
+  .side { display: grid; gap: 18px; }
+  .side figure { margin: 0; }
+  .side figcaption { margin-top: 6px; }
+</style>

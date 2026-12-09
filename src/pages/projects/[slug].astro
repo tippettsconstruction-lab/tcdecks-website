@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import Reviews from '../../components/Reviews.astro';
+import { projects } from '../../data/projects';
+import { projectDetails } from '../../data/projectDetails';
+import { business, services, cities } from '../../data/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return projects
+    .filter((p) => projectDetails[p.slug])
+    .map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = projectDetails[project.slug];
+const path = `/projects/${project.slug}`;
+const related = d.services.map((s) => services.find((x) => x.slug === s)).filter(Boolean) as typeof services;
+const city = d.citySlug ? cities.find((c) => c.slug === d.citySlug) : undefined;
+// Other projects that share a tag or city, most overlap first.
+const others = projects
+  .filter((p) => p.slug !== project.slug && projectDetails[p.slug])
+  .map((p) => {
+    const o = projectDetails[p.slug];
+    const score = o.tags.filter((t) => d.tags.includes(t)).length + (o.citySlug && o.citySlug === d.citySlug ? 2 : 0);
+    return { p, o, score };
+  })
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3);
+const [hero, ...rest] = project.photos;
+const location = d.city ? `${d.city}, Utah` : undefined;
+
+const schema = [
+  breadcrumbSchema([{ name: 'Projects', path: '/project-showcase' }, { name: d.name, path }]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: d.name,
+    headline: project.title,
+    description: d.description,
+    url: new URL(path, business.url).href,
+    image: project.photos.slice(0, 4).map((ph) => new URL(`${ph.src}-1600.webp`, business.url).href),
+    creator: { '@id': `${business.url}/#business` },
+    ...(location ? { locationCreated: { '@type': 'Place', name: location } } : {}),
+    keywords: [...d.tags, ...d.materials].join(', '),
+  },
+];
+---
+<Base title={d.metaTitle} description={d.description} image={hero ? `${hero.src}-1600.webp` : undefined} schema={schema}>
+  <PageHero
+    eyebrow={location ? `Project · ${location}` : 'Project'}
+    title={d.name}
+    lead={project.summary}
+    crumbs={[{ name: 'Projects', path: '/project-showcase' }, { name: d.name, path }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
+      <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap proj-layout">
+      <div>
+        {hero && <Photo src={hero.src} alt={hero.alt} eager />}
+      </div>
+      <aside class="card facts">
+        <h2>Project details</h2>
+        {location && <p><strong>Location:</strong> {location}</p>}
+        <h3>Materials</h3>
+        <ul>{d.materials.map((m) => <li>{m}</li>)}</ul>
+        <h3>Features</h3>
+        <ul>{d.features.map((f) => <li>{f}</li>)}</ul>
+        <p class="small">Built by TC Decks, a TimberTech Platinum Pro and certified Pro Installer for Trex, Deckorators and Fortress, with our 7-year <a href="/warranty">workmanship warranty</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+  {project.link && (
+    <section class="section tight"><div class="wrap"><p><a href={project.link.href} target="_blank" rel="noopener">{project.link.label}</a></p></div></section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <h2>Photos from this project</h2>
+        <div class="grid grid-3">{rest.map((ph) => <Photo sizes="grid-3" src={ph.src} alt={ph.alt} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Want something like this?</h2>
+      <p>Every deck we build starts with a free estimate over the phone. Tell us your yard, the size you have in mind and what you liked about this project, and we'll give you a ballpark. Once your project is booked, you get a 3D design of your deck on your home before we build. See <a href="/our-process">how our process works</a>.</p>
+      {related.length > 0 && (
+        <p>Related services: {related.map((s, i) => <>{i > 0 && ', '}<a href={`/${s.slug}`}>{s.name}</a></>)}.</p>
+      )}
+      {city && <p>More about <a href={`/service-areas/${city.slug}`}>building a deck in {city.name}</a>.</p>}
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
+        <a class="btn btn-ghost" href="/design-guide">Get the free design guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap"><h2>What homeowners say</h2><Reviews /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>More projects like this</h2>
+      <div class="grid grid-3">
+        {others.map(({ p, o }) => (
+          <a class="card proj-card" href={`/projects/${p.slug}`}>
+            {p.photos[0] && <Photo sizes="grid-3" src={p.photos[0].src} alt={p.photos[0].alt} />}
+            <strong>{o.name}</strong>
+            {o.city && <span class="small">{o.city}</span>}
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:20px"><a href="/project-showcase">See all projects →</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .proj-layout { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 900px) { .proj-layout { grid-template-columns: 3fr 2fr; } }
+  .facts h2 { margin-top: 0; font-size: 1.3rem; }
+  .facts h3 { font-size: 1rem; margin: 16px 0 6px; }
+  .facts ul { margin: 0; padding-left: 20px; }
+  .section.tight { padding-top: 0; padding-bottom: 0; }
+  .proj-card { display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; }
+  .proj-card :global(.photo) { margin: 0; }
+</style>

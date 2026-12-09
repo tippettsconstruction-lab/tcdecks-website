@@ -89,3 +89,4 @@ textarea { min-height: 120px; }
 
 .btn-dark { background: var(--dark); color: #fff; }
 .btn-dark:hover { background: #000; }
+.small { font-size: 0.9rem; color: var(--ink-soft); }

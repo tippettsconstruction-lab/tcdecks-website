@@ -14,7 +14,7 @@ Our default railing is **Fortress FE26 in Black Sand**. It's powder-coated steel
 
 ## Frameless glass
 
-For the most open view, nothing beats glass. **IG frameless glass railing** uses glass panels with no posts in the way. It's popular on decks facing Utah Lake, Mount Timpanogos or the valley lights. Glass also blocks wind, which helps on exposed upper decks. On our [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak), illuminated glass railing makes the deck glow at night.
+For the most open view, nothing beats glass. **IG frameless glass railing** uses glass panels with no posts in the way. It's popular on decks facing Utah Lake, Mount Timpanogos or the valley lights. Glass also blocks wind, which helps on exposed upper decks. On our [Pleasant Grove foothills deck](/projects/pleasant-grove-foothills-french-white-oak), illuminated glass railing makes the deck glow at night.
 
 ## Cable and horizontal rod
 

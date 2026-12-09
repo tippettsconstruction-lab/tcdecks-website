@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import { business, cities } from '../../data/site';
+import { breadcrumbSchema } from '../../lib/schema';
+---
+<Base
+  title="Free Deck Design & Selection Guide | TC Decks Utah"
+  description="Get the free TC Decks Design & Selection Guide: decking tiers, framing, railing, roofs, lighting and design details, plus a planning checklist."
+  schema={[breadcrumbSchema([{ name: 'Free Design Guide', path: '/design-guide' }])]}
+>
+  <PageHero eyebrow="Free download" title="The TC Decks Design & Selection Guide" lead="The same guide we use with our clients to choose decking, railing, framing, shade and lighting. Get it free and start planning your deck with the options we actually build with." crumbs={[{ name: 'Free Design Guide', path: '/design-guide' }]} />
+  <section class="section">
+    <div class="wrap grid grid-2 align-start">
+      <div class="prose">
+        <h2>What's inside</h2>
+        <ul class="check-list">
+          <li><strong>Decking, good, better, best:</strong> the TimberTech lines we recommend and how they compare.</li>
+          <li><strong>What's under the boards:</strong> steel framing, OC Lumber, joist tape and ground screw footings.</li>
+          <li><strong>Railing styles:</strong> Fortress steel, frameless glass, cable, rod, mesh and privacy screens.</li>
+          <li><strong>Roofs and shade:</strong> covered decks, timber roofs, louvered roofs, pergolas and shade sails.</li>
+          <li><strong>Lighting:</strong> riser, post, recessed, under-rail, fiber optic and color lights.</li>
+          <li><strong>Design details and add-ons:</strong> picture-frame borders, two-tone, inlays, curved boards, dry space below, hot tubs and more.</li>
+          <li><strong>A planning checklist</strong> to fill out before you call, so your phone estimate is fast and accurate.</li>
+        </ul>
+        <div class="grid grid-2 previews">
+          <Photo sizes="grid-3" src="/images/projects/saratoga-springs-dark-cocoa/two-tone-timbertech-step-detail" alt="Two-tone TimberTech steps in Dark Cocoa and Coconut Husk" />
+          <Photo sizes="grid-3" src="/images/projects/pleasant-grove-foothills-french-white-oak/illuminated-ig-glass-railing-blue-led" alt="Illuminated IG glass railing glowing blue at night" />
+        </div>
+      </div>
+      <form name="design-guide" method="POST" action="/design-guide/download" data-netlify="true" netlify-honeypot="company" class="card guide-form">
+        <h2>Get the free guide</h2>
+        <p class="small">Opens right away in your browser, ready to print or save as a PDF.</p>
+        <input type="hidden" name="form-name" value="design-guide" />
+        <p class="hidden"><label>Leave blank <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+        <input type="hidden" name="form_seconds" />
+        <div class="field"><label for="g-name">Name</label><input id="g-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" autocomplete="email" required /></div>
+        <div class="field"><label for="g-phone">Phone <span class="small">(optional)</span></label><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" /></div>
+        <div class="field">
+          <label for="g-city">City</label>
+          <select id="g-city" name="city">
+            {cities.map((c) => <option>{c.name}</option>)}
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="g-time">When do you want to build?</label>
+          <select id="g-time" name="timeline">
+            <option>Just getting ideas</option>
+            <option>In the next 3 months</option>
+            <option>In 3 to 6 months</option>
+            <option>Next year</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Get the Free Guide</button>
+        <p class="small">We'll only use this to follow up about your deck. Prefer to talk? Call {business.phone}.</p>
+      </form>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>Rather browse photos first?</h2>
+      <p>See hundreds of photos organized by feature in our <a href="/design-ideas">design ideas</a>, or open any of our <a href="/project-showcase">recent projects</a> for the exact materials and colors.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .align-start { align-items: start; }
+  .guide-form h2 { margin-top: 0; }
+  .previews { margin-top: 20px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[name="design-guide"]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const t = form.elements.namedItem('form_seconds') as HTMLInputElement | null;
+      if (t) t.value = String(Math.round(performance.now() / 1000));
+    });
+  });
+</script>
