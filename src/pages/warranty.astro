@@ -12,6 +12,7 @@ const faqs = [
   { q: 'Who do I call if something goes wrong?', a: `Call us at ${business.phone}. We built it, so we come back and look at it. If it is a product issue, we help you work with the manufacturer.` },
   { q: 'How do I keep my warranty valid?', a: 'Basic care: keep the deck clean, use a plastic shovel for snow, and follow the care guide we go over at the final walkthrough. Since we install every product to the manufacturer’s specifications, the install side is taken care of.' },
 ];
+import LogoStrip from '../components/LogoStrip.astro';
 ---
 <Base
   title="7-Year Deck Workmanship Warranty | TC Decks Utah"
@@ -47,6 +48,8 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <section class="section"><div class="wrap"><LogoStrip heading="The brands and associations behind your deck" /></div></section>
 
   <section class="section alt">
     <div class="wrap prose">

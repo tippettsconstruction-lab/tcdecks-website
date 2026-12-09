@@ -422,4 +422,4 @@ export const reviews = [
   },
 ];
 
-export const brands = ['TimberTech (our top pick)', 'Fortress railing & steel framing', 'Trex', 'Deckorators', 'Fiberon'];
+export const brands = ['TimberTech (our top pick)', 'Fortress railing & steel framing', 'Trex', 'Deckorators', 'Eva-Last', 'Fiberon', 'OC Lumber framing'];
