@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BookingStatus from '../components/BookingStatus.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+// The short reading list we'd want every homeowner to see before the estimate call.
+const reads = [
+  { href: '/how-much-does-a-deck-cost-in-utah', title: 'What a deck costs in Utah', why: 'Real price ranges from our own proposals, and what pushes a price up or down.', mins: 6 },
+  { href: '/our-process', title: 'How our process works', why: 'What happens from the first call to the final walkthrough, and how long each step takes.', mins: 3 },
+  { href: '/blog/what-can-go-wrong-on-a-deck-build', title: 'What can go wrong on a deck build', why: 'Weather, backorders and surprises, and how we plan for each.', mins: 5 },
+  { href: '/blog/comparing-timbertech-trex-and-deckorators-composite-decking', title: 'TimberTech vs Trex vs Deckorators', why: 'How the main board brands compare in Utah sun and snow.', mins: 6 },
+  { href: '/blog/steel-vs-wood-vs-oc-lumber-deck-framing', title: 'Steel vs wood vs OC Lumber framing', why: 'The part of the deck you never see, and why it matters most.', mins: 5 },
+  { href: '/is-tc-decks-right-for-you', title: 'Is TC Decks right for you?', why: 'An honest look at who we are and aren\'t a good fit for.', mins: 2 },
+];
+const tools = [
+  { href: '/deck-material-quiz', label: 'Which decking is right for me? (1-minute quiz)' },
+  { href: '/deck-cost-estimator', label: 'Deck cost estimator' },
+  { href: '/deck-planner', label: 'Deck Planner: sketch your size and colors' },
+  { href: '/financing', label: 'Financing through Wisetack' },
+];
+---
+<Base
+  title="Before Your Deck Estimate Call: What to Read | TC Decks"
+  description="A short reading list for Utah homeowners before a deck estimate call: real costs, our process, what can go wrong, and decking and framing choices."
+  schema={[breadcrumbSchema([{ name: 'Before your estimate', path: '/before-your-estimate' }])]}
+>
+  <PageHero
+    eyebrow="Before your call"
+    title="Before your estimate call"
+    lead="Homeowners who read these first get more out of the call: better questions, a tighter price range and fewer surprises. It takes about 25 minutes, and every link is worth it."
+    crumbs={[{ name: 'Before your estimate', path: '/before-your-estimate' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="reads">
+        {reads.map((r) => (
+          <li class="card">
+            <h2 class="h3"><a href={r.href}>{r.title}</a></h2>
+            <p>{r.why}</p>
+            <p class="mins">About {r.mins} minutes</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>Tools you can try on your own</h2>
+      <ul>{tools.map((t) => <li><a href={t.href}>{t.label}</a></li>)}</ul>
+      <h2>Have these handy for the call</h2>
+      <ul class="check-list">
+        <li>Rough size and how high the deck sits off the ground</li>
+        <li>A board brand or color you like, and a railing style</li>
+        <li>Extras like a roof, hot tub, lighting or stairs</li>
+        <li>A budget range you're comfortable with</li>
+        <li>A few photos of the area, if it's easy</li>
+      </ul>
+      <BookingStatus />
+      <p>Questions before then? Call {business.phone}.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .reads { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); counter-reset: r; }
+  .reads li { counter-increment: r; position: relative; padding-left: 3.2rem; }
+  .reads li::before { content: counter(r); position: absolute; left: 1rem; top: 1.1rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .h3 { font-size: 1.2rem; margin-top: 0; } .h3 a { color: inherit; }
+  .mins { color: var(--ink-soft); font-size: .9rem; margin: 0; }
+</style>

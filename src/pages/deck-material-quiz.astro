@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+// Each answer adds points to board and frame options. Highest score wins.
+const questions = [
+  {
+    id: 'priority',
+    q: 'What matters most to you?',
+    a: [
+      { label: 'Keeping the price reasonable', pts: { 'tt-composite': 2, trex: 2, wood: 2 } },
+      { label: 'A deck that stays cooler in the sun', pts: { 'tt-pvc': 3 } },
+      { label: 'The most realistic wood look', pts: { 'tt-pvc': 2, 'tt-composite': 1 } },
+      { label: 'A deck that lasts as long as possible', pts: { 'tt-pvc': 1, deckorators: 1, steel: 2, oc: 1 } },
+    ],
+  },
+  {
+    id: 'sun',
+    q: 'How much sun does the deck get?',
+    a: [
+      { label: 'Full afternoon sun (south or west facing)', pts: { 'tt-pvc': 2 } },
+      { label: 'Some sun, some shade', pts: { 'tt-composite': 1, trex: 1, deckorators: 1 } },
+      { label: 'Mostly covered or shaded', pts: { 'tt-composite': 1, trex: 1, deckorators: 1 } },
+    ],
+  },
+  {
+    id: 'water',
+    q: 'Will it have a hot tub, pool or lots of water nearby?',
+    a: [
+      { label: 'Yes, a pool or pool surround', pts: { oc: 3, 'tt-pvc': 1, deckorators: 1 } },
+      { label: 'Yes, a hot tub', pts: { steel: 2, oc: 1, 'tt-pvc': 1 } },
+      { label: 'No', pts: { wood: 1 } },
+    ],
+  },
+  {
+    id: 'height',
+    q: 'How high off the ground is the deck?',
+    a: [
+      { label: 'Low, close to the ground', pts: { wood: 2, oc: 1 } },
+      { label: 'Walkout or about one story up', pts: { steel: 2, wood: 1 } },
+      { label: 'Second story or higher', pts: { steel: 3 } },
+    ],
+  },
+  {
+    id: 'color',
+    q: 'What look do you like?',
+    a: [
+      { label: 'Light and gray tones', pts: { 'tt-pvc': 1, trex: 1 } },
+      { label: 'Warm browns and multi-tone', pts: { 'tt-pvc': 1, 'tt-composite': 1, deckorators: 1 } },
+      { label: 'Dark and rich', pts: { 'tt-pvc': 1, trex: 1 } },
+      { label: 'Not sure yet', pts: {} },
+    ],
+  },
+];
+
+const boards = {
+  'tt-pvc': { name: 'TimberTech Advanced PVC', why: 'All-synthetic boards with no wood fiber. They run noticeably cooler than most composites in the same color and have the most realistic wood looks. They cost more than composite.', href: '/timbertech-decks', more: 'TimberTech decks' },
+  'tt-composite': { name: 'TimberTech composite (PRO or EDGE)', why: 'Capped composite with a solid feel and a lower price than PVC. This is where most of our decks start.', href: '/timbertech-decks', more: 'TimberTech decks' },
+  trex: { name: 'Trex composite', why: 'A proven capped composite made from recycled materials, with a wide range of colors and prices.', href: '/trex-decks', more: 'Trex decks' },
+  deckorators: { name: 'Deckorators', why: 'Some Deckorators lines use a mineral-based core that resists moisture and moves less with temperature swings.', href: '/blog/comparing-timbertech-trex-and-deckorators-composite-decking', more: 'TimberTech vs Trex vs Deckorators' },
+};
+const frames = {
+  steel: { name: 'Fortress steel framing', why: 'Straight, rot-proof steel joists and beams. It is our pick for tall decks and heavy loads like hot tubs. It adds cost.', href: '/steel-deck-framing', more: 'Steel deck framing' },
+  oc: { name: 'OC Lumber (Owens Corning) framing', why: 'Fiberglass-reinforced framing that will not rot, which makes it a strong fit for pools and wet areas.', href: '/oc-lumber', more: 'OC Lumber decks' },
+  wood: { name: 'Wood framing with G-Tape', why: 'Pressure-treated framing with every joist top taped to keep water out. It is the most budget-friendly frame and works well on low and mid-height decks.', href: '/blog/steel-vs-wood-vs-oc-lumber-deck-framing', more: 'Steel vs wood vs OC Lumber' },
+};
+---
+<Base
+  title="Which Decking Is Right for Me? 1-Minute Deck Material Quiz"
+  description="Answer 5 quick questions about sun, water, height and style to see which decking (TimberTech, Trex, Deckorators) and framing fits your Utah deck."
+  schema={[breadcrumbSchema([{ name: 'Deck material quiz', path: '/deck-material-quiz' }])]}
+>
+  <PageHero
+    eyebrow="Self-selection tool"
+    title="Which decking is right for me?"
+    lead="Five quick questions. You'll get the decking and framing we'd most likely recommend for a deck like yours, with honest reasons why. No email needed."
+    crumbs={[{ name: 'Deck material quiz', path: '/deck-material-quiz' }]}
+  />
+
+  <section class="section">
+    <div class="wrap quiz-wrap">
+      <form id="mq" class="card quiz">
+        {questions.map((qq, i) => (
+          <fieldset>
+            <legend><span class="num">{i + 1}</span> {qq.q}</legend>
+            {qq.a.map((ans, j) => (
+              <label class="opt">
+                <input type="radio" name={qq.id} value={j} required />
+                <span>{ans.label}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <button type="submit" class="btn btn-primary">Show my match</button>
+      </form>
+
+      <div id="mq-result" class="card result" hidden aria-live="polite">
+        <p class="eyebrow">Your best match</p>
+        <h2 id="mq-board"></h2>
+        <p id="mq-board-why"></p>
+        <p><a id="mq-board-link" class="more" href="#"></a></p>
+        <h3>Framing: <span id="mq-frame"></span></h3>
+        <p id="mq-frame-why"></p>
+        <p><a id="mq-frame-link" class="more" href="#"></a></p>
+        <p class="note">This is a starting point, not a final answer. On a free phone estimate Levi will ask about your yard, budget and how you use the deck, and tell you straight if another option fits better.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
+          <a class="btn btn-ghost" href="/deck-cost-estimator">See what it might cost</a>
+        </div>
+        <p><button type="button" id="mq-again" class="link-btn">Start over</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>Want to dig deeper?</h2>
+      <ul>
+        <li><a href="/blog/comparing-timbertech-trex-and-deckorators-composite-decking">TimberTech vs Trex vs Deckorators</a></li>
+        <li><a href="/blog/composite-vs-pvc-decking">Composite vs PVC decking</a></li>
+        <li><a href="/blog/does-composite-decking-get-hot-in-the-utah-sun">Does composite decking get hot in the Utah sun?</a></li>
+        <li><a href="/blog/steel-vs-wood-vs-oc-lumber-deck-framing">Steel vs wood vs OC Lumber framing</a></li>
+        <li><a href="/learning-center">The full learning center</a></li>
+      </ul>
+      <p>Prefer to talk it through? Call {business.phone}.</p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ questions, boards, frames }}>
+  const form = document.getElementById('mq');
+  const out = document.getElementById('mq-result');
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  const link = (id, href, text) => { const a = document.getElementById(id); a.href = href; a.textContent = text + ' →'; };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const score = {};
+    const data = new FormData(form);
+    questions.forEach((q) => {
+      const ans = q.a[Number(data.get(q.id))];
+      Object.entries(ans.pts).forEach(([k, v]) => { score[k] = (score[k] || 0) + v; });
+    });
+    const best = (keys, fallback) => keys.reduce((b, k) => ((score[k] || 0) > (score[b] || 0) ? k : b), fallback);
+    const b = boards[best(Object.keys(boards), 'tt-composite')];
+    const f = frames[best(Object.keys(frames), 'wood')];
+    set('mq-board', b.name); set('mq-board-why', b.why); link('mq-board-link', b.href, b.more);
+    set('mq-frame', f.name); set('mq-frame-why', f.why); link('mq-frame-link', f.href, f.more);
+    form.hidden = true; out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof gtag === 'function') gtag('event', 'material_quiz_complete', { board: b.name, frame: f.name });
+  });
+  document.getElementById('mq-again').addEventListener('click', () => { form.reset(); out.hidden = true; form.hidden = false; });
+</script>
+
+<style>
+  .quiz-wrap { max-width: 760px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 1.4rem; }
+  legend { font-weight: 800; font-size: 1.1rem; margin-bottom: .6rem; }
+  .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .9rem; margin-right: .4rem; }
+  .opt { display: flex; gap: .6rem; align-items: center; padding: .6rem .8rem; border: 1px solid #d5d8dc; border-radius: 8px; margin-bottom: .45rem; cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--accent); background: #fff4f4; }
+  .result h2 { margin-top: .2rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--ink-soft); margin: 0; }
+  .note { color: var(--ink-soft); font-size: .95rem; }
+  .link-btn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+</style>

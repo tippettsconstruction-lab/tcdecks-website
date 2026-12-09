@@ -1,0 +1,12 @@
+---
+// "Now booking builds for ..." line. Shows only when business.bookingFor is set in src/data/site.ts.
+import { business } from '../data/site';
+const when = business.bookingFor;
+---
+{when && (
+  <p class="booking-status"><span class="dot" aria-hidden="true"></span> Now booking new builds for <strong>{when}</strong>.</p>
+)}
+<style>
+  .booking-status { display: inline-flex; align-items: center; gap: .5rem; background: #f3f4f5; border-radius: 999px; padding: .4rem .9rem; font-size: .95rem; }
+  .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #2e9d4f; }
+</style>

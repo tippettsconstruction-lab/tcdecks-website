@@ -1,8 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import BookingStatus from '../components/BookingStatus.astro';
 import { business } from '../data/site';
 ---
 <Base title="Thanks! | TC Decks" description="Your estimate request was sent." noindex>
   <PageHero title="Thanks, we got your request" lead={`Levi will call you soon to talk through your project and give you a free estimate. If it's urgent, call ${business.phone}.`} />
+  <section class="section">
+    <div class="wrap prose">
+      <BookingStatus />
+      <h2>Make the most of your call</h2>
+      <p>Homeowners who spend a few minutes reading first get a tighter price range and fewer surprises. Start with these:</p>
+      <ul>
+        <li><a href="/how-much-does-a-deck-cost-in-utah">What a deck costs in Utah</a></li>
+        <li><a href="/our-process">How our process works</a></li>
+        <li><a href="/deck-material-quiz">Which decking is right for me? (1-minute quiz)</a></li>
+      </ul>
+      <p><a class="btn btn-primary" href="/before-your-estimate">See the full reading list</a></p>
+    </div>
+  </section>
 </Base>
