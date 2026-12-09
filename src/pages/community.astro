@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+---
+<Base
+  title="Our Family, Community & Press | TC Decks Utah"
+  description="Meet the Tippetts family behind TC Decks: four generations of Utah builders, The House that She Built, Parade of Homes decks, podcasts and press."
+  schema={[breadcrumbSchema([{ name: 'Family, Community & Press', path: '/community' }])]}
+>
+  <PageHero eyebrow="Who we are" title="A family business, four generations deep" lead={`TC Decks is Tippetts Construction, a family-owned deck builder in ${business.city} since ${business.founded}. When you call, you talk to the family that builds your deck.`} crumbs={[{ name: 'Family, Community & Press', path: '/community' }]} />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>The family behind your deck</h2>
+        <ul class="check-list">
+          <li><strong>Levi Tippetts, owner.</strong> A third-generation builder who has run TC Decks since {business.founded}. Levi designs every deck, gives the phone estimates and stays on each project through the final walkthrough. He also speaks Spanish and Portuguese.</li>
+          <li><strong>Levi's wife, co-owner.</strong> TC Decks is a women-owned business, and Levi's wife helps run it.</li>
+          <li><strong>Phinn Tippetts, fourth generation.</strong> Phinn started as Levi's "Cortex guy," filling every screw hole with Cortex plugs, and now builds decks alongside his dad.</li>
+          <li><strong>Kevin Tippetts, Levi's dad.</strong> Kevin served as head contractor for Habitat for Humanity in Utah County.</li>
+          <li><strong>Calvin Tippetts, Levi's grandfather.</strong> Calvin built and sold homes and had a house in the very first Utah Valley Parade of Homes.</li>
+        </ul>
+        <p>Read Levi's full story on our <a href="/about">About page</a>.</p>
+      </div>
+      <div class="grid">
+        <figure><Photo src="/images/about/tippetts-family-builders-on-site" alt="Phinn, Levi and Kevin Tippetts, three generations of builders, on a job site" eager /><figcaption class="small">Three generations: Phinn, Levi and Kevin Tippetts</figcaption></figure>
+        <figure><Photo src="/images/about/phinn-tippetts-cortex-plugs-deck-stairs" alt="Phinn Tippetts setting Cortex plugs on composite deck stairs" /><figcaption class="small">Phinn, the "Cortex guy," on the job</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid grid-2">
+      <div><Photo src="/images/about/levi-tippetts-daughters-house-that-she-built" alt="Levi Tippetts with his daughters on the deck they built for The House that She Built" /></div>
+      <div class="prose">
+        <h2>In the community</h2>
+        <h3>The House that She Built</h3>
+        <p>Levi's wife and daughters built the deck for <a href="/projects/all-woman-build">The House that She Built</a>, an all-woman build featured in the Utah Valley Parade of Homes in Saratoga Springs.</p>
+        <h3>Parade of Homes</h3>
+        <p>Building for the Parade of Homes runs in the family, from Calvin's house in the first Utah Valley Parade to our <a href="/projects/parade-of-homes-tiger-wood">TimberTech Tiger Wood Parade of Homes deck</a> over Utah Lake.</p>
+        <h3>Habitat for Humanity</h3>
+        <p>Giving back through building is part of the family. Levi's dad, Kevin, served as head contractor for Habitat for Humanity in Utah County.</p>
+        <h3>Local builders</h3>
+        <p>For four years Levi hosted the podcast for the Utah Valley Home Builders Association. TC Decks is a member of the local Home Builders Association, the NAHB and the North American Deck and Railing Association (NADRA).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>In the press and the industry</h2>
+      <ul class="check-list">
+        <li><strong>Magazine cover:</strong> our <a href="/projects/pleasant-grove-trex-slide">Pleasant Grove Trex deck with a twisty slide</a> was on the cover of Deck Specialist magazine (<a href="https://issuu.com/building-products/docs/deckspecialist_fall_2021_for_issuu" target="_blank" rel="noopener">Fall 2021 issue</a>).</li>
+        <li><strong>Podcasts:</strong> Levi has been a guest on the <a href="https://podcasts.apple.com/us/podcast/50-employees-zero-profit-a-contractors-wake-up-call/id1798112963?i=1000742309837" target="_blank" rel="noopener">Dr. Decks podcast</a>, <a href="https://share.google/OPk8ngu5kPpQKL6Ju" target="_blank" rel="noopener">TENS 4</a>, the <a href="https://open.spotify.com/episode/5iFBmZr7ojWuoomCKl2bOq" target="_blank" rel="noopener">Ultimate Deck Shop Podcast</a> and the <a href="https://open.spotify.com/episode/1Szvmh4IrmCkZPcYcQGUrs" target="_blank" rel="noopener">Left of the Lake Podcast</a>.</li>
+        <li><strong>Owens Corning:</strong> Levi was invited to the <a href="/oc-lumber">OC Lumber Pro Build Team</a> and joined the Pro Builder trip to Gulfport (<a href="https://www.instagram.com/reel/DZ_Q8stMPo0/" target="_blank" rel="noopener">watch the reel</a>).</li>
+        <li><strong>TimberTech Platinum Pro</strong> and <a href="/certified-pro-installer">certified Pro Installer</a> for Trex, Deckorators and Fortress.</li>
+        <li><strong>Inventor:</strong> Levi created the <a href="https://cutbosstools.com" target="_blank" rel="noopener">CutBoss</a>, a patent-pending tool for marking and cutting repetitive pieces.</li>
+      </ul>
+      <p>Follow along on <a href={business.social.youtube} rel="noopener">YouTube</a> and <a href={business.social.instagram} rel="noopener">Instagram</a>, or <a href="/contact">talk to Levi about your deck</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>figure { margin: 0; } figcaption { margin-top: 6px; }</style>

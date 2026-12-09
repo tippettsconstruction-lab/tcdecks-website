@@ -1,0 +1,40 @@
+---
+import Service from '../layouts/Service.astro';
+import Photo from '../components/Photo.astro';
+
+const faqs = [
+  { q: 'What is the best decking around a pool?', a: 'Boards that never rot, resist stains and stay slip-resistant when wet. Capped PVC decking such as TimberTech Advanced PVC is a common choice. Lighter colors stay cooler in July sun. We will walk you through samples over the phone or at the site visit.' },
+  { q: 'What framing do you recommend for a pool deck?', a: 'Around a pool the framing stays wet more often than on a normal deck, so we like OC Lumber from Owens Corning. It has no wood to rot and no steel to rust. Fortress steel framing and wood with G-Tape are also options.' },
+  { q: 'Does composite decking get hot by the pool?', a: 'Any surface in full Utah sun gets warm. Lighter colors, PVC boards and some shade from a pergola or shade sail help a lot. Read our post on whether composite decking gets hot in the Utah sun.' },
+  { q: 'Can you build a pool house or rooftop deck too?', a: 'Yes. We built a rooftop deck on a Provo pool house with custom white railing and views over Utah Valley. See our rooftop deck page.' },
+];
+---
+<Service
+  slug="pool-decks"
+  name="Pool Decks"
+  title="Pool Deck Builder in Utah | Composite Pool Decks | TC Decks"
+  description="Composite and PVC pool decks in Utah County and Salt Lake County, framed with rot-proof OC Lumber or steel, with lighting, shade and a 7-year warranty."
+  h1="Pool decks built for wet feet and Utah sun"
+  lead="A pool deck gets splashed all summer and frozen all winter. We build pool decks with framing that can't rot, boards that stay comfortable and slip-resistant, and lighting so the area works after dark."
+  faqs={faqs}
+>
+  <h2>Framing that can't rot</h2>
+  <p>Around a pool, the framing under the boards stays damp more often than on a normal deck. That's why we recommend <a href="/oc-lumber">OC Lumber</a> from Owens Corning for pool decks. It is Glas-Powered Lumber with no wood to rot and no steel to rust. <a href="/steel-deck-framing">Fortress steel framing</a> and wood framing protected with G-Tape are also options, and we'll tell you which makes sense for your site.</p>
+
+  <h2>Boards for bare feet</h2>
+  <ul class="check-list">
+    <li><strong>Capped PVC and composite:</strong> TimberTech, Trex and Deckorators boards don't rot or splinter and resist stains.</li>
+    <li><strong>Lighter colors:</strong> stay cooler in July sun than dark boards. See <a href="/blog/does-composite-decking-get-hot-in-the-utah-sun">does composite decking get hot in the Utah sun?</a></li>
+    <li><strong>Slip resistance:</strong> textured boards and a picture-frame border at the edge give wet feet better grip.</li>
+    <li><strong>Hidden fasteners or Cortex plugs:</strong> no screw heads to stub a toe on.</li>
+  </ul>
+
+  <Photo src="/images/projects/provo-decks/provo-pool-house-rooftop-deck-geometric-white-railing" alt="Rooftop deck with geometric white railing on a pool house in Provo, Utah" />
+
+  <h2>Shade, lighting and a place to dry off</h2>
+  <p>A <a href="/pergolas">pergola</a>, shade sail or <a href="/covered-decks">covered deck</a> next to the pool gives you somewhere to cool off. Step and recessed lights keep the area safe for night swims, and built-in benches and privacy screens turn a pool deck into an outdoor room. See our <a href="/deck-lighting">deck lighting</a> options.</p>
+
+  <h2>Pool, hot tub and spa decks</h2>
+  <p>We build around pools, hot tubs, saunas and cold plunges. In Provo we built a <a href="/projects/provo-decks">rooftop deck on a pool house</a> with custom geometric railing and views over Utah Valley. For tubs and saunas, see our <a href="/hot-tub-decks">hot tub decks</a> and the <a href="/projects/sundance-cabin-english-walnut">Sundance sauna deck</a>.</p>
+  <p>Tell us about your pool and yard, and <a href="/contact">we'll give you a free estimate over the phone</a>.</p>
+</Service>

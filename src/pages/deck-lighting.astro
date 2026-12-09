@@ -1,0 +1,55 @@
+---
+import Service from '../layouts/Service.astro';
+import Photo from '../components/Photo.astro';
+
+const faqs = [
+  { q: 'What kind of deck lights do you install?', a: 'Mostly low-voltage LED lights from in-lite: riser lights in the stairs, recessed lights in the boards, post cap lights and under-rail strips. We also do bistro string lights, fiber optic ceilings and color-changing RGBW lights.' },
+  { q: 'Is it better to add lights during the build?', a: 'Yes. Wiring is much easier to run and hide while the deck is framed and before the boards go on. Planning lights with the 3D design also lets you see where every light goes.' },
+  { q: 'Can deck lights change color?', a: 'Yes. RGBW lights can be warm white for everyday use and change color for holidays or parties. Our South Jordan deck uses turquoise accent lights and blue fiber optic lights.' },
+];
+---
+<Service
+  slug="deck-lighting"
+  name="Deck Lighting"
+  title="Deck Lighting in Utah | Stair, Rail & Fiber Optic | TC Decks"
+  description="Low-voltage stair, riser, post, under-rail and fiber optic deck lights, planned and wired with new decks across Utah County and Salt Lake County."
+  h1="Deck lighting, planned with your deck"
+  lead="Utah evenings are the best part of the day on a deck. We plan lighting into the design and wire it while we build, so your stairs are safe, the railing glows and the deck works long after sunset."
+  faqs={faqs}
+>
+  <h2>Lights that make the deck safer</h2>
+  <p>The most useful lights are the ones on the stairs. A light in every riser makes steps easy to see at night, especially with wet or snowy feet. Low-voltage LED lights from in-lite run cool and use very little power.</p>
+
+  <Photo src="/images/projects/american-fork-second-story-lit-stairs/deck-stair-lights-night" alt="Deck stair riser lights at night in American Fork, Utah" />
+
+  <h2>Lighting options</h2>
+  <ul class="check-list">
+    <li><strong>Riser and step lights:</strong> one in every stair, like our American Fork, Sandy and Saratoga Springs decks.</li>
+    <li><strong>Recessed deck lights:</strong> small lights set into the boards along edges, benches and boulders.</li>
+    <li><strong>Post cap and under-rail lights:</strong> a soft glow along the railing without lighting up the neighbors.</li>
+    <li><strong>Illuminated glass railing:</strong> an LED top edge that makes frameless glass glow.</li>
+    <li><strong>Fiber optic ceilings:</strong> tiny points of light in a finished soffit, so the patio under the deck looks like a starry sky.</li>
+    <li><strong>Bistro and string lights:</strong> for pergolas and covered corners.</li>
+    <li><strong>RGBW color lights:</strong> warm white every day, any color for parties and holidays.</li>
+  </ul>
+
+  <div class="grid grid-2">
+    <Photo sizes="grid-3" src="/images/projects/south-jordan-fiber-optic-privacy/south-jordan-deck-fiber-optic-lights-privacy-railing" alt="Second-story deck with blue fiber optic lights underneath in South Jordan, Utah" />
+    <Photo sizes="grid-3" src="/images/projects/pleasant-grove-foothills-french-white-oak/illuminated-glass-railing-utah-valley-city-lights" alt="Illuminated glass railing overlooking the lights of Utah Valley" />
+    <Photo sizes="grid-3" src="/images/projects/highland-english-walnut-hideaway/recessed-deck-lights-along-boulders" alt="Recessed deck lights along a boulder edge at dusk in Highland" />
+    <Photo sizes="grid-3" src="/images/projects/sundance-cabin-english-walnut/waterfall-bench-sauna-deck-snow" alt="Waterfall bench on a snowy sauna deck with recessed lights in Sundance" />
+  </div>
+
+  <h2>Planned in 3D, wired during the build</h2>
+  <p>Lighting is much easier to do well while the deck is being built. Wires run through the framing before the boards go on, so you never see them. We show the lights in your 3D design so you can move or add them before construction. See <a href="/our-process">how our process works</a>.</p>
+
+  <h2>Lit decks we've built</h2>
+  <ul>
+    <li><a href="/projects/south-jordan-fiber-optic-privacy">South Jordan:</a> fiber optic ceiling and turquoise accent lights.</li>
+    <li><a href="/projects/pleasant-grove-foothills-french-white-oak">Pleasant Grove foothills:</a> illuminated glass railing and lit stairs.</li>
+    <li><a href="/projects/highland-english-walnut-hideaway">Highland:</a> recessed lights on every step and along the boulders.</li>
+    <li><a href="/projects/lindon-trex-pebble-grey">Lindon:</a> warm stair and under-rail lights on a Trex deck.</li>
+    <li><a href="/projects/saratoga-springs-french-white-oak">Saratoga Springs:</a> riser lights under American Walnut nosing.</li>
+  </ul>
+  <p>More ideas in <a href="/blog/deck-lighting-101-enhancing-the-nighttime-appeal-of-your-utah-deck-with-tc-decks">Deck Lighting 101</a> and our <a href="/design-ideas/lighting">lighting design ideas</a>. Then <a href="/contact">call for a free estimate</a>.</p>
+</Service>

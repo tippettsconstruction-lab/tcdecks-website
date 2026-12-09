@@ -46,6 +46,13 @@ const faqs = [
           <li>★ {business.rating.value} from {business.rating.count} Google reviews</li>
           <li>Licensed &amp; insured · #{business.license}</li>
           <li>{yearsInBusiness}+ years building decks</li>
+          <li><a href="/warranty">7-year workmanship warranty</a></li>
+        </ul>
+        <ul class="badges" aria-label="Certifications and press">
+          <li><a href="/timbertech-decks">TimberTech Platinum Pro</a></li>
+          <li><a href="/certified-pro-installer">Trex, Deckorators &amp; Fortress Pro Installer</a></li>
+          <li><a href="/oc-lumber">OC Lumber Pro Build Team</a></li>
+          <li><a href="/projects/pleasant-grove-trex-slide">Cover of Deck Specialist magazine</a></li>
         </ul>
       </div>
     </div>
@@ -68,8 +75,9 @@ const faqs = [
           <li><strong>Free phone estimate.</strong> Tell us how you want to use the space, your budget and timing, and we'll give you a ballpark price. If it's a good fit, we come out to measure and finalize the quote.</li>
           <li><strong>3D design.</strong> Once you book, we create a 3D rendering of the deck on your home so you can finalize every detail.</li>
           <li><strong>Build.</strong> We build to code and keep you updated from start to finish.</li>
-          <li><strong>Walkthrough and warranty.</strong> Final walkthrough, cleanup, and a 7-year workmanship warranty plus manufacturer labor and material warranty coverage.</li>
+          <li><strong>Walkthrough and warranty.</strong> Final walkthrough, cleanup, and a <a href="/warranty">7-year workmanship warranty</a> plus manufacturer labor and material warranty coverage.</li>
         </ol>
+        <p><a href="/our-process">See our full process, step by step →</a></p>
       </div>
       <Photo src="/images/projects/covered-deck-roof/3d-rendering-covered-deck-4" alt="3D rendering of a covered deck designed by TC Decks" />
     </div>
@@ -179,6 +187,10 @@ const faqs = [
   .home-hero .eyebrow { color: #ff4d55; }
   .home-hero .btn-ghost { color: #fff; }
   .trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600; color: #fff; font-size: 0.95rem; }
+  .trust a { color: #fff; }
+  .badges { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges a { display: inline-block; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 4px 12px; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; background: rgba(0,0,0,0.25); }
+  .badges a:hover { border-color: #fff; }
   .steps { padding-left: 1.2rem; }
   .steps li { margin-bottom: 0.8rem; }
   .align { align-items: center; }

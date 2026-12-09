@@ -9,7 +9,7 @@ If you have a second-story deck and kids, you already know the stairs are the sl
 
 ## Our cover deck in Pleasant Grove
 
-One of our favorite projects is a [Trex deck in Pleasant Grove](/project-showcase#pleasant-grove-trex-slide) that made the cover of Deck Specialist magazine. It's a large second-story deck with a two-tone picture-frame border, white posts with black balusters and a long stair run down to the yard. The feature everyone notices is the green twisty tube slide that runs straight from the deck down to the lawn.
+One of our favorite projects is a [Trex deck in Pleasant Grove](/projects/pleasant-grove-trex-slide) that made the cover of Deck Specialist magazine. It's a large second-story deck with a two-tone picture-frame border, white posts with black balusters and a long stair run down to the yard. The feature everyone notices is the green twisty tube slide that runs straight from the deck down to the lawn.
 
 Underneath, the covered patio holds a hot tub, so the deck works for the whole family: dinner up top, the hot tub below, and the kids taking the fast way down.
 

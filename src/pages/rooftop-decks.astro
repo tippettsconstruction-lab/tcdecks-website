@@ -1,0 +1,42 @@
+---
+import Service from '../layouts/Service.astro';
+import Photo from '../components/Photo.astro';
+
+const faqs = [
+  { q: 'Where can you build a rooftop deck?', a: 'On flat or low-slope roofs such as a pool house, a garage or a flat section of the main house, and on balconies over living space. We look at the structure underneath and how water drains before we design anything.' },
+  { q: 'What decking works best on a roof?', a: 'Capped composite and PVC boards from TimberTech, Trex and Deckorators. They do not rot, they handle sun and snow, and they are easy to keep clean.' },
+  { q: 'What railing do you use on rooftop decks?', a: 'Railing that is strong and keeps the view open: Fortress steel, frameless glass, cable or a custom design like the geometric white railing on our Provo pool house deck.' },
+];
+---
+<Service
+  slug="rooftop-decks"
+  name="Rooftop Decks"
+  title="Rooftop Deck Builder in Utah | Pool House Decks | TC Decks"
+  description="Rooftop and balcony decks in Utah County and Salt Lake County, on pool houses, garages and flat roofs, with railing that keeps the view."
+  h1="Rooftop and balcony decks"
+  lead="Some of the best views in Utah Valley are from the roof. We build rooftop and balcony decks on pool houses, garages and flat roofs, with composite boards and railing that keep the view wide open."
+  faqs={faqs}
+>
+  <h2>Start with the structure and the water</h2>
+  <p>A rooftop deck sits on top of something else, so we look at what is underneath before anything else: how the roof is built, what it can carry, and where water goes when it rains or the snow melts. The deck is designed so water keeps draining the way it should and the roof below stays protected.</p>
+
+  <Photo src="/images/projects/provo-decks/rooftop-composite-deck-utah-valley-view" alt="Rooftop composite deck overlooking Utah Valley in Provo" />
+
+  <h2>Materials that handle sun and snow</h2>
+  <p>Up on a roof, a deck gets full sun all summer and snow all winter. We use capped composite and PVC decking from <a href="/timbertech-decks">TimberTech</a>, <a href="/trex-decks">Trex</a> and Deckorators, which won't rot or splinter and is easy to clean. For the framing, <a href="/steel-deck-framing">steel</a> and <a href="/oc-lumber">OC Lumber</a> are both options where wood would be a worry.</p>
+
+  <h2>Railing that frames the view</h2>
+  <p>On a rooftop the railing is the first thing you see, so it should be strong and still keep the view. Our Provo pool house deck uses custom white railing in a geometric pattern. Frameless glass, cable and Fortress steel railing are other favorites. See all our <a href="/deck-railings">railing options</a>.</p>
+
+  <div class="grid grid-2">
+    <Photo sizes="grid-3" src="/images/projects/provo-decks/provo-covered-balcony-geometric-white-railing" alt="Covered balcony with geometric white railing and stone columns in Provo" />
+    <Photo sizes="grid-3" src="/images/projects/pleasant-grove-foothills-french-white-oak/french-white-oak-deck-valley-view" alt="French White Oak deck with glass railing looking out over Utah Valley" />
+  </div>
+
+  <h2>Rooftop and balcony decks we've built</h2>
+  <ul>
+    <li><a href="/projects/provo-decks">Provo:</a> a rooftop deck on a pool house with geometric white railing and a matching covered balcony.</li>
+    <li><a href="/projects/pleasant-grove-foothills-french-white-oak">Pleasant Grove foothills:</a> a covered upper deck with illuminated glass railing over the valley lights.</li>
+  </ul>
+  <p>Have a roof or balcony with a view? <a href="/contact">Call for a free estimate</a> and send us a photo of the space.</p>
+</Service>

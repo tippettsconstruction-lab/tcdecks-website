@@ -74,14 +74,15 @@ const localBusiness = {
           function gtag(){ dataLayer.push(arguments); }
           gtag('js', new Date());
           gtag('config', gaId);
-          // Lead events: phone taps and estimate form submissions.
+          // Lead events: phone taps, estimate form and design guide form submissions.
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[href^="tel:"]');
             if (a) gtag('event', 'phone_call_click', { link_url: a.href, page_path: location.pathname });
           });
           document.addEventListener('submit', function (e) {
             var f = e.target;
-            if (f && f.getAttribute('name') === 'estimate') gtag('event', 'generate_lead', { form_name: 'estimate', page_path: location.pathname });
+            var n = f && f.getAttribute('name');
+            if (n === 'estimate' || n === 'design-guide') gtag('event', 'generate_lead', { form_name: n, page_path: location.pathname });
           });
         </script>
       </>

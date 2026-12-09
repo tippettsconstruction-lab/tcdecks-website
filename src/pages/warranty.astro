@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Faqs from '../components/Faqs.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const faqs = [
+  { q: 'How long is the TC Decks warranty?', a: 'Every deck we build comes with a 7-year workmanship warranty, on top of the manufacturer warranties for your decking, railing and framing.' },
+  { q: 'What is the difference between a workmanship and a manufacturer warranty?', a: 'Our workmanship warranty covers how we built your deck. The manufacturer warranty covers the products themselves, such as boards that fade or stain beyond what the warranty allows. Because we are a certified Pro Installer, the manufacturer coverage on qualifying projects can include labor as well as material.' },
+  { q: 'Who do I call if something goes wrong?', a: `Call us at ${business.phone}. We built it, so we come back and look at it. If it is a product issue, we help you work with the manufacturer.` },
+  { q: 'How do I keep my warranty valid?', a: 'Basic care: keep the deck clean, use a plastic shovel for snow, and follow the care guide we go over at the final walkthrough. Since we install every product to the manufacturer’s specifications, the install side is taken care of.' },
+];
+---
+<Base
+  title="7-Year Deck Workmanship Warranty | TC Decks Utah"
+  description="Every TC Decks deck comes with a 7-year workmanship warranty, plus manufacturer labor and material coverage as a certified Pro Installer for top brands."
+  schema={[breadcrumbSchema([{ name: 'Warranty', path: '/warranty' }]), faqSchema(faqs)]}
+>
+  <PageHero eyebrow="Our guarantee" title="A 7-year workmanship warranty on every deck" lead="Many deck builders warranty their labor for a year or two. We back every deck we build for seven years, and add manufacturer coverage on top." crumbs={[{ name: 'Warranty', path: '/warranty' }]}>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
+      <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>Two layers of protection</h2>
+        <h3>1. Our 7-year workmanship warranty</h3>
+        <p>Our warranty covers the way we built your deck: the footings, framing, decking, stairs, railing and lights we installed. If something we built fails because of our workmanship within seven years, call us and we'll come back and make it right.</p>
+        <h3>2. Manufacturer warranties, with labor</h3>
+        <p>The products on your deck carry their own manufacturer warranties, which vary by product line. Because TC Decks is a TimberTech Platinum Pro and a <a href="/certified-pro-installer">certified Pro Installer</a> for Trex, Deckorators and Fortress, that coverage on qualifying projects can include <strong>labor as well as material</strong>. A deck built by an uncertified installer usually gets material-only coverage, so you would pay someone to tear out and reinstall the replacement boards.</p>
+        <h2>Why we can offer seven years</h2>
+        <ul class="check-list">
+          <li><strong>Materials that don't rot:</strong> <a href="/steel-deck-framing">Fortress steel framing</a>, <a href="/oc-lumber">OC Lumber</a>, or wood framing protected with G-Tape, under capped composite and PVC boards.</li>
+          <li><strong>Installed to spec:</strong> every product goes in the way the manufacturer requires, with the right gaps, fasteners and spacing.</li>
+          <li><strong>Built for Utah weather:</strong> we plan for snow loads, freeze-thaw and drainage from the start.</li>
+          <li><strong>The owner checks the work:</strong> Levi stays on every project from the first call to the walkthrough.</li>
+        </ul>
+      </div>
+      <div class="grid">
+        <Photo src="/images/projects/saratoga-springs-dark-cocoa/two-tone-timbertech-step-detail" alt="Close-up of two-tone TimberTech steps built by TC Decks" />
+        <Photo src="/images/ideas/steel-frame-second-story-deck" alt="Steel deck framing under a second-story deck" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>What we go over at your walkthrough</h2>
+      <p>When your deck is done, we walk it with you and go over how to care for the boards, safe snow removal, cleaning, and anything specific to your lighting or drainage. See our <a href="/blog/winter-deck-care-guide-for-saratoga-springs-homeowners">winter deck care guide</a> for Utah homeowners.</p>
+      <Faqs faqs={faqs} />
+      <p>Questions about the warranty on a specific product? <a href="/contact">Ask us</a> or call {business.phone}. See also <a href="/our-process">our process</a> and <a href="/project-showcase">recent projects</a>.</p>
+    </div>
+  </section>
+</Base>

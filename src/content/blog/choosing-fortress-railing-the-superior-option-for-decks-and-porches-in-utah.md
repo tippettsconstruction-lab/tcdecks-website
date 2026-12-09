@@ -19,7 +19,7 @@ Why we like it for Utah:
 - **Low maintenance.** No staining or painting. Rinse it off once in a while.
 - **Clean, modern look** that goes with almost any decking color.
 
-You can see Fortress steel railing on the [covered American Walnut deck](/project-showcase#new-home-covered-deck) and the [Saratoga Springs Dark Cocoa deck](/project-showcase#saratoga-springs-dark-cocoa).
+You can see Fortress steel railing on the [covered American Walnut deck](/projects/new-home-covered-deck) and the [Saratoga Springs Dark Cocoa deck](/projects/saratoga-springs-dark-cocoa).
 
 As a certified Fortress Railing installer, we can offer manufacturer labor and material warranty coverage on qualifying projects. Check the manufacturer's warranty for the specific product.
 
@@ -27,13 +27,13 @@ As a certified Fortress Railing installer, we can offer manufacturer labor and m
 
 When the view is the reason you built the deck, glass is hard to beat. We install IG frameless glass railing, where the glass panels sit in low spigots with no top rail or posts in the way. Utah Valley, the lake or the mountains stay in full view.
 
-The [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak) uses IG illuminated glass railing. At night the top edge of the glass glows, outlining the deck against the valley lights.
+The [Pleasant Grove foothills deck](/projects/pleasant-grove-foothills-french-white-oak) uses IG illuminated glass railing. At night the top edge of the glass glows, outlining the deck against the valley lights.
 
 Things to know: glass needs occasional cleaning to stay clear, and it blocks wind, which is a bonus on breezy benches and canyon-mouth lots.
 
 ## Cable railing
 
-Cable railing uses thin horizontal stainless cables between posts. It's another good choice for keeping views open, with a lighter, more modern look than balusters. The [Draper deck](/project-showcase#draper-brownstone-slate-gray) has black aluminum cable railing with a bench built right into the rail line.
+Cable railing uses thin horizontal stainless cables between posts. It's another good choice for keeping views open, with a lighter, more modern look than balusters. The [Draper deck](/projects/draper-brownstone-slate-gray) has black aluminum cable railing with a bench built right into the rail line.
 
 Cables have to be tensioned correctly and checked over time, and the system has to meet code for openings. That's part of a proper install.
 
@@ -41,11 +41,11 @@ Cables have to be tensioned correctly and checked over time, and the system has 
 
 Not every railing should be see-through. Utah subdivisions often put backyards close together, and a hot tub or seating area may need privacy. TimberTech HideAway privacy screens are slatted panels that block sight lines and cut wind while still letting some light and air through.
 
-On the [Highland hot tub deck](/project-showcase#highland-english-walnut-hideaway), black HideAway screens close in the sides of a timber-frame pavilion. On the [Sundance cabin deck](/project-showcase#sundance-cabin-english-walnut), they screen a sauna and hot tub area.
+On the [Highland hot tub deck](/projects/highland-english-walnut-hideaway), black HideAway screens close in the sides of a timber-frame pavilion. On the [Sundance cabin deck](/projects/sundance-cabin-english-walnut), they screen a sauna and hot tub area.
 
 ## Composite railing
 
-Composite railing, like the Trex railing on the [Lindon deck](/project-showcase#lindon-trex-pebble-grey), matches the warmth of composite decking and comes in white, black and wood tones. Posts can be wrapped to match the fascia, and under-rail lights tuck into the top rail.
+Composite railing, like the Trex railing on the [Lindon deck](/projects/lindon-trex-pebble-grey), matches the warmth of composite decking and comes in white, black and wood tones. Posts can be wrapped to match the fascia, and under-rail lights tuck into the top rail.
 
 ## Porches need good railing too
 

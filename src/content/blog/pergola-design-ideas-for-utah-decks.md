@@ -11,7 +11,7 @@ Utah summers are bright and dry, and a deck that faces west or south can be too 
 
 A timber pergola is a frame of posts, beams and rafters with an open top. It gives filtered shade that moves through the day, and it frames the view without closing in the deck.
 
-- **Cedar** is a favorite wood for pergolas. It's naturally resistant to rot and insects, and it looks warm next to composite decking. On our [Santaquin pecan deck](/project-showcase#santaquin-pecan-pergola), a cedar pergola sits over TimberTech Pecan boards.
+- **Cedar** is a favorite wood for pergolas. It's naturally resistant to rot and insects, and it looks warm next to composite decking. On our [Santaquin pecan deck](/projects/santaquin-pecan-pergola), a cedar pergola sits over TimberTech Pecan boards.
 - **Rafter spacing** decides how much shade you get. Tighter rafters, or a second layer of purlins on top, cast more shade.
 - **Finish.** We seal exposed wood with Messmer's UV Plus so it holds its color in Utah's strong sun.
 

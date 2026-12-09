@@ -3,27 +3,75 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import { projects as galleries } from '../data/projects';
+import { projectDetails, projectTags } from '../data/projectDetails';
 import { breadcrumbSchema } from '../lib/schema';
 
+const withPages = galleries.filter((g) => projectDetails[g.slug]);
+const extras = galleries.filter((g) => !projectDetails[g.slug]);
+const usedTags = projectTags.filter((t) => withPages.some((g) => projectDetails[g.slug].tags.includes(t)));
+const slugify = (t: string) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Base
   title="Deck Projects & Photo Gallery | Utah County | TC Decks"
   description="See composite decks, pergolas, stairs and railings built by TC Decks in Saratoga Springs, Lehi, Provo and across Utah County."
   schema={[breadcrumbSchema([{ name: 'Projects', path: '/project-showcase' }])]}
 >
-  <PageHero eyebrow="Our work" title="Deck projects across Utah County" lead="A few recent builds. Ask us for addresses of finished decks near you that you can drive by." crumbs={[{ name: 'Projects', path: '/project-showcase' }]} />
-  {galleries.map((g) => (
-    <section class="section">
+  <PageHero eyebrow="Our work" title="Deck projects across Utah County" lead="Recent builds across Utah and Salt Lake Counties. Open any project for the materials, colors and more photos, or ask us for addresses of finished decks near you that you can drive by." crumbs={[{ name: 'Projects', path: '/project-showcase' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+        {usedTags.map((t) => <button type="button" class="chip" data-filter={slugify(t)} aria-pressed="false">{t}</button>)}
+      </div>
+      <div class="grid grid-3 cards">
+        {withPages.map((g) => {
+          const d = projectDetails[g.slug];
+          return (
+            <a id={g.slug} class="card proj-card" href={`/projects/${g.slug}`} data-tags={d.tags.map(slugify).join(' ')}>
+              {g.photos[0] && <Photo sizes="grid-3" src={g.photos[0].src} alt={g.photos[0].alt} />}
+              {d.city && <span class="eyebrow">{d.city}</span>}
+              <strong>{d.name}</strong>
+              <span class="small">{d.materials[0]}</span>
+              <span class="more">View project →</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  {extras.map((g) => (
+    <section class="section alt">
       <div class="wrap">
         <h2 id={g.slug}>{g.title}</h2>
         <p class="lead">{g.summary}</p>
-        {g.link && <p><a href={g.link.href} target="_blank" rel="noopener">{g.link.label}</a></p>}
         <div class="grid grid-3">{g.photos.map((ph) => <Photo sizes="grid-3" src={ph.src} alt={ph.alt} />)}</div>
       </div>
     </section>
   ))}
-  <section class="section alt">
-    <div class="wrap"><h2>Want to see more?</h2><p>Browse hundreds of photos by feature in our <a href="/design-ideas">design ideas</a>, or follow us on <a href="https://www.instagram.com/tcdecks/">Instagram</a>.</p></div>
+  <section class="section">
+    <div class="wrap"><h2>Want to see more?</h2><p>Browse hundreds of photos by feature in our <a href="/design-ideas">design ideas</a>, get our <a href="/design-guide">free design guide</a>, or follow us on <a href="https://www.instagram.com/tcdecks/">Instagram</a>. Ready to talk about yours? <a href="/contact">Get a free estimate</a>.</p></div>
   </section>
 </Base>
-<style>.proj { margin: 0; } figcaption { margin-top: 8px; color: var(--ink-soft); }</style>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+  .chip.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+  .proj-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+  .proj-card .eyebrow { margin: 8px 0 0; }
+  .proj-card .more { font-weight: 700; color: var(--accent); margin-top: auto; }
+  .proj-card[hidden] { display: none; }
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('.filters');
+  const cards = [...document.querySelectorAll<HTMLElement>('.proj-card')];
+  if (bar) {
+    bar.hidden = false;
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+      if (!btn) return;
+      const f = btn.dataset.filter!;
+      bar.querySelectorAll('button').forEach((b) => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+      cards.forEach((c) => { c.hidden = f !== 'all' && !(c.dataset.tags ?? '').split(' ').includes(f); });
+    });
+  }
+</script>

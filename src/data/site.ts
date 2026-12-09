@@ -13,7 +13,7 @@ export const business = {
   region: 'UT',
   hours: 'Mon–Sat, 7am–8pm',
   hoursSchema: ['Mo-Sa 07:00-20:00'],
-  rating: { value: 4.9, count: 44 },
+  rating: { value: 4.9, count: 49 },
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag.
   gaId: 'G-FDHC2FZT0R',
   social: {
@@ -97,6 +97,31 @@ export const services = [
     slug: 'porches-railings',
     name: 'Porches & Railings',
     short: 'Front porches, stairs, and Fortress steel, glass or cable railing.',
+  },
+  {
+    slug: 'second-story-decks',
+    name: 'Second-Story & Multi-Level Decks',
+    short: 'Tall decks with stairs, a dry patio below and room to spread out.',
+  },
+  {
+    slug: 'pool-decks',
+    name: 'Pool Decks',
+    short: 'Rot-proof framing and boards that stand up to splash and sun.',
+  },
+  {
+    slug: 'rooftop-decks',
+    name: 'Rooftop Decks',
+    short: 'Decks on pool houses, garages and flat roofs, with railing that keeps the view.',
+  },
+  {
+    slug: 'deck-railings',
+    name: 'Deck Railings',
+    short: 'Fortress steel, frameless glass, cable, privacy screens and custom rail.',
+  },
+  {
+    slug: 'deck-lighting',
+    name: 'Deck Lighting',
+    short: 'Stair, post, under-rail and fiber optic lights, planned with the build.',
   },
   {
     slug: 'deck-replacement',

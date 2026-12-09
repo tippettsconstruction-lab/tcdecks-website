@@ -20,7 +20,7 @@ What you can do depends mostly on the height of the deck.
 
 The simplest storage upgrade is skirting: panels that close in the sides of the deck so the space underneath is hidden and protected. Add a door or two and it becomes a storage area.
 
-Our [back porch with built-in storage](/project-showcase#back-porch-storage) is a good example. We skirted the base of a raised porch and built cabinet doors with a diagonal board pattern, so the space underneath works as storage and the porch still looks finished from the yard.
+Our [back porch with built-in storage](/projects/back-porch-storage) is a good example. We skirted the base of a raised porch and built cabinet doors with a diagonal board pattern, so the space underneath works as storage and the porch still looks finished from the yard.
 
 Skirting can match the deck's fascia, use the same composite boards as the decking or go with lattice or slats if you want airflow. Leave enough ventilation so moisture doesn't get trapped under the deck.
 
