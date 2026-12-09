@@ -5,14 +5,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faqs from '../components/Faqs.astro';
 import Photo from '../components/Photo.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import DeckEstimator from '../components/DeckEstimator.astro';
 import QuoteFormSlim from '../components/QuoteFormSlim.astro';
 import YouTubeVideo from '../components/YouTubeVideo.astro';
 import { business } from '../data/site';
 import { videos } from '../data/videos';
 import { faqSchema, breadcrumbSchema } from '../lib/schema';
 import {
-  basis, typicalProject, mostProjects, smallestProject, costTable, estimator, ownTrend, examples,
+  basis, typicalProject, mostProjects, smallestProject, costTable, ownTrend, examples,
   woodRefinishPerSqFt, woodRefinishSource, costVsValue, costVsValueNational2025, costVsValueSource, fmtRange,
 } from '../data/pricing';
 
@@ -393,42 +393,8 @@ const jump = [
   <section class="section" id="estimator">
     <div class="wrap">
       <h2>Deck cost estimator</h2>
-      <p class="lead">Get a ballpark range in under a minute, built from the same numbers as the table above. It is a starting point, not a quote.</p>
-      <div class="est">
-        <form class="card est-form" id="est" onsubmit="return false">
-          <div class="row2">
-            <label>Width along the house (ft)<input type="number" name="w" value="20" min="4" max="100" inputmode="decimal" /></label>
-            <label>Depth out from the house (ft)<input type="number" name="d" value="16" min="4" max="60" inputmode="decimal" /></label>
-          </div>
-          <label>Type of deck<select name="base">{estimator.base.map((o, i) => <option value={o.id} selected={i === 1}>{o.label}</option>)}</select></label>
-          <label>Decking<select name="boards">{estimator.boards.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
-          <label>Framing<select name="framing">{estimator.framing.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
-          <label>Railing<select name="railing">{estimator.railing.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
-          <div class="row2">
-            <label>Cover<select name="cover">{estimator.covers.map((o) => <option value={o.id}>{o.label}</option>)}</select></label>
-            <label>Covered area (sq ft)<input type="number" name="coverArea" value="200" min="0" max="2000" inputmode="decimal" /></label>
-          </div>
-          <div class="row2">
-            <label>Extra stair sets<input type="number" name="extraStairs" value="0" min="0" max="4" /></label>
-            <label class="inline"><input type="checkbox" name="lighting" /> Add a lighting package</label>
-          </div>
-        </form>
-        <div class="card est-result" aria-live="polite">
-          <p class="small">Estimated range</p>
-          <p class="est-total" id="est-total">–</p>
-          <ul class="small" id="est-lines"></ul>
-          <p class="small">Includes footings, framing, hidden fasteners, one set of stairs, cleanup and our 7-year workmanship warranty. Final price depends on your site and design.</p>
-          <a class="btn btn-primary" href="#send">Send this to TC Decks</a>
-          <p class="small"><a href={wisetack} target="_blank" rel="noopener">See monthly payment options</a></p>
-        </div>
-      </div>
-      <script type="application/json" id="est-data" set:html={JSON.stringify(estimator)} />
-
-      <div class="send" id="send">
-        <h2>Get your exact price</h2>
-        <p>Send your details and we'll call you for a free phone estimate. Your estimator choices are sent along with the form.</p>
-        <QuoteForm />
-      </div>
+      <p class="lead">Five quick questions, built from the same numbers as the table above. It is a starting point, not a quote. You can also open it on its <a href="/deck-cost-estimator">own page</a>.</p>
+      <DeckEstimator />
     </div>
   </section>
 </Base>
@@ -481,71 +447,4 @@ const jump = [
   .data summary { cursor: pointer; font-weight: 600; }
   .finance { display: grid; gap: 12px; border-left: 6px solid var(--accent); }
   @media (min-width: 900px) { .finance { grid-template-columns: 2fr 1fr; align-items: center; } }
-  .est { display: grid; gap: 20px; margin-top: 1rem; }
-  @media (min-width: 900px) { .est { grid-template-columns: 3fr 2fr; align-items: start; } .est-result { position: sticky; top: 90px; } }
-  .est > * { min-width: 0; }
-  .est-form label { display: flex; flex-direction: column; margin-bottom: 14px; min-width: 0; }
-  .est-form select, .est-form input[type=number] { width: 100%; max-width: 100%; }
-  .est-form label.inline { flex-direction: row; align-items: center; gap: 8px; font-weight: 600; margin-top: 1.6rem; }
-  .row2 { display: grid; gap: 0 14px; }
-  @media (min-width: 540px) { .row2 { grid-template-columns: 1fr 1fr; } }
-  .est-total { font-size: 2.1rem; font-weight: 800; margin: 0; }
-  #est-lines { padding-left: 1.1rem; }
-  .send { margin-top: 48px; max-width: 46rem; }
 </style>
-
-<script>
-  type R = { low: number; high: number };
-  type Opt = { id: string; label: string; r: R };
-  type Data = { base: Opt[]; boards: Opt[]; framing: Opt[]; railing: Opt[]; covers: Opt[]; extraStairs: R; lighting: R };
-  const el = document.getElementById('est-data');
-  const form = document.getElementById('est') as HTMLFormElement | null;
-  if (el && form) {
-    const data = JSON.parse(el.textContent || '{}') as Data;
-    const total = document.getElementById('est-total')!;
-    const list = document.getElementById('est-lines')!;
-    const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
-    const pick = (opts: Opt[], id: string) => opts.find((o) => o.id === id) ?? opts[0];
-    let summary = '';
-
-    const calc = () => {
-      const f = new FormData(form);
-      const num = (k: string, min: number) => Math.max(min, Number(f.get(k)) || 0);
-      const w = num('w', 1), d = num('d', 1), stairs = num('extraStairs', 0), coverArea = num('coverArea', 0);
-      const area = Math.round(w * d);
-      const base = pick(data.base, String(f.get('base')));
-      const boards = pick(data.boards, String(f.get('boards')));
-      const frame = pick(data.framing, String(f.get('framing')));
-      const rail = pick(data.railing, String(f.get('railing')));
-      const cover = pick(data.covers, String(f.get('cover')));
-      const parts: [string, R, number][] = [
-        [`${area} sq ft, ${base.label.toLowerCase()}`, base.r, area],
-        [boards.label, boards.r, area],
-        [`${frame.label} framing`, frame.r, area],
-        [`${rail.label} railing`, rail.r, base.id === 'low' ? 0 : area],
-        [`${cover.label} over ${coverArea} sq ft`, cover.r, cover.id === 'none' ? 0 : coverArea],
-        [`${stairs} extra stair set${stairs === 1 ? '' : 's'}`, data.extraStairs, stairs],
-      ];
-      if (f.get('lighting')) parts.push(['Lighting package', data.lighting, 1]);
-      const used = parts.filter(([, r, q], i) => q > 0 && (i === 0 || r.high > 0));
-      const low = used.reduce((s, [, r, q]) => s + r.low * q, 0);
-      const high = used.reduce((s, [, r, q]) => s + r.high * q, 0);
-      const lo = Math.floor(low / 500) * 500, hi = Math.ceil(high / 500) * 500;
-      total.textContent = `${usd(lo)}–${usd(hi)}`;
-      list.innerHTML = '';
-      used.forEach(([label]) => { const li = document.createElement('li'); li.textContent = label; list.append(li); });
-      summary = `Pricing estimator: ${usd(lo)}–${usd(hi)} for ${used.map(([l]) => l).join('; ')}`;
-    };
-    form.addEventListener('input', calc);
-    form.addEventListener('change', calc);
-    calc();
-
-    // Copy the estimator result into whichever estimate form is sent, so we see it with the request.
-    document.querySelectorAll<HTMLFormElement>('form[name="estimate"]').forEach((qf) => {
-      qf.addEventListener('submit', () => {
-        const design = qf.elements.namedItem('design') as HTMLInputElement | null;
-        if (design && !design.value) design.value = summary;
-      }, true);
-    });
-  }
-</script>

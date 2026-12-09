@@ -1,7 +1,7 @@
 ---
 // Short version of the estimate form (name, phone, city, project) for the top of the pricing page.
 // Posts to the same Netlify form as QuoteForm, so submissions land in the same place and email.
-// The page must also include QuoteForm (or its script) so form_seconds is filled in for the spam check.
+// The page must also include QuoteForm or DeckEstimator (their scripts fill form_seconds for the spam check).
 import { cities } from '../data/site';
 interface Props { heading?: string; }
 const { heading = 'Get your free estimate' } = Astro.props;

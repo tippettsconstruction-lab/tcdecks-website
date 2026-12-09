@@ -1,0 +1,45 @@
+---
+// Instant deck cost estimator. Numbers live in src/data/pricing.ts; the widget is DeckEstimator.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faqs from '../components/Faqs.astro';
+import DeckEstimator from '../components/DeckEstimator.astro';
+import { business } from '../data/site';
+import { faqSchema, breadcrumbSchema } from '../lib/schema';
+import { basis, typicalProject, fmtRange } from '../data/pricing';
+
+const path = '/deck-cost-estimator';
+const faqs = [
+  { q: 'How accurate is the estimator?', a: `It uses the same per-square-foot ranges as ${basis.proposals} of our own written proposals from ${basis.from} to ${basis.to}. Most real projects land inside the range it shows. Your yard, access, height and design details set the final price, which we confirm in a free phone estimate.` },
+  { q: 'Do I have to give my contact info to see a price?', a: 'No. The range shows as soon as you answer the five questions. If you want an exact price, you can send the estimate to us and we will call you.' },
+  { q: 'What does the range include?', a: 'Footings, framing, TimberTech decking with hidden fasteners, Fortress railing (unless the deck is low enough not to need it), one set of stairs, cleanup and our 7-year workmanship warranty.' },
+  { q: 'What does a typical deck cost?', a: `Half of our recent new decks and full rebuilds came in between ${fmtRange(typicalProject)}. See the full price breakdown on our deck pricing page.` },
+];
+---
+<Base
+  title="Deck Cost Estimator: Instant Utah Price Range | TC Decks"
+  description={`Answer 5 quick questions and see a ballpark price for your new deck, built from ${basis.proposals} real TC Decks proposals. No contact info needed.`}
+  schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Deck Pricing', path: '/how-much-does-a-deck-cost-in-utah' }, { name: 'Deck Cost Estimator', path }])]}
+>
+  <PageHero
+    eyebrow="Instant estimate"
+    title="What will my deck cost?"
+    lead="Answer five quick questions and see a ballpark range in about a minute. The prices come from our own recent proposals, not national averages, and you don't need to give us your contact info to see them."
+    crumbs={[{ name: 'Deck Pricing', path: '/how-much-does-a-deck-cost-in-utah' }, { name: 'Deck Cost Estimator', path }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <DeckEstimator />
+      <p class="small after">Want to see where these numbers come from? Read our <a href="/how-much-does-a-deck-cost-in-utah">full deck pricing guide</a>, or <a href="/deck-planner">sketch your deck</a> and send it to us. Questions? Call <a href={business.phoneHref}>{business.phone}</a>.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose"><Faqs faqs={faqs} heading="About the estimator" /></div>
+  </section>
+</Base>
+
+<style>
+  .after { margin-top: 16px; max-width: 46rem; }
+</style>

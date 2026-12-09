@@ -48,33 +48,47 @@ export const costTable: CostRow[] = [
 ];
 
 // Estimator inputs. Base price per sq ft already includes framing, footings, decking, standard railing and one set of stairs.
+// Step-by-step estimator (/deck-cost-estimator and the end of the pricing page).
+// Per-sq-ft numbers match costTable; photos are TC Decks builds (base path, no size suffix).
 export const estimator = {
+  sizes: [
+    { id: 's', label: 'Small', note: '150–250 sq ft, about 12 × 16', area: 200 },
+    { id: 'm', label: 'Medium', note: '250–350 sq ft, about 16 × 20', area: 300 },
+    { id: 'l', label: 'Family size', note: '350–450 sq ft, about 20 × 20', area: 400 },
+    { id: 'xl', label: 'Large', note: '450–550 sq ft, about 20 × 25', area: 500 },
+    { id: 'xxl', label: 'Extra large', note: '550+ sq ft', area: 650 },
+  ],
   base: [
-    { id: 'low', label: 'Low deck, no railing', r: { low: 50, high: 70 } },
-    { id: 'standard', label: 'Standard deck with railing and stairs', r: { low: 60, high: 80 } },
-    { id: 'high', label: 'Elevated or second story', r: { low: 70, high: 100 } },
+    { id: 'low', label: 'Low to the ground', note: 'No railing needed', r: { low: 50, high: 70 }, photo: '/images/ideas/picture-frame-border-composite-deck' },
+    { id: 'standard', label: 'Standard height', note: 'Railing and a set of stairs', r: { low: 60, high: 80 }, photo: '/images/ideas/gray-composite-deck-black-railing' },
+    { id: 'high', label: 'Elevated or second story', note: 'Tall posts, longer stairs', r: { low: 70, high: 100 }, photo: '/images/ideas/steel-frame-second-story-deck' },
   ],
   boards: [
-    { id: 'good', label: 'TimberTech Good (Prime+, Premier, Terrain)', r: { low: 0, high: 0 } },
-    { id: 'better', label: 'TimberTech Better (Harvest, Landmark, Reserve)', r: { low: 3, high: 10 } },
-    { id: 'best', label: 'TimberTech Best (Legacy, Vintage)', r: { low: 5, high: 20 } },
+    { id: 'good', label: 'Good', note: 'TimberTech Prime+, Premier, Terrain', r: { low: 0, high: 0 }, photo: '/images/ideas/gray-composite-deck-mountain-view-railing' },
+    { id: 'better', label: 'Better', note: 'TimberTech Harvest, Landmark, Reserve', r: { low: 3, high: 10 }, photo: '/images/projects/saratoga-springs-french-white-oak/timbertech-french-white-oak-american-walnut-steps' },
+    { id: 'best', label: 'Best', note: 'TimberTech Legacy, Vintage', r: { low: 5, high: 20 }, photo: '/images/projects/highland-legacy-pecan-covered/legacy-pecan-deck-mountain-view-black-railing' },
   ],
   framing: [
-    { id: 'wood', label: 'Pressure-treated wood with G-Tape', r: { low: 0, high: 0 } },
-    { id: 'steel', label: 'Fortress Evolution steel', r: { low: 35, high: 42 } },
+    { id: 'wood', label: 'Wood framing', note: 'Pressure-treated, with joist tape', r: { low: 0, high: 0 } },
+    { id: 'steel', label: 'Fortress steel framing', note: 'Won’t rot, warp or burn', r: { low: 35, high: 42 } },
   ],
   railing: [
-    { id: 'standard', label: 'Fortress FE26 (standard)', r: { low: 0, high: 0 } },
-    { id: 'premium', label: 'Cable or glass', r: { low: 10, high: 25 } },
+    { id: 'standard', label: 'Fortress aluminum', note: 'Our standard black railing', r: { low: 0, high: 0 }, photo: '/images/ideas/front-deck-black-railing' },
+    { id: 'premium', label: 'Cable or glass', note: 'More open view', r: { low: 10, high: 25 }, photo: '/images/ideas/glass-panel-deck-railing-stairs' },
   ],
   covers: [
-    { id: 'none', label: 'No cover', r: { low: 0, high: 0 } },
-    { id: 'pergola', label: 'Wood pergola', r: { low: 45, high: 80 } },
-    { id: 'roof', label: 'Solid roof', r: { low: 75, high: 150 } },
-    { id: 'louvered', label: 'Louvered roof', r: { low: 120, high: 130 } },
+    { id: 'none', label: 'No cover', note: 'Open to the sky', r: { low: 0, high: 0 }, photo: '' },
+    { id: 'pergola', label: 'Wood pergola', note: 'Filtered shade', r: { low: 45, high: 80 }, photo: '/images/ideas/cedar-pergola-composite-deck' },
+    { id: 'roof', label: 'Solid roof', note: 'Full shade and rain cover', r: { low: 75, high: 150 }, photo: '/images/ideas/gable-roof-covered-deck-stone-columns' },
+    { id: 'louvered', label: 'Louvered roof', note: 'Open or close the slats', r: { low: 120, high: 130 }, photo: '' },
+  ],
+  coverShare: [
+    { id: 'half', label: 'About half the deck', share: 0.5 },
+    { id: 'all', label: 'The whole deck', share: 1 },
   ],
   extraStairs: { low: 3250, high: 4900 },
   lighting: { low: 950, high: 1900 },
+  drainage: { low: 3000, high: 8300 },
 };
 
 // Our own price history: median installed price per sq ft for a standard TimberTech deck with Fortress
