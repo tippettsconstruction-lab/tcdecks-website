@@ -427,6 +427,7 @@ const jump = [
       <div class="send" id="send">
         <h2>Get your exact price</h2>
         <p>Send your details and we'll call you for a free phone estimate. Your estimator choices are sent along with the form.</p>
+        {business.bookingUrl && <p>Rather pick the time yourself? <a href="/schedule-estimate">Schedule your estimate call</a>.</p>}
         <QuoteForm />
       </div>
     </div>

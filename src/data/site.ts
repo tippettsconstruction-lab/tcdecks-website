@@ -16,6 +16,11 @@ export const business = {
   rating: { value: 4.9, count: 49 },
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag.
   gaId: 'G-FDHC2FZT0R',
+  // Google Calendar appointment schedule for free phone estimates. Paste the booking page's
+  // embed URL (https://calendar.google.com/calendar/appointments/schedules/...?gv=true) or its
+  // share link (https://calendar.app.google/...). Empty = the /schedule-estimate page shows the
+  // form and phone instead, and the "Pick a call time" buttons stay hidden.
+  bookingUrl: '',
   social: {
     instagram: 'https://www.instagram.com/tcdecks/',
     youtube: 'https://www.youtube.com/@TCDecksUtah',

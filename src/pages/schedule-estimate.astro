@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faqs from '../components/Faqs.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+// Google Calendar booking pages can be embedded only from their full "schedules" URL.
+// A calendar.app.google share link is shown as a button that opens Google's page instead.
+const raw = business.bookingUrl.trim();
+const embedSrc = raw.includes('/appointments/schedules/')
+  ? raw + (raw.includes('gv=true') ? '' : (raw.includes('?') ? '&' : '?') + 'gv=true')
+  : '';
+
+const faqs = [
+  { q: 'How long is the call?', a: 'Plan on about 15 minutes. Levi asks about size, height, materials and features and gives you a ballpark range on the call.' },
+  { q: 'Does it cost anything?', a: 'No. Phone estimates are free, with no sales pitch. If your project is a good fit, the next step is a site visit to measure and finalize the details.' },
+  { q: 'What should I have ready?', a: 'A rough size, how high the deck sits off the ground, the decking and railing you like, and any extras such as a roof, hot tub, lighting or stairs. Photos help but are not required.' },
+  { q: 'None of the times work for me.', a: `Call or text ${business.phone} (${business.hours}) or send the form below and Levi will find a time with you.` },
+];
+---
+<Base
+  title="Schedule Your Free Phone Estimate | TC Decks Utah"
+  description="Pick a time for a free 15-minute phone estimate with Levi Tippetts of TC Decks. Get a ballpark price for your new Utah deck, no sales pitch."
+  schema={[breadcrumbSchema([{ name: 'Contact', path: '/contact' }, { name: 'Schedule a Call', path: '/schedule-estimate' }]), faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Free phone estimate"
+    title="Pick a time for your free estimate call"
+    lead="Choose a time that works for you and Levi will call you. In about 15 minutes you'll get a ballpark price for your deck, with no sales pitch."
+    crumbs={[{ name: 'Contact', path: '/contact' }, { name: 'Schedule a Call', path: '/schedule-estimate' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {embedSrc ? (
+        <div class="booking">
+          <iframe src={embedSrc} title="Book a free phone estimate with TC Decks" loading="lazy" width="100%" height="720"></iframe>
+        </div>
+      ) : raw ? (
+        <div class="booking-link">
+          <a class="btn btn-primary" href={raw} target="_blank" rel="noopener" data-booking>See open times and book</a>
+          <p class="small">Opens our booking page on Google Calendar.</p>
+        </div>
+      ) : (
+        <p class="big-note">Online booking is coming soon. In the meantime, call or text <a href={business.phoneHref}>{business.phone}</a> or send the form below and Levi will set up a time with you.</p>
+      )}
+      <p class="small center">Rather talk now? Call or text <a href={business.phoneHref}>{business.phone}</a>, {business.hours}.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>What happens on the call</h2>
+        <ol>
+          <li><strong>Your project.</strong> Size, height, stairs, and whether it's a new deck or a tear-out and rebuild.</li>
+          <li><strong>Materials.</strong> Decking such as <a href="/timbertech-decks">TimberTech</a> or <a href="/trex-decks">Trex</a>, <a href="/steel-deck-framing">steel or wood framing</a>, and <a href="/deck-railings">railing</a>.</li>
+          <li><strong>Ballpark price.</strong> A range based on real TC Decks proposals. See our <a href="/how-much-does-a-deck-cost-in-utah">pricing guide</a> to get a head start.</li>
+          <li><strong>Next steps.</strong> If it's a good fit, we schedule a site visit to measure. Booked projects get a 3D rendering of the deck on your home.</li>
+        </ol>
+        <p>Thinking about payments? You can <a href="/financing">check financing through Wisetack</a> before the call, up to $65,000.</p>
+        <Faqs faqs={faqs} />
+      </div>
+      <div>
+        <h2>Or send your details</h2>
+        <p>Not ready to pick a time? Send a few details and we'll call you back.</p>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .booking { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+  .booking iframe { display: block; border: 0; width: 100%; min-height: 720px; }
+  .booking-link { text-align: center; padding: 1.5rem 0; }
+  .booking-link .btn { font-size: 1.15rem; }
+  .big-note { font-size: 1.15rem; max-width: 46rem; }
+  .small { font-size: .9rem; color: var(--ink-soft); }
+  .center { text-align: center; margin-top: 1rem; }
+</style>
