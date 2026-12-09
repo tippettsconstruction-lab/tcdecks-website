@@ -36,7 +36,7 @@ Most homes in newer Utah County and Salt Lake County neighborhoods have the back
 
 **Very heavy loads.** Big outdoor kitchens with stone counters can go on a deck, but they need to be planned into the framing. On grade, a patio handles the weight without extra structure.
 
-We build decks, not concrete or paver patios. If a patio is the right answer for your yard, I'll tell you and point you toward a good concrete or hardscape contractor.
+We don't install pavers. If a concrete patio is the right answer for your yard, or you want one under or beside your new deck, we can bring in a concrete specialist and include it in your total project price, so you still have one contractor and one bid.
 
 ## Utah weather: heat and snow
 
@@ -56,4 +56,4 @@ At ground level, a basic patio usually costs less than a deck of the same size. 
 
 Some of our favorite builds combine the two: a second-story deck off the kitchen and a patio underneath, tied together with wide stairs. Our [Parade of Homes deck in Saratoga Springs](/project-showcase#parade-of-homes-tiger-wood) and the [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak) both work this way.
 
-Not sure which fits your yard? [Call for a free phone estimate](/contact) and tell us about your lot. If a patio is the better choice, I'll say so.
+Not sure which fits your yard? [Call for a free phone estimate](/contact) and tell us about your lot. If a patio is the better choice, I'll say so, and we can price the concrete into the same project.
