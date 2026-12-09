@@ -56,6 +56,8 @@ const lines = [
   '/cookie-policy  /privacy  301',
   '/about-us  /about  301',
   '/deck-cost-utah  /how-much-does-a-deck-cost-in-utah  301',
+  '/pricing  /how-much-does-a-deck-cost-in-utah  301',
+  '/deck-pricing  /how-much-does-a-deck-cost-in-utah  301',
   '/owens-corning  /oc-lumber  301',
   '/deck-repair  /deck-replacement  301',
   '/design-ideas/decking-colors  /design-ideas/composite-decking  301',

@@ -1,0 +1,41 @@
+---
+// Short version of the estimate form (name, phone, city, project) for the top of the pricing page.
+// Posts to the same Netlify form as QuoteForm, so submissions land in the same place and email.
+// The page must also include QuoteForm (or its script) so form_seconds is filled in for the spam check.
+import { cities } from '../data/site';
+interface Props { heading?: string; }
+const { heading = 'Get your free estimate' } = Astro.props;
+---
+<form name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company" class="slim">
+  <input type="hidden" name="form-name" value="estimate" />
+  <p class="hidden"><label>Leave blank <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+  <input type="hidden" name="form_seconds" />
+  <input type="hidden" name="design" />
+  <p class="slim-head">{heading}</p>
+  <p class="slim-sub">Free over the phone. No sales pitch.</p>
+  <label class="sr" for="s-name">Name</label>
+  <input id="s-name" name="name" placeholder="Name" autocomplete="name" required />
+  <label class="sr" for="s-phone">Phone</label>
+  <input id="s-phone" name="phone" type="tel" placeholder="Phone" autocomplete="tel" inputmode="tel" pattern="[0-9\(\)\-+. ]{10,}" title="Please enter a 10-digit phone number" required />
+  <label class="sr" for="s-city">City</label>
+  <select id="s-city" name="city">
+    {cities.map((c) => <option>{c.name}</option>)}
+    <option>Other</option>
+  </select>
+  <label class="sr" for="s-project">Project</label>
+  <select id="s-project" name="project">
+    <option>New deck</option>
+    <option>Replace / rebuild existing deck</option>
+    <option>Pergola or covered patio</option>
+    <option>Not sure yet</option>
+  </select>
+  <button class="btn btn-primary" type="submit">Get My Free Estimate</button>
+</form>
+<style>
+  .slim { background: var(--dark); color: #fff; border-radius: var(--radius); padding: 22px; display: grid; gap: 10px; box-shadow: var(--shadow); }
+  .slim-head { font-size: 1.3rem; font-weight: 800; margin: 0; }
+  .slim-sub { margin: 0 0 4px; color: var(--silver); font-size: 0.95rem; }
+  .slim input, .slim select { width: 100%; }
+  .slim .btn { width: 100%; border: 0; cursor: pointer; font-size: 1rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
