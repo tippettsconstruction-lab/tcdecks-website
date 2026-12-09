@@ -54,6 +54,6 @@ At ground level, a basic patio usually costs less than a deck of the same size. 
 
 ## The best of both
 
-Some of our favorite builds combine the two: a second-story deck off the kitchen and a patio underneath, tied together with wide stairs. Our [Parade of Homes deck in Saratoga Springs](/project-showcase#parade-of-homes-tiger-wood) and the [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak) both work this way.
+Some of our favorite builds combine the two: a second-story deck off the kitchen and a patio underneath, tied together with wide stairs. Our [Parade of Homes deck in Saratoga Springs](/projects/parade-of-homes-tiger-wood) and the [Pleasant Grove foothills deck](/projects/pleasant-grove-foothills-french-white-oak) both work this way.
 
 Not sure which fits your yard? [Call for a free phone estimate](/contact) and tell us about your lot. If a patio is the better choice, I'll say so, and we can price the concrete into the same project.

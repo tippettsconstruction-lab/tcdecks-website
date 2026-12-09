@@ -46,7 +46,7 @@ See styles and materials in our [pergola design ideas](/blog/pergola-design-idea
 
 ## Can you have both?
 
-Yes, and it's one of our favorite layouts. A covered section next to the house for dining and all-weather use, with a pergola or open deck beyond it for sun and views. The [Santaquin pergola deck](/project-showcase#santaquin-pecan-pergola) and the [Highland timber pavilion](/project-showcase#highland-english-walnut-hideaway) show two very different ways to handle shade.
+Yes, and it's one of our favorite layouts. A covered section next to the house for dining and all-weather use, with a pergola or open deck beyond it for sun and views. The [Santaquin pergola deck](/projects/santaquin-pecan-pergola) and the [Highland timber pavilion](/projects/highland-english-walnut-hideaway) show two very different ways to handle shade.
 
 ## Plan the shade with the deck
 

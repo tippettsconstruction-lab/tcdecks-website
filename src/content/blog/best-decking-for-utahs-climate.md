@@ -45,7 +45,7 @@ Natural wood still has a look nothing else matches, and some homeowners love it.
 - **Hot, west-facing decks:** Light-colored PVC. More in [does composite decking get hot in the Utah sun?](/blog/does-composite-decking-get-hot-in-the-utah-sun)
 - **Hot tubs and saunas:** PVC, with no scalloped boards. See [hot tub, cold plunge and sauna decks](/blog/hot-tub-cold-plunge-and-sauna-decks).
 - **Pool decks:** PVC on an OC Lumber frame. See the [best decking for pool decks](/blog/best-decking-and-framing-for-pool-decks-in-utah).
-- **Mountain cabins and heavy snow:** PVC with good texture for traction, and a covered area near the door. Our [Sundance cabin deck](/project-showcase#sundance-cabin-english-walnut) is a good example.
+- **Mountain cabins and heavy snow:** PVC with good texture for traction, and a covered area near the door. Our [Sundance cabin deck](/projects/sundance-cabin-english-walnut) is a good example.
 
 ## Best colors for Utah
 
@@ -60,6 +60,6 @@ Even the best board is only as good as what's under it. In Utah, a standard wood
 
 ## My pick for my own deck
 
-TimberTech Advanced PVC in French White Oak with American Walnut accents, on a black OC Lumber frame. You can see French White Oak on our [Pleasant Grove foothills deck](/project-showcase#pleasant-grove-foothills-french-white-oak).
+TimberTech Advanced PVC in French White Oak with American Walnut accents, on a black OC Lumber frame. You can see French White Oak on our [Pleasant Grove foothills deck](/projects/pleasant-grove-foothills-french-white-oak).
 
 Want to see what each board would cost for your deck? [Call for a free phone estimate](/contact). We quote a good, better and best option side by side so you can choose. Browse [TimberTech decks](/timbertech-decks) or [composite decks](/composite-decks) for more.

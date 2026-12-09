@@ -48,7 +48,7 @@ That's why OC Lumber is my first recommendation for pool deck framing. [OC Lumbe
 
 ## Pool houses and rooftop decks
 
-Pool decks aren't always at ground level. On a Provo project, we built a rooftop deck on top of a pool house, with composite decking and custom white railing in a geometric pattern, overlooking Utah Valley. See it in our [Provo projects](/project-showcase#provo-decks).
+Pool decks aren't always at ground level. On a Provo project, we built a rooftop deck on top of a pool house, with composite decking and custom white railing in a geometric pattern, overlooking Utah Valley. See it in our [Provo projects](/projects/provo-decks).
 
 ## Hot tubs, too
 

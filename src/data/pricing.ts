@@ -97,7 +97,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'Lindon. About 300 sq ft, Trex Pebble Grey, composite railing, stair lights.',
     photo: '/images/projects/lindon-trex-pebble-grey/lindon-trex-pebble-grey-deck-stair-lights',
     alt: 'Trex Pebble Grey deck with white fascia and lit stairs in Lindon, Utah',
-    href: '/project-showcase#lindon-trex-pebble-grey',
+    href: '/projects/lindon-trex-pebble-grey',
     range: { low: 18000, high: 25000 },
   },
   {
@@ -105,7 +105,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'Saratoga Springs. TimberTech Coconut Husk with a Dark Cocoa border, Fortress railing, small covered corner.',
     photo: '/images/projects/saratoga-springs-dark-cocoa/aerial-timbertech-dark-cocoa-coconut-husk-deck-saratoga-springs',
     alt: 'Aerial view of a TimberTech Dark Cocoa and Coconut Husk deck in Saratoga Springs, Utah',
-    href: '/project-showcase#saratoga-springs-dark-cocoa',
+    href: '/projects/saratoga-springs-dark-cocoa',
     range: { low: 25000, high: 35000 },
   },
   {
@@ -113,7 +113,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'Eagle Mountain. About 400 sq ft of composite decking, black aluminum railing, side stairs.',
     photo: '/images/projects/eagle-mountain-second-story/eagle-mountain-second-story-composite-deck',
     alt: 'Second-story composite deck with black railing in Eagle Mountain, Utah',
-    href: '/project-showcase#eagle-mountain-second-story',
+    href: '/projects/eagle-mountain-second-story',
     range: { low: 28000, high: 40000 },
   },
   {
@@ -121,7 +121,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'Santaquin. Two-level TimberTech Pecan deck, rough-sawn wood pergola, wire panel railing.',
     photo: '/images/projects/santaquin-pecan-pergola/santaquin-timbertech-pecan-deck-cedar-pergola',
     alt: 'Two-level TimberTech Pecan deck with a natural wood pergola in Santaquin, Utah',
-    href: '/project-showcase#santaquin-pecan-pergola',
+    href: '/projects/santaquin-pecan-pergola',
     range: { low: 35000, high: 47000 },
   },
   {
@@ -129,7 +129,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'South Jordan. Covered second-story deck, black privacy panels, fiber optic lighting.',
     photo: '/images/projects/south-jordan-fiber-optic-privacy/privacy-railing-turquoise-accent-lights',
     alt: 'Covered second-story deck with black privacy railing and turquoise stair lights in South Jordan, Utah',
-    href: '/project-showcase#south-jordan-fiber-optic-privacy',
+    href: '/projects/south-jordan-fiber-optic-privacy',
     range: { low: 55000, high: 85000 },
   },
   {
@@ -137,7 +137,7 @@ export const examples: { title: string; spec: string; photo: string; alt: string
     spec: 'Saratoga Springs. Large second-story TimberTech Tiger Wood deck, custom fabricated railing, covered patio below.',
     photo: '/images/projects/parade-of-homes-tiger-wood/parade-of-homes-timbertech-tiger-wood-deck-saratoga-springs',
     alt: 'Parade of Homes deck in TimberTech Tiger Wood across the back of a Utah home',
-    href: '/project-showcase#parade-of-homes-tiger-wood',
+    href: '/projects/parade-of-homes-tiger-wood',
     range: { low: 60000, high: 90000 },
   },
 ];
