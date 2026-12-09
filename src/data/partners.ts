@@ -11,5 +11,4 @@ export const partners: Partner[] = [
   { key: 'fortress', name: 'Fortress Building Products Pro Installer', badge: 'Fortress', sub: 'Pro Installer', href: '/steel-deck-framing' },
   { key: 'oc-lumber', name: 'Owens Corning OC Lumber Pro Build Team', badge: 'OC Lumber', sub: 'Pro Build Team', href: '/oc-lumber' },
   { key: 'eva-last', name: 'Eva-Last', badge: 'Eva-Last', sub: 'Decking', href: '/composite-decks' },
-  { key: 'nadra', name: 'Proud member of NADRA, the North American Deck and Railing Association', badge: 'NADRA', sub: 'Proud Member', href: '/about' },
 ];

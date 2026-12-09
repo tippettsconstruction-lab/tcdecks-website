@@ -33,7 +33,7 @@ export const business = {
     'Fortress Building Products Pro Installer',
     'Owens Corning OC Lumber Pro Build Team',
   ],
-  memberships: ['North American Deck and Railing Association (NADRA)', 'National Association of Home Builders (NAHB)'],
+  memberships: ['National Association of Home Builders (NAHB)'],
   specialties: [
     'Composite deck installation',
     'PVC decking',
