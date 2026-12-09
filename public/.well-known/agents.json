@@ -1,15 +1,52 @@
 {
   "schema_version": "1.0",
   "name": "TC Decks",
-  "description": "TC Decks (Tippetts Construction) is a family-owned deck builder in Saratoga Springs, Utah, building custom composite decks, covered decks, pergolas, porches, railings and full deck tear-out and rebuilds across Utah County and Salt Lake County since 2005.",
+  "description": "TC Decks (Tippetts Construction) is a family-owned deck builder in Saratoga Springs, Utah, building custom composite decks, covered decks, pergolas, second-story, pool and rooftop decks, railings, lighting and full deck tear-out and rebuilds across Utah County and Salt Lake County since 2005.",
   "url": "https://www.tcdecksutah.com",
-  "capabilities": ["contact", "estimate-request", "deck-planner"],
+  "capabilities": [
+    "contact",
+    "estimate-request",
+    "deck-planner",
+    "pricing-guide",
+    "design-guide-download",
+    "project-portfolio"
+  ],
   "contact": "https://www.tcdecksutah.com/contact",
   "phone": "+1-801-472-8939",
   "endpoints": {
     "estimate_request": "https://www.tcdecksutah.com/contact",
     "deck_planner": "https://www.tcdecksutah.com/deck-planner",
     "llms_txt": "https://www.tcdecksutah.com/llms.txt",
-    "sitemap": "https://www.tcdecksutah.com/sitemap-index.xml"
+    "sitemap": "https://www.tcdecksutah.com/sitemap-index.xml",
+    "pricing_guide": "https://www.tcdecksutah.com/how-much-does-a-deck-cost-in-utah",
+    "design_guide": "https://www.tcdecksutah.com/design-guide",
+    "projects": "https://www.tcdecksutah.com/project-showcase",
+    "process": "https://www.tcdecksutah.com/our-process",
+    "warranty": "https://www.tcdecksutah.com/warranty",
+    "reviews": "https://www.tcdecksutah.com/testimonials",
+    "financing": "https://www.tcdecksutah.com/financing"
+  },
+  "service_area": [
+    "Utah County, UT",
+    "Salt Lake County, UT"
+  ],
+  "hours": "Mon-Sat 07:00-20:00",
+  "license": "Utah contractor license #5899795-5501",
+  "warranty": "7-year workmanship warranty plus manufacturer labor and material coverage as a certified Pro Installer",
+  "pricing": {
+    "typical_project_usd": [
+      15000,
+      33000
+    ],
+    "most_projects_usd": [
+      11000,
+      45000
+    ],
+    "timbertech_deck_with_railing_per_sq_ft_usd": [
+      60,
+      80
+    ],
+    "details": "https://www.tcdecksutah.com/how-much-does-a-deck-cost-in-utah",
+    "note": "Ranges from 42 TC Decks proposals (Jan 2025 to Sep 2026); free exact estimates by phone."
   }
 }
