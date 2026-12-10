@@ -14,6 +14,7 @@ const faqs = [
   { q: 'Can I see my deck before it is built?', a: 'Yes. Once your project is booked, we create a 3D design of your deck on your home so you can see the layout, colors and railing before construction starts.' },
   { q: 'What warranty do you offer?', a: 'Every deck includes a 7-year workmanship warranty, on top of the manufacturer warranty for your decking and railing. Because we are a certified Pro Installer for TimberTech, Trex, Deckorators and Fortress, that manufacturer coverage can include labor as well as material.' },
 ];
+import LogoStrip from '../components/LogoStrip.astro';
 ---
 <Base
   title="Deck Builder Utah County | Saratoga Springs | TC Decks"
@@ -58,6 +59,10 @@ const faqs = [
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="section logos-band">
+    <div class="wrap"><LogoStrip heading="Brands we build with" /></div>
   </section>
 
   <section class="section">
@@ -156,7 +161,7 @@ const faqs = [
         <p>Answer five quick questions about size, height, decking, railing and extras, and see a ballpark price in about a minute. The numbers come from our own recent proposals, and you don't need to give us your contact info to see them.</p>
         <div class="btn-row"><a class="btn btn-primary" href="/deck-cost-estimator">Get My Instant Estimate</a><a class="btn btn-ghost" href="/how-much-does-a-deck-cost-in-utah">See Our Pricing</a></div>
       </div>
-      <a class="mock" href="/deck-cost-estimator" aria-label="Open the deck cost estimator">
+      <a class="mock" href="/deck-cost-estimator" aria-hidden="true" tabindex="-1">
         <span class="mock-steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
         <span class="mock-label">Your ballpark range</span>
         <span class="mock-total">{fmtRange({ low: 19000, high: 26000 })}</span>
@@ -211,6 +216,7 @@ const faqs = [
   .badges { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .badges a { display: inline-block; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; padding: 4px 12px; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; background: rgba(0,0,0,0.25); }
   .badges a:hover { border-color: #fff; }
+  .logos-band { padding: 28px 0; border-bottom: 1px solid var(--line); }
   .steps { padding-left: 1.2rem; }
   .steps li { margin-bottom: 0.8rem; }
   .align { align-items: center; }

@@ -16,12 +16,12 @@ A ground screw is a heavy steel shaft with a helical thread, like a giant lag sc
 
 Utah soils give footings a hard time:
 
-- **Frost.** Water in the ground freezes and expands in winter. A footing that doesn't go below the frost line can get pushed up, then drop back down in spring. Your city's building department sets the minimum depth.
+- **Frost.** Water in the ground freezes and expands in winter. A footing that doesn't go below the frost line can get pushed up, then drop back down in spring. The minimum depth depends on where you live along the Wasatch Front.
 - **Clay.** A lot of Utah County has clay soil that swells when wet and shrinks when dry, which can move a shallow footing.
 - **Slopes.** Hillside lots in places like Traverse Mountain, Eagle Mountain and the Pleasant Grove foothills often need tall posts and footings at very different elevations.
 - **Rock and fill.** New subdivisions often have compacted fill, and older lots can hit cobble or rock.
 
-Whichever footing you use, it has to be designed for the actual load and soil, and inspected.
+Whichever footing you use, it has to be designed for the actual load and soil.
 
 ## How ground screws compare to concrete
 

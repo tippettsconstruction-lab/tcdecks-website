@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
     <p>Free estimates over the phone, and <a href="/financing">financing up to $65,000</a> through Wisetack. Call Levi or send a few details and we'll get back to you with a ballpark.</p>
     <div class="btn-row">
       <a class="btn btn-dark" href="/contact">Get a Free Estimate</a>
+      {business.bookingUrl && <a class="btn btn-ghost" href="/schedule-estimate">Pick a Call Time</a>}
       <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
     </div>
   </div>
@@ -68,6 +69,7 @@ const year = new Date().getFullYear();
   .head { font-weight: 700; color: #fff; }
   ul { list-style: none; padding: 0; margin: 0 0 0.6rem; display: grid; gap: 6px; }
   ul.two { grid-template-columns: 1fr 1fr; }
-  .small { font-size: 0.85rem; }
+  .site-footer .small { font-size: 0.85rem; color: var(--silver); }
+  .legal a { text-decoration: underline; }
   .legal { border-top: 1px solid #2c2f33; margin-top: 28px; padding-top: 16px; font-size: 0.85rem; }
 </style>

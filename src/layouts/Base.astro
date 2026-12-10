@@ -52,6 +52,7 @@ const localBusiness = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={business.name} />
@@ -78,6 +79,8 @@ const localBusiness = {
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[href^="tel:"]');
             if (a) gtag('event', 'phone_call_click', { link_url: a.href, page_path: location.pathname });
+            var b = e.target.closest && e.target.closest('a[href="/schedule-estimate"], a[data-booking]');
+            if (b) gtag('event', 'schedule_call_click', { link_url: b.href, page_path: location.pathname });
           });
           document.addEventListener('submit', function (e) {
             var f = e.target;

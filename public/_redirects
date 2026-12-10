@@ -5,6 +5,11 @@ http://www.utahdeckbuilders.com/*  https://www.tcdecksutah.com/:splat  301!
 https://www.utahdeckbuilders.com/*  https://www.tcdecksutah.com/:splat  301!
 https://brilliant-heliotrope-ee7437.netlify.app/*  https://www.tcdecksutah.com/:splat  301!
 
+# Short Google review link for cards, texts and truck decals (302 so it can change)
+/review   https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+/reviews  https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+/Review   https://g.page/r/CWdqhYzY8qqMEBE/review  302!
+
 # Old site pages
 /sitemap.xml  /sitemap-0.xml  200
 /home/highland  /service-areas/highland  301
@@ -195,3 +200,6 @@ https://brilliant-heliotrope-ee7437.netlify.app/*  https://www.tcdecksutah.com/:
 /blog/how-built-in-seating-transforms-decks-in-alpine-homes  /service-areas/alpine  301
 /blog/designing-the-perfect-outdoor-entertainment-space-in-highland  /service-areas/highland  301
 /blog/how-multi-level-decks-in-highland-add-function-and-style  /service-areas/highland  301
+
+# Typed URL with no index page
+/projects  /project-showcase  301

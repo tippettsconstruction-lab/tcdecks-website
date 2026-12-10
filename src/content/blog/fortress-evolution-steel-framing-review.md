@@ -1,7 +1,7 @@
 ---
 title: "Fortress Evolution Steel Framing Review: Pros, Cons and Who It's For"
 metaTitle: "Fortress Evolution Steel Framing Review | TC Decks"
-description: "An honest review of Fortress Evolution steel deck framing from a Utah Pro Installer: real benefits, real downsides, what it adds to the price, and when wood is fine."
+description: "An honest Fortress Evolution steel framing review from a Utah Pro Installer: real pros, real downsides, what it adds to the price, and when wood is fine."
 date: 2026-12-09
 image: "/images/ideas/steel-frame-second-story-deck-1600.webp"
 ---
