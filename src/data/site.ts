@@ -14,6 +14,9 @@ export const business = {
   hours: 'Mon–Sat, 7am–8pm',
   hoursSchema: ['Mo-Sa 07:00-20:00'],
   rating: { value: 4.9, count: 49 },
+  // Shown as "Now booking new builds for ..." on contact, thank-you and estimate pages. Update by hand
+  // (for example 'April 2027'). Empty = the line is hidden.
+  bookingFor: '',
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag.
   gaId: 'G-FDHC2FZT0R',
   social: {

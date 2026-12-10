@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbSchema } from '../lib/schema';
+
+// Grouped by the five questions every deck buyer asks ("They Ask, You Answer" Big 5).
+// Posts are listed by slug; pages by path. A post can sit in more than one group.
+const groups = [
+  {
+    id: 'cost', title: 'Cost', q: 'How much does a deck cost?',
+    pages: [
+      { href: '/how-much-does-a-deck-cost-in-utah', title: 'How much does a deck cost in Utah? (pricing guide)' },
+      { href: '/deck-cost-estimator', title: 'Deck cost estimator' },
+      { href: '/financing', title: 'Deck financing through Wisetack' },
+    ],
+    posts: ['is-higher-end-pvc-decking-worth-it', 'best-time-to-build-a-deck-in-utah'],
+  },
+  {
+    id: 'problems', title: 'Problems and fears', q: 'What could go wrong?',
+    pages: [{ href: '/is-tc-decks-right-for-you', title: 'Is TC Decks right for you? (who we\'re not a fit for)' }],
+    posts: ['what-can-go-wrong-on-a-deck-build', 'deck-building-mistakes-to-avoid-in-utah', 'does-composite-decking-get-hot-in-the-utah-sun', 'signs-your-deck-needs-to-be-replaced-a-guide-to-maintaining-your-outdoor-oasis', 'is-flashing-tape-worth-it-on-wood-framed-decks'],
+  },
+  {
+    id: 'compare', title: 'Comparisons', q: 'This or that: which is better for me?',
+    pages: [{ href: '/deck-material-quiz', title: 'Which decking is right for me? (quiz)' }],
+    posts: ['comparing-timbertech-trex-and-deckorators-composite-decking', 'composite-vs-pvc-decking', 'steel-vs-wood-vs-oc-lumber-deck-framing', 'wood-vs-composite-performance-in-utahs-weather', 'covered-deck-vs-pergola', 'deck-vs-patio-in-utah'],
+  },
+  {
+    id: 'reviews', title: 'Reviews', q: 'What do others honestly say?',
+    pages: [{ href: '/testimonials', title: 'TC Decks customer reviews' }],
+    posts: ['timbertech-decking-review', 'trex-decking-review', 'fortress-evolution-steel-framing-review', 'oc-lumber-glas-powered-lumber-for-decks'],
+  },
+  {
+    id: 'best', title: 'Best', q: 'What\'s the best option for me?',
+    pages: [],
+    posts: ['best-deck-builders-in-utah-county', 'best-decking-for-utahs-climate', 'best-decking-and-framing-for-pool-decks-in-utah', 'how-to-choose-a-deck-builder-in-utah'],
+  },
+];
+const all = await getCollection('blog');
+const bySlug = new Map(all.map((p) => [p.id, p]));
+const used = new Set(groups.flatMap((g) => g.posts));
+const more = all.filter((p) => !used.has(p.id)).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+<Base
+  title="Deck Learning Center: Cost, Problems, Comparisons | TC Decks"
+  description="Honest answers to the five big questions about building a deck in Utah: cost, what can go wrong, comparisons, reviews and the best options for you."
+  schema={[breadcrumbSchema([{ name: 'Learning center', path: '/learning-center' }])]}
+>
+  <PageHero
+    eyebrow="Learning center"
+    title="Everything you'd ask a deck builder, answered"
+    lead="Most people have the same five questions before they build a deck. We answer all of them here, including the ones most builders avoid."
+    crumbs={[{ name: 'Learning center', path: '/learning-center' }]}
+  >
+    <nav class="jump" aria-label="Topics">{groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</nav>
+  </PageHero>
+
+  {groups.map((g, i) => (
+    <section id={g.id} class:list={['section', { alt: i % 2 === 1 }]}>
+      <div class="wrap">
+        <p class="eyebrow">{i + 1}. {g.title}</p>
+        <h2>{g.q}</h2>
+        <div class="grid grid-3">
+          {g.pages.map((p) => <a class="card link-card" href={p.href}><strong>{p.title}</strong></a>)}
+          {g.posts.map((s) => bySlug.get(s)).filter(Boolean).map((p) => (
+            <a class="card link-card" href={`/blog/${p!.id}`}><strong>{p!.data.title}</strong><span>{p!.data.description}</span></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Design ideas and more guides</h2>
+      <ul>{more.map((p) => <li><a href={`/blog/${p.id}`}>{p.data.title}</a></li>)}</ul>
+      <p>Ready to talk? <a href="/before-your-estimate">See what to read before your estimate call</a> or <a href="/contact">get a free estimate</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .jump a { border: 1px solid currentColor; border-radius: 999px; padding: .3rem .8rem; text-decoration: none; color: inherit; font-weight: 600; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--accent); font-weight: 800; margin: 0; }
+  .link-card { display: grid; gap: .4rem; text-decoration: none; color: inherit; }
+  .link-card span { color: var(--ink-soft); font-size: .92rem; }
+  .link-card:hover strong { text-decoration: underline; }
+</style>

@@ -10,7 +10,9 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf()
   description="Practical advice on deck materials, costs, design and maintenance for Utah County homeowners, from a local deck builder."
   schema={[breadcrumbSchema([{ name: 'Blog', path: '/blog' }])]}
 >
-  <PageHero eyebrow="Blog" title="Deck guides for Utah homeowners" crumbs={[{ name: 'Blog', path: '/blog' }]} />
+  <PageHero eyebrow="Blog" title="Deck guides for Utah homeowners" lead="Looking for answers by topic? The learning center groups every guide by cost, problems, comparisons, reviews and best picks." crumbs={[{ name: 'Blog', path: '/blog' }]}>
+    <div class="btn-row"><a class="btn btn-primary" href="/learning-center">Open the learning center</a></div>
+  </PageHero>
   <section class="section">
     <div class="wrap grid grid-2">
       {posts.map((p) => (

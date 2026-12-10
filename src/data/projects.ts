@@ -369,10 +369,10 @@ export const projects: Project[] = [
     photos: [
       roof('3d-rendering-covered-deck-4', '3D rendering of a covered second-story deck with stairs and white railing'),
       roof('3d-rendering-covered-deck-2', '3D design of a covered deck roof attached to the house'),
-      roof('covered-deck-roof-framing-1', 'TC Decks crew framing a new roof over a second-story deck'),
+      roof('covered-deck-roof-framing-1', 'Framing a new roof over a second-story deck'),
       roof('covered-deck-roof-framing-side', 'Side view of deck roof rafters and support beams during framing'),
       roof('covered-deck-roof-framed', 'Finished deck roof framing with the TC Decks trailer in the driveway'),
-      roof('deck-roof-shingle-install-3', 'Crew installing shingles on the new deck roof with mountain views'),
+      roof('deck-roof-shingle-install-3', 'Installing shingles on the new deck roof with mountain views'),
     ],
   },
   {

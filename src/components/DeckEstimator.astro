@@ -1,0 +1,330 @@
+---
+// Five-step photo estimator. Prices come from src/data/pricing.ts (our own proposals).
+// The result step shows the range first (no form needed), then offers a short estimate
+// form that posts to the same Netlify "estimate" form with the choices in `design`.
+// GA4 events: estimator_start, estimator_step, estimator_complete (plus generate_lead from Base).
+import Photo from './Photo.astro';
+import { estimator as e } from '../data/pricing';
+import { business, cities } from '../data/site';
+const wisetack = 'https://wisetack.us/#/97z1eyt/prequalify';
+const steps = ['Size', 'Height', 'Decking', 'Frame & railing', 'Extras'];
+---
+<div class="dce" data-dce>
+  <div class="dce-progress" aria-hidden="true">
+    {steps.map((s, i) => <span class="dce-dot" data-dot={i}><b>{i + 1}</b><em>{s}</em></span>)}
+  </div>
+  <p class="dce-count small" aria-live="polite"><span data-count>Step 1 of 5</span></p>
+
+  <form class="dce-form" data-dce-form onsubmit="return false">
+    <fieldset class="dce-step" data-step="0">
+      <legend>How big is the deck you have in mind?</legend>
+      <p class="small">Pick the closest size. A two-car garage is about 400 sq ft.</p>
+      <div class="dce-opts sizes">
+        {e.sizes.map((o, i) => (
+          <label class="opt">
+            <input type="radio" name="size" value={o.id} checked={i === 1} />
+            <span class="opt-body">
+              <span class="size-box" style={`--s:${Math.sqrt(o.area / 650)}`} aria-hidden="true"></span>
+              <strong>{o.label}</strong><span class="note">{o.note}</span>
+            </span>
+          </label>
+        ))}
+        <label class="opt exact">
+          <input type="radio" name="size" value="exact" />
+          <span class="opt-body">
+            <strong>I know my size</strong>
+            <span class="exact-row">
+              <input type="number" name="w" value="16" min="4" max="100" inputmode="decimal" aria-label="Width in feet" /> ×
+              <input type="number" name="d" value="20" min="4" max="60" inputmode="decimal" aria-label="Depth in feet" /> ft
+            </span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="dce-step" data-step="1">
+      <legend>How high off the ground?</legend>
+      <div class="dce-opts photos">
+        {e.base.map((o, i) => (
+          <label class="opt">
+            <input type="radio" name="base" value={o.id} checked={i === 1} />
+            <span class="opt-body"><Photo src={o.photo} alt={`${o.label} deck built by TC Decks`} sizes="(min-width: 900px) 260px, 50vw" /><strong>{o.label}</strong><span class="note">{o.note}</span></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="dce-step" data-step="2">
+      <legend>Which decking level?</legend>
+      <p class="small">All three are TimberTech composite with hidden fasteners. Higher levels add richer color and texture.</p>
+      <div class="dce-opts photos">
+        {e.boards.map((o, i) => (
+          <label class="opt">
+            <input type="radio" name="boards" value={o.id} checked={i === 0} />
+            <span class="opt-body"><Photo src={o.photo} alt={`${o.note} decking`} sizes="(min-width: 900px) 260px, 50vw" /><strong>{o.label}</strong><span class="note">{o.note}</span></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="dce-step" data-step="3">
+      <legend>Framing and railing</legend>
+      <p class="sub">Framing</p>
+      <div class="dce-opts two">
+        {e.framing.map((o, i) => (
+          <label class="opt">
+            <input type="radio" name="framing" value={o.id} checked={i === 0} />
+            <span class="opt-body"><strong>{o.label}</strong><span class="note">{o.note}</span></span>
+          </label>
+        ))}
+      </div>
+      <div data-rail-block>
+        <p class="sub">Railing</p>
+        <div class="dce-opts photos two">
+          {e.railing.map((o, i) => (
+            <label class="opt">
+              <input type="radio" name="railing" value={o.id} checked={i === 0} />
+              <span class="opt-body"><Photo src={o.photo} alt={`${o.label} deck railing`} sizes="(min-width: 900px) 360px, 50vw" /><strong>{o.label}</strong><span class="note">{o.note}</span></span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="dce-step" data-step="4">
+      <legend>Any extras?</legend>
+      <p class="sub">Shade</p>
+      <div class="dce-opts covers">
+        {e.covers.map((o, i) => (
+          <label class="opt">
+            <input type="radio" name="cover" value={o.id} checked={i === 0} />
+            <span class="opt-body">
+              {o.photo ? <Photo src={o.photo} alt={`${o.label} over a TC Decks deck`} sizes="(min-width: 900px) 200px, 50vw" /> : <span class="photo ph" aria-hidden="true">{o.id === 'none' ? '☀' : '≡'}</span>}
+              <strong>{o.label}</strong><span class="note">{o.note}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="dce-opts two" data-share hidden>
+        {e.coverShare.map((o, i) => (
+          <label class="opt slim"><input type="radio" name="share" value={o.id} checked={i === 0} /><span class="opt-body"><strong>Cover {o.label.toLowerCase()}</strong></span></label>
+        ))}
+      </div>
+      <p class="sub">Add-ons</p>
+      <div class="dce-opts two">
+        <label class="opt slim"><input type="checkbox" name="lighting" /><span class="opt-body"><strong>Deck lighting</strong><span class="note">Post caps, stair and rail lights</span></span></label>
+        <label class="opt slim" data-drain><input type="checkbox" name="drainage" /><span class="opt-body"><strong>Dry space underneath</strong><span class="note">Trex RainEscape drainage</span></span></label>
+        <label class="opt slim"><span class="opt-body"><strong>Extra stair sets</strong>
+          <select name="extraStairs" aria-label="Extra stair sets"><option value="0">None</option><option value="1">1</option><option value="2">2</option></select></span></label>
+      </div>
+    </fieldset>
+  </form>
+
+    <div class="dce-step result" data-step="5" tabindex="-1">
+      <p class="eyebrow">Your ballpark range</p>
+      <p class="dce-total" data-total>–</p>
+      <ul class="dce-lines" data-lines></ul>
+      <p class="small">Includes footings, framing, hidden fasteners, one set of stairs, cleanup and our 7-year workmanship warranty. Built from our 2025–2026 proposals. Your site and design set the final price.</p>
+      <div class="dce-send">
+        <h3>Want your exact price?</h3>
+        <p class="small">Send this estimate and we'll call you for a free phone estimate. No sales pitch.</p>
+        <form name="estimate" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company" class="dce-lead" data-dce-lead>
+          <input type="hidden" name="form-name" value="estimate" />
+          <p class="hidden"><label>Leave blank <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+          <input type="hidden" name="form_seconds" />
+          <input type="hidden" name="design" />
+          <input type="hidden" name="project" value="New deck" />
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9\(\)\-+. ]{10,}" title="Please enter a 10-digit phone number" required /></label>
+          <label>Email <span class="opt-tag">(optional)</span><input name="email" type="email" autocomplete="email" /></label>
+          <label>City<select name="city">{cities.map((c) => <option>{c.name}</option>)}<option>Other</option></select></label>
+          <button class="btn btn-primary" type="submit">Send Me This Estimate</button>
+        </form>
+        <p class="small">Prefer to talk? Call <a href={business.phoneHref}>{business.phone}</a>. Or <a href={wisetack} target="_blank" rel="noopener">see monthly payment options</a> with Wisetack financing up to $65,000.</p>
+      </div>
+    </div>
+
+    <div class="dce-nav">
+      <button type="button" class="btn btn-ghost" data-back>Back</button>
+      <button type="button" class="btn btn-primary" data-next>Next</button>
+      <button type="button" class="btn btn-ghost" data-restart hidden>Start over</button>
+    </div>
+  <script type="application/json" data-dce-data set:html={JSON.stringify(e)} />
+</div>
+
+<style>
+  .dce { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; max-width: 980px; }
+  .dce-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .dce-dot { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--ink-soft); border-top: 4px solid var(--surface); padding-top: 6px; min-width: 0; }
+  .dce-dot b { display: none; }
+  .dce-dot em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dce-dot.done, .dce-dot.on { border-color: var(--accent); color: var(--ink); }
+  .dce-dot.on em { font-weight: 700; }
+  @media (max-width: 600px) { .dce-dot em { display: none; } .dce-dot b { display: block; } }
+  .dce-count { margin: 8px 0 0; }
+  .dce-step { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+  .dce.js .dce-step { display: none; }
+  .dce.js .dce-step.on { display: block; }
+  .dce-step legend { font-size: 1.35rem; font-weight: 800; padding: 0; margin-bottom: 6px; }
+  .sub { font-weight: 700; margin: 14px 0 6px; }
+  .dce-opts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 8px; }
+  .dce-opts.photos { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .dce-opts.two { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .opt { position: relative; cursor: pointer; display: block; min-width: 0; }
+  .opt > input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opt-body { display: flex; flex-direction: column; gap: 4px; height: 100%; border: 2px solid var(--line); border-radius: var(--radius); padding: 10px; transition: border-color .15s, box-shadow .15s; }
+  .opt:hover .opt-body { border-color: var(--silver); }
+  .opt > input:checked + .opt-body { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(208, 18, 27, 0.15); }
+  .opt > input:focus-visible + .opt-body { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .opt-body .photo { margin-bottom: 6px; aspect-ratio: 4 / 3; }
+  .photo.ph { display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: #fff; padding: 0; }
+  .note { color: var(--ink-soft); font-size: 0.88rem; }
+  .size-box { display: block; width: calc(var(--s) * 64px); aspect-ratio: 4 / 3; background: var(--surface); border: 2px solid var(--ink-soft); border-radius: 4px; margin: 4px 0 8px; }
+  .opt.exact { z-index: 1; }
+  .exact-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; position: relative; z-index: 2; }
+  .exact-row input { width: 4.2rem; }
+  .opt.slim select { margin-top: 6px; position: relative; z-index: 2; width: 100%; }
+  .dce [hidden] { display: none !important; }
+  .dce-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .dce-nav .btn { cursor: pointer; }
+  .dce:not(.js) .dce-nav { display: none; }
+  .dce:not(.js) .dce-step.result { display: none; }
+  .dce-total { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 800; margin: 0; line-height: 1.1; }
+  .dce-lines { padding-left: 1.1rem; margin: 10px 0; }
+  .dce-send { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .dce-send h3 { margin: 0 0 4px; }
+  .dce-lead { display: grid; gap: 10px 14px; margin: 12px 0; }
+  @media (min-width: 640px) { .dce-lead { grid-template-columns: 1fr 1fr; } .dce-lead .btn { grid-column: 1 / -1; justify-self: start; } }
+  .dce-lead label { display: flex; flex-direction: column; font-weight: 600; min-width: 0; }
+  .dce-lead input, .dce-lead select { width: 100%; }
+  .dce-lead .btn { border: 0; cursor: pointer; font-size: 1rem; }
+  .opt-tag { font-weight: 400; color: var(--ink-soft); }
+</style>
+
+<script>
+  type R = { low: number; high: number };
+  type Opt = { id: string; label: string; note: string; r: R };
+  type Data = {
+    sizes: { id: string; label: string; area: number }[];
+    base: Opt[]; boards: Opt[]; framing: Opt[]; railing: Opt[]; covers: Opt[];
+    coverShare: { id: string; label: string; share: number }[];
+    extraStairs: R; lighting: R; drainage: R;
+  };
+  const gtag = (...a: unknown[]) => { const g = (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag; if (g) g(...a); };
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-dce]').forEach((root) => {
+    const data = JSON.parse(root.querySelector('[data-dce-data]')?.textContent || '{}') as Data;
+    const form = root.querySelector<HTMLFormElement>('[data-dce-form]')!;
+    const lead = root.querySelector<HTMLFormElement>('[data-dce-lead]')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('.dce-step')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const restart = root.querySelector<HTMLButtonElement>('[data-restart]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const last = steps.length - 1;
+    let at = 0, started = false, summary = '';
+    root.classList.add('js');
+
+    const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement | null)?.value ?? '';
+    const checked = (n: string) => !!(form.elements.namedItem(n) as HTMLInputElement | null)?.checked;
+    const pick = (opts: Opt[], id: string) => opts.find((o) => o.id === id) ?? opts[0];
+
+    const calc = () => {
+      const sizeId = val('size');
+      const area = sizeId === 'exact'
+        ? Math.round(Math.max(4, Number(val('w')) || 0) * Math.max(4, Number(val('d')) || 0))
+        : (data.sizes.find((s) => s.id === sizeId) ?? data.sizes[1]).area;
+      const base = pick(data.base, val('base'));
+      const boards = pick(data.boards, val('boards'));
+      const frame = pick(data.framing, val('framing'));
+      const rail = pick(data.railing, val('railing'));
+      const cover = pick(data.covers, val('cover'));
+      const share = data.coverShare.find((s) => s.id === val('share'))?.share ?? 0.5;
+      const coverArea = Math.round(area * share);
+      const stairs = Number(val('extraStairs')) || 0;
+      const rows: [string, R, number][] = [
+        [`About ${area} sq ft, ${base.label.toLowerCase()}`, base.r, area],
+        [`TimberTech ${boards.label} decking (${boards.note.replace('TimberTech ', '')})`, boards.r, area],
+        [frame.label, frame.r, area],
+        [`${rail.label} railing`, rail.r, base.id === 'low' ? 0 : area],
+        [`${cover.label} over about ${coverArea} sq ft`, cover.r, cover.id === 'none' ? 0 : coverArea],
+        [`${stairs} extra stair set${stairs === 1 ? '' : 's'}`, data.extraStairs, stairs],
+      ];
+      if (checked('lighting')) rows.push(['Lighting package', data.lighting, 1]);
+      if (checked('drainage') && base.id === 'high') rows.push(['RainEscape under-deck drainage', data.drainage, 1]);
+      const used = rows.filter(([, , q]) => q > 0);
+      const lo = Math.floor(used.reduce((s, [, r, q]) => s + r.low * q, 0) / 500) * 500;
+      const hi = Math.ceil(used.reduce((s, [, r, q]) => s + r.high * q, 0) / 500) * 500;
+      root.querySelector('[data-total]')!.textContent = `${usd(lo)}–${usd(hi)}`;
+      const ul = root.querySelector('[data-lines]')!;
+      ul.innerHTML = '';
+      used.forEach(([label]) => { const li = document.createElement('li'); li.textContent = label; ul.append(li); });
+      summary = `Deck cost estimator: ${usd(lo)}–${usd(hi)} for ${used.map(([l]) => l).join('; ')}`;
+      (lead.elements.namedItem('design') as HTMLInputElement).value = summary;
+      return { lo, hi, area };
+    };
+
+    const sync = () => {
+      const base = val('base');
+      (root.querySelector('[data-rail-block]') as HTMLElement).hidden = base === 'low';
+      (root.querySelector('[data-drain]') as HTMLElement).hidden = base !== 'high';
+      (root.querySelector('[data-share]') as HTMLElement).hidden = val('cover') === 'none';
+    };
+
+    const show = (i: number) => {
+      at = Math.max(0, Math.min(last, i));
+      steps.forEach((s, k) => s.classList.toggle('on', k === at));
+      dots.forEach((d, k) => { d.classList.toggle('on', k === at); d.classList.toggle('done', k < at); });
+      back.hidden = at === 0;
+      next.hidden = at === last;
+      restart.hidden = at !== last;
+      next.textContent = at === last - 1 ? 'See My Price' : 'Next';
+      count.textContent = at === last ? 'Your estimate' : `Step ${at + 1} of ${last}`;
+      sync();
+      if (at === last) {
+        const { lo, hi, area } = calc();
+        gtag('event', 'estimator_complete', { value: Math.round((lo + hi) / 2), currency: 'USD', deck_area: area, page_path: location.pathname });
+      } else if (started) {
+        gtag('event', 'estimator_step', { step: at + 1, page_path: location.pathname });
+      }
+    };
+
+    // Clicking the width/depth boxes selects "I know my size".
+    root.querySelectorAll<HTMLInputElement>('.exact-row input').forEach((inp) => inp.addEventListener('focus', () => {
+      const r = root.querySelector<HTMLInputElement>('input[name="size"][value="exact"]'); if (r) r.checked = true;
+    }));
+    form.addEventListener('change', () => {
+      if (!started) { started = true; gtag('event', 'estimator_start', { page_path: location.pathname }); }
+      sync();
+      if (at === last) calc();
+    });
+    const scrollTop = () => { const y = root.getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'smooth' }); };
+    next.addEventListener('click', () => {
+      if (!started) { started = true; gtag('event', 'estimator_start', { page_path: location.pathname }); }
+      show(at + 1); scrollTop();
+      if (at === last) steps[last].focus({ preventScroll: true });
+    });
+    back.addEventListener('click', () => { show(at - 1); scrollTop(); });
+    restart.addEventListener('click', () => { form.reset(); started = false; show(0); scrollTop(); });
+
+    // Seconds on the page before sending; the spam check treats a missing or tiny value as a bot.
+    lead.addEventListener('submit', () => {
+      const t = lead.elements.namedItem('form_seconds') as HTMLInputElement | null;
+      if (t) t.value = String(Math.round(performance.now() / 1000));
+      calc();
+    });
+    // Other estimate forms on the same page also carry the estimator result if it was used.
+    document.querySelectorAll<HTMLFormElement>('form[name="estimate"]').forEach((qf) => {
+      if (qf === lead) return;
+      qf.addEventListener('submit', () => {
+        const d = qf.elements.namedItem('design') as HTMLInputElement | null;
+        if (d && !d.value && started) { calc(); d.value = summary; }
+        const t = qf.elements.namedItem('form_seconds') as HTMLInputElement | null;
+        if (t && !t.value) t.value = String(Math.round(performance.now() / 1000));
+      }, true);
+    });
+    show(0);
+  });
+</script>

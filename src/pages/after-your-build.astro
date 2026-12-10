@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faqs from '../components/Faqs.astro';
+import { business } from '../data/site';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const faqs = [
+  { q: 'How do I clean my composite or PVC deck?', a: 'Sweep it often, and wash it a couple of times a year with warm water, mild soap and a soft brush. Rinse well. Follow your board maker\'s care guide for anything stubborn.' },
+  { q: 'Can I use a metal shovel or ice melt?', a: 'Use a plastic shovel, and push along the boards, not across them. Before using ice melt, check your board maker\'s care guide; many allow calcium chloride. Rinse any ice melt off in spring.' },
+  { q: 'Who do I call if something seems wrong?', a: `Call TC Decks at ${business.phone}. We built it, so we come look. If it turns out to be a product issue, we help you work with the manufacturer.` },
+  { q: 'Is my deck still under warranty?', a: 'Every deck we build carries our 7-year workmanship warranty from the date we finish, plus the manufacturer warranties for your boards, railing and framing.' },
+];
+---
+<Base
+  title="After Your Deck Build: Care, Warranty and Support | TC Decks"
+  description="For TC Decks customers: how to care for your composite deck in Utah, how to make a warranty request, and who to call. Help when you need it, no hunting."
+  schema={[breadcrumbSchema([{ name: 'After your build', path: '/after-your-build' }]), faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="For our customers"
+    title="After your build"
+    lead="Your deck is done. Here's how to keep it looking new, what your warranty covers, and how to reach us if you ever need anything."
+    crumbs={[{ name: 'After your build', path: '/after-your-build' }]}
+  >
+    <div class="btn-row">
+      <a class="btn btn-primary" href={business.phoneHref}>Call {business.phone}</a>
+      <a class="btn btn-ghost" href="#request">Send a warranty request</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>Season by season</h2>
+        <h3>Spring</h3>
+        <ul>
+          <li>Wash the deck with warm water, mild soap and a soft brush, then rinse.</li>
+          <li>Rinse off any winter ice melt and clear leaves from between boards.</li>
+          <li>Check that lights come on and that any drainage under the deck is flowing.</li>
+        </ul>
+        <h3>Summer</h3>
+        <ul>
+          <li>Use mats or pads under grills, planters and hot tub steps.</li>
+          <li>Lift furniture instead of dragging it. Any synthetic board can scratch.</li>
+          <li>Keep grease and sunscreen spills from sitting; wipe them up soon.</li>
+        </ul>
+        <h3>Fall</h3>
+        <ul>
+          <li>Sweep leaves and pine needles often so they don't stain or trap water.</li>
+          <li>Clear gutters above the deck and the drains of any under-deck system.</li>
+        </ul>
+        <h3>Winter</h3>
+        <ul>
+          <li>Use a plastic shovel, pushing along the boards.</li>
+          <li>Leave a thin layer of snow rather than scraping to bare boards.</li>
+          <li>More tips in our <a href="/blog/winter-deck-care-guide-for-saratoga-springs-homeowners">winter deck care guide</a>.</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h2>Your warranty, in plain words</h2>
+        <p><strong>Our 7-year workmanship warranty</strong> covers how we built your deck: footings, framing, decking, stairs, railing and the lights we installed. <a href="/warranty">Read the full warranty</a>.</p>
+        <p><strong>Manufacturer warranties</strong> cover the products themselves, such as boards that fade or stain beyond what the warranty allows. Coverage varies by product line. Because we're a certified Pro Installer, qualifying projects can include labor as well as material.</p>
+        <h2>Product care guides</h2>
+        <p>Your board, railing and framing makers each publish care and cleaning guides. Search their site for your exact product line, or ask us and we'll send you the right one:</p>
+        <ul>
+          <li>TimberTech, Trex or Deckorators decking</li>
+          <li>Fortress railing and steel framing</li>
+          <li>OC Lumber framing</li>
+        </ul>
+        <h2 id="request">Send a warranty or service request</h2>
+        <p>Call <a href={business.phoneHref}>{business.phone}</a> ({business.hours}), or use our <a href="/contact">contact form</a> and choose your project details. Helpful to include:</p>
+        <ul class="check-list">
+          <li>Your name and the city of the deck</li>
+          <li>Roughly when we built it</li>
+          <li>What you're seeing, and a couple of photos</li>
+        </ul>
+        <p>Love your deck? A <a href="https://g.page/r/CWdqhYzY8qqMEBE/review" target="_blank" rel="noopener">Google review</a> helps other Utah homeowners find a builder they can trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <Faqs faqs={faqs} />
+    </div>
+  </section>
+</Base>

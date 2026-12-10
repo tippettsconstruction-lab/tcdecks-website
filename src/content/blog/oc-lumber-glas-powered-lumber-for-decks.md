@@ -6,7 +6,7 @@ date: 2026-10-11
 image: "/images/projects/highland-legacy-pecan-covered/highland-covered-deck-timbertech-legacy-pecan-gable-roof-1600.webp"
 ---
 
-For most of deck building history, the choice for framing was simple: wood or, more recently, steel. OC Lumber from Owens Corning adds a third option. TC Decks is a member of the OC Pro Build Team, so we get to work with it directly. Here's what it is and where it fits.
+For most of deck building history, the choice for framing was simple: wood or, more recently, steel. OC Lumber from Owens Corning adds a third option. Owens Corning hand-selected Levi for its OC Pro Build Team, so we've worked with it closely. Here's what it is and where it fits.
 
 ## What OC Lumber is
 
@@ -30,7 +30,7 @@ The right choice depends on the deck, the design and the site. We'll walk you th
 
 ## About the OC Pro Build Team
 
-The OC Pro Build Team is a group of builders Owens Corning works with on OC Lumber. Levi has been out to Gulfport on an OC Lumber Pro Builder trip, and we keep up with how the product is used and installed.
+The OC Pro Build Team is a small group of builders hand-selected by Owens Corning to work with and help introduce OC Lumber. Being chosen is an honor. It's a builder program, not a crew: your deck is built by TC Decks, with Levi on the job. Levi has been out to Gulfport on an OC Lumber Pro Builder trip, and we keep up with how the product is used and installed.
 
 ## Learn more
 

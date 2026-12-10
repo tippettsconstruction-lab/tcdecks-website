@@ -5,6 +5,7 @@ import QuoteForm from '../components/QuoteForm.astro';
 import { business } from '../data/site';
 import Faqs from '../components/Faqs.astro';
 import MapEmbed from '../components/MapEmbed.astro';
+import BookingStatus from '../components/BookingStatus.astro';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
 
 const faqs = [
@@ -24,6 +25,7 @@ const faqs = [
     <div class="wrap grid grid-2">
       <QuoteForm />
       <div>
+        <BookingStatus />
         <h2>Prefer to call?</h2>
         <p class="big"><a href={business.phoneHref}>{business.phone}</a></p>
         <p><strong>Hours:</strong> {business.hours}</p>
@@ -42,7 +44,7 @@ const faqs = [
         <li><strong>Phone estimate.</strong> We call you back, talk through your ideas and give you a ballpark.</li>
         <li><strong>Site visit.</strong> If it's a good fit, we come out to measure and look at your yard, access and height.</li>
         <li><strong>Proposal and 3D design.</strong> Once your job is booked, you get a 3D rendering of your new deck on your home.</li>
-        <li><strong>Build.</strong> Levi and the crew build your deck, then walk it with you at the end. Every deck carries our 7-year workmanship warranty.</li>
+        <li><strong>Build.</strong> Levi builds your deck himself, with a few trusted laborers on bigger jobs, then walk it with you at the end. Every deck carries our 7-year workmanship warranty.</li>
       </ol>
       <h2>Helpful to have ready</h2>
       <ul class="check-list">
@@ -51,7 +53,7 @@ const faqs = [
         <li>Extras such as a <a href="/covered-decks">roof</a>, <a href="/hot-tub-decks">hot tub</a>, lighting or stairs</li>
         <li>A few photos of the area, if it's easy</li>
       </ul>
-      <p>Thinking about payments? See <a href="/financing">financing through Wisetack</a>.</p>
+      <p>Thinking about payments? See <a href="/financing">financing through Wisetack</a>. Want to prepare? Here's <a href="/before-your-estimate">what to read before your estimate call</a>, and an honest look at <a href="/is-tc-decks-right-for-you">whether we're the right builder for you</a>.</p>
       <Faqs faqs={faqs} />
     </div>
   </section>

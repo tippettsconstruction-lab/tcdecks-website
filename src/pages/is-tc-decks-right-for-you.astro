@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Faqs from '../components/Faqs.astro';
+import { business } from '../data/site';
+import { typicalProject, smallestProject, fmtRange } from '../data/pricing';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+
+const faqs = [
+  { q: 'What is the smallest project TC Decks takes on?', a: `Small decks and landings usually run ${fmtRange(smallestProject)}. Most of our projects land between ${fmtRange(typicalProject)}. If your budget is well under that, we are probably not the right builder, and we will tell you so on the first call.` },
+  { q: 'Do you resurface an existing deck?', a: 'No. We build new decks and full tear-out rebuilds, frame and all. Putting new boards on an old frame hides the part of the deck that usually fails first, so we do not do it.' },
+  { q: 'Do you build outside Utah County and Salt Lake County?', a: 'We build along the Wasatch Front in Utah County and Salt Lake County. For mountain or cabin projects outside that area, call us and we will tell you honestly whether it makes sense.' },
+  { q: 'What if I am not sure we are a fit?', a: `Call ${business.phone} or send a request. A phone estimate is free, and we would rather tell you early than waste your time.` },
+];
+---
+<Base
+  title="Is TC Decks the Right Deck Builder for You? | Utah"
+  description="Who TC Decks is a great fit for, and who should hire someone else. An honest look at budgets, project types and service area before you call."
+  schema={[breadcrumbSchema([{ name: 'Is TC Decks right for you?', path: '/is-tc-decks-right-for-you' }]), faqSchema(faqs)]}
+>
+  <PageHero
+    eyebrow="Honest fit check"
+    title="Is TC Decks the right builder for you?"
+    lead="We're not the right deck builder for everyone, and that's okay. Here's who we do our best work for, and when you'd be better off hiring someone else."
+    crumbs={[{ name: 'Is TC Decks right for you?', path: '/is-tc-decks-right-for-you' }]}
+  />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>We're a great fit if you...</h2>
+        <ul class="check-list">
+          <li><strong>Want a new deck or a full rebuild.</strong> We build new decks and tear old ones out down to the footings, then build again from the ground up.</li>
+          <li><strong>Care about how long it lasts.</strong> We build with <a href="/composite-decks">composite and PVC boards</a> and frames that don't rot, like <a href="/steel-deck-framing">Fortress steel</a> and <a href="/oc-lumber">OC Lumber</a>, or wood framing protected with G-Tape.</li>
+          <li><strong>Want the owner on your job.</strong> Levi builds your deck himself, with a few trusted laborers on bigger jobs. He's there from the first call to the final walkthrough.</li>
+          <li><strong>Have a budget in a realistic range.</strong> Most of our projects land between {fmtRange(typicalProject)}. See the <a href="/how-much-does-a-deck-cost-in-utah">deck pricing guide</a> for what drives the price.</li>
+          <li><strong>Live in Utah County or Salt Lake County.</strong> See our <a href="/service-areas">service areas</a>.</li>
+          <li><strong>Want a warranty that means something.</strong> Every deck carries our <a href="/warranty">7-year workmanship warranty</a>, plus manufacturer coverage.</li>
+        </ul>
+      </div>
+      <Photo src="/images/ideas/cascading-wrap-around-deck-stairs" alt="Composite deck with wraparound stairs built by TC Decks in Utah" />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap prose">
+      <h2>We're probably not the right fit if you...</h2>
+      <ul class="no-list">
+        <li><strong>Need a small fix or new boards on an old frame.</strong> We don't resurface decks or patch existing ones. If the frame is worn out, we'll talk about a <a href="/deck-replacement">full tear-out and rebuild</a>, but for a quick fix another contractor will serve you better.</li>
+        <li><strong>Are shopping for the lowest bid.</strong> We're rarely the cheapest quote. Our price includes footings, a protected frame, hidden fasteners and a long warranty. If price is the only factor, read <a href="/blog/how-to-choose-a-deck-builder-in-utah">how to choose a deck builder</a> first so you can compare bids fairly.</li>
+        <li><strong>Have a budget under about {fmtRange({ low: smallestProject.low, high: smallestProject.low })}.</strong> Even our smallest decks and landings usually run {fmtRange(smallestProject)}.</li>
+        <li><strong>Want a bare pressure-treated wood deck to keep costs down.</strong> We build with composite and PVC decking. A builder who specializes in wood decks will likely give you a better price.</li>
+        <li><strong>Need it built next week.</strong> Good builders book out. Plan ahead, especially for spring and summer. See <a href="/blog/best-time-to-build-a-deck-in-utah">the best time to build a deck in Utah</a>.</li>
+        <li><strong>Live outside the Wasatch Front.</strong> We build in Utah County and Salt Lake County.</li>
+      </ul>
+      <p>If you're in the second list, no hard feelings. We'll happily point you in a better direction when you call.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Still deciding?</h2>
+      <p>These tools help you answer the big questions on your own, before you ever talk to us:</p>
+      <ul>
+        <li><a href="/deck-cost-estimator">Deck cost estimator</a> and the <a href="/how-much-does-a-deck-cost-in-utah">pricing guide</a>: what a deck like yours usually costs</li>
+        <li><a href="/deck-material-quiz">Which decking is right for me?</a> A 1-minute quiz on boards and framing</li>
+        <li><a href="/deck-planner">Deck Planner</a>: sketch your deck's size, shape and colors</li>
+        <li><a href="/learning-center">Learning center</a>: honest answers on cost, problems, comparisons and reviews</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
+        <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
+      </div>
+      <Faqs faqs={faqs} />
+    </div>
+  </section>
+</Base>
+<style>
+  .no-list { list-style: none; padding: 0; }
+  .no-list li { padding-left: 1.6rem; position: relative; margin-bottom: 0.7rem; }
+  .no-list li::before { content: '✕'; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+</style>

@@ -47,7 +47,7 @@ A replacement is a chance to fix what wore out the first time:
 
 - **Composite or PVC decking** instead of wood, so there's no more sanding, staining and splinters. We lead with TimberTech.
 - **Steel framing** from Fortress Evolution, which won't rot or warp, or wood framing protected with G-Tape.
-- **Owens Corning [OC Lumber](/oc-lumber),** a Glas-Powered composite building material that is wood-free, rust-free and rot-proof. We're on the Owens Corning OC Pro Build Team.
+- **Owens Corning [OC Lumber](/oc-lumber),** a Glas-Powered composite building material that is wood-free, rust-free and rot-proof. Levi is a member of Owens Corning's OC Pro Build Team.
 - **Ground screw footings** from American Ground Screw that hold up well in clay and frost.
 - **New railing** that meets current code, such as Fortress FE26 steel, glass or cable.
 
