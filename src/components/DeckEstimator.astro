@@ -224,7 +224,7 @@ const steps = ['Size', 'Height', 'Decking', 'Frame & railing', 'Extras'];
     const restart = root.querySelector<HTMLButtonElement>('[data-restart]')!;
     const count = root.querySelector<HTMLElement>('[data-count]')!;
     const last = steps.length - 1;
-    let at = 0, started = false, summary = '';
+    let at = 0, started = false, completed = false, summary = '';
     root.classList.add('js');
 
     const val = (n: string) => (form.elements.namedItem(n) as RadioNodeList | HTMLInputElement | null)?.value ?? '';
@@ -284,8 +284,12 @@ const steps = ['Size', 'Height', 'Decking', 'Frame & railing', 'Extras'];
       count.textContent = at === last ? 'Your estimate' : `Step ${at + 1} of ${last}`;
       sync();
       if (at === last) {
-        const { lo, hi, area } = calc();
-        gtag('event', 'estimator_complete', { value: Math.round((lo + hi) / 2), currency: 'USD', deck_area: area, page_path: location.pathname });
+        // Count one completion per run, even if they go back and forth on the result step.
+        if (!completed) {
+          completed = true;
+          const { lo, hi, area } = calc();
+          gtag('event', 'estimator_complete', { value: Math.round((lo + hi) / 2), currency: 'USD', deck_area: area, page_path: location.pathname });
+        }
       } else if (started) {
         gtag('event', 'estimator_step', { step: at + 1, page_path: location.pathname });
       }
@@ -307,7 +311,7 @@ const steps = ['Size', 'Height', 'Decking', 'Frame & railing', 'Extras'];
       if (at === last) steps[last].focus({ preventScroll: true });
     });
     back.addEventListener('click', () => { show(at - 1); scrollTop(); });
-    restart.addEventListener('click', () => { form.reset(); started = false; show(0); scrollTop(); });
+    restart.addEventListener('click', () => { form.reset(); started = false; completed = false; show(0); scrollTop(); });
 
     // Seconds on the page before sending; the spam check treats a missing or tiny value as a bot.
     lead.addEventListener('submit', () => {
