@@ -19,6 +19,7 @@ const faqs = [
   { q: 'Does this replace your own warranty?', a: 'No. You get the manufacturer coverage on top of our own 7-year workmanship warranty.' },
   { q: 'Can I pick any brand?', a: 'Yes. We will tell you what we would choose for your project and why, but we install all four brands and will help you compare them.' },
 ];
+import LogoStrip from '../components/LogoStrip.astro';
 ---
 <Base
   title="Certified Pro Installer: TimberTech, Trex & More | TC Decks"
@@ -48,7 +49,8 @@ const faqs = [
   </section>
   <section class="section alt">
     <div class="wrap">
-      <h2>Brands we're certified to install</h2>
+      <LogoStrip />
+      <h2 style="margin-top:32px">Brands we're certified to install</h2>
       <div class="grid brands">
         {brands.map((b) => (
           <div class="card">

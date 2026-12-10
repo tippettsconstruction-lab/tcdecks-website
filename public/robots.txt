@@ -18,3 +18,6 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://www.tcdecksutah.com/sitemap-index.xml
+
+# Summary for AI assistants: https://www.tcdecksutah.com/llms.txt
+# Agent manifest: https://www.tcdecksutah.com/.well-known/agents.json

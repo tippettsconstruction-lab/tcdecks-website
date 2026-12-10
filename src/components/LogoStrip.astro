@@ -1,0 +1,35 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { partners } from '../data/partners';
+
+interface Props { heading?: string; }
+const { heading } = Astro.props;
+const dir = path.join(process.cwd(), 'public/images/brand/partners');
+const logoFor = (key: string) => ['svg', 'webp', 'png'].map((ext) => `${key}.${ext}`).find((f) => fs.existsSync(path.join(dir, f)));
+const items = partners.map((p) => ({ ...p, logo: logoFor(p.key) }));
+---
+<div class="logo-strip">
+  {heading && <p class="eyebrow">{heading}</p>}
+  <ul>
+    {items.map((p) => (
+      <li>
+        <a href={p.href} title={p.name}>
+          {p.logo
+            ? <img src={`/images/brand/partners/${p.logo}`} alt={p.name} loading="lazy" decoding="async" height="56" />
+            : <span class="text-badge" aria-label={p.name}><strong>{p.badge}</strong>{p.sub && <small>{p.sub}</small>}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<style>
+  .logo-strip ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 28px; }
+  .logo-strip .eyebrow { text-align: center; }
+  .logo-strip a { display: block; text-decoration: none; color: var(--dark); }
+  .logo-strip img { display: block; height: 56px; width: auto; max-width: 180px; object-fit: contain; }
+  .text-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 130px; height: 64px; padding: 6px 14px; border: 2px solid var(--line); border-radius: 10px; background: #fff; line-height: 1.15; }
+  .text-badge strong { font-size: 1.1rem; letter-spacing: 0.01em; }
+  .text-badge small { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+  .logo-strip a:hover .text-badge { border-color: var(--accent); }
+</style>
