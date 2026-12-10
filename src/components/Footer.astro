@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
     <p>Free estimates over the phone, and <a href="/financing">financing up to $65,000</a> through Wisetack. Call Levi or send a few details and we'll get back to you with a ballpark.</p>
     <div class="btn-row">
       <a class="btn btn-dark" href="/contact">Get a Free Estimate</a>
+      {business.bookingUrl && <a class="btn btn-ghost" href="/schedule-estimate">Pick a Call Time</a>}
       <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
     </div>
   </div>

@@ -6,6 +6,15 @@ import { business } from '../data/site';
 ---
 <Base title="Thanks! | TC Decks" description="Your estimate request was sent." noindex>
   <PageHero title="Thanks, we got your request" lead={`Levi will call you soon to talk through your project and give you a free estimate. If it's urgent, call ${business.phone}.`} />
+  {business.bookingUrl && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Want to pick the time?</h2>
+        <p>Choose a time for your estimate call and Levi will call you then, so you don't miss each other.</p>
+        <p><a class="btn btn-primary" href="/schedule-estimate">Schedule My Call</a></p>
+      </div>
+    </section>
+  )}
   <section class="section">
     <div class="wrap prose">
       <BookingStatus />
