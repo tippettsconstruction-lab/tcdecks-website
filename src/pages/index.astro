@@ -6,9 +6,11 @@ import Reviews from '../components/Reviews.astro';
 import Faqs from '../components/Faqs.astro';
 import { business, cities, brands, yearsInBusiness } from '../data/site';
 import { faqSchema } from '../lib/schema';
+import { typicalProject, costTable, fmtRange } from '../data/pricing';
+const stdPerSqFt = costTable.find((r) => r.item.startsWith('New TimberTech deck'))!.range;
 
 const faqs = [
-  { q: 'How much does a new deck cost?', a: 'It depends mostly on size, height, material and add-ons like railing, stairs and pergolas. Call or send us your project details and we’ll give you a free estimate over the phone.' },
+  { q: 'How much does a new deck cost?', a: `Half of our recent new decks and full rebuilds came in between ${fmtRange(typicalProject)}, or about ${fmtRange(stdPerSqFt)} per square foot for a standard TimberTech deck with railing and stairs. Size, height, materials and add-ons like covers move the price. Try our online deck cost estimator for a ballpark, or call for a free phone estimate.` },
   { q: 'Can I see my deck before it is built?', a: 'Yes. Once your project is booked, we create a 3D design of your deck on your home so you can see the layout, colors and railing before construction starts.' },
   { q: 'What warranty do you offer?', a: 'Every deck includes a 7-year workmanship warranty, on top of the manufacturer warranty for your decking and railing. Because we are a certified Pro Installer for TimberTech, Trex, Deckorators and Fortress, that manufacturer coverage can include labor as well as material.' },
 ];
@@ -146,6 +148,24 @@ const faqs = [
     </div>
   </section>
 
+  <section class="section est-teaser">
+    <div class="wrap grid grid-2">
+      <div>
+        <p class="eyebrow">Instant estimate</p>
+        <h2>What will my deck cost?</h2>
+        <p>Answer five quick questions about size, height, decking, railing and extras, and see a ballpark price in about a minute. The numbers come from our own recent proposals, and you don't need to give us your contact info to see them.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/deck-cost-estimator">Get My Instant Estimate</a><a class="btn btn-ghost" href="/how-much-does-a-deck-cost-in-utah">See Our Pricing</a></div>
+      </div>
+      <a class="mock" href="/deck-cost-estimator" aria-label="Open the deck cost estimator">
+        <span class="mock-steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <span class="mock-label">Your ballpark range</span>
+        <span class="mock-total">{fmtRange({ low: 19000, high: 26000 })}</span>
+        <span class="mock-lines">About 320 sq ft, standard height<br />TimberTech Good decking<br />Fortress aluminum railing</span>
+        <span class="mock-note">Example: a 16 × 20 ft deck with railing and stairs</span>
+      </a>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap grid grid-2">
       <div>
@@ -201,6 +221,15 @@ const faqs = [
   .cta-band h2 { color: #fff; margin-bottom: 0.4rem; }
   .cta-band p { color: rgba(255,255,255,0.85); margin: 0; max-width: 40rem; }
   .cta-band .btn-ghost { color: #fff; }
+  .est-teaser .grid { align-items: center; }
+  .mock { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; color: var(--ink); text-decoration: none; }
+  .mock:hover { border-color: var(--accent); }
+  .mock-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .mock-steps i { height: 4px; background: var(--accent); border-radius: 2px; }
+  .mock-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-weight: 700; }
+  .mock-total { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; line-height: 1.1; }
+  .mock-lines { color: var(--ink-soft); line-height: 1.6; }
+  .mock-note { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
 </style>
 
 <script>
