@@ -40,7 +40,7 @@ import LogoStrip from '../components/LogoStrip.astro';
       <div>
         <p class="eyebrow">Wasatch Front deck builder since {business.founded}</p>
         <h1>Utah County Deck Builder: Custom Decks Built for Utah Weather</h1>
-        <p class="lead">TC Decks designs and builds composite decks, pergolas and porches across Saratoga Springs, Lehi, Eagle Mountain and the rest of Utah County, plus Draper, Herriman and southern Salt Lake County. Estimates are free, every booked project gets a 3D design, and Levi runs your project from the first call to the final walkthrough.</p>
+        <p class="lead">TC Decks designs and builds composite decks, pergolas and porches across Saratoga Springs, Lehi, Eagle Mountain and the rest of Utah County, plus Draper, Herriman and southern Salt Lake County.<span class="lead-more"> Estimates are free, every booked project gets a 3D design, and Levi runs your project from the first call to the final walkthrough.</span></p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/contact">Get a Free Estimate</a>
           <a class="btn btn-ghost" href={business.phoneHref}>Call {business.phone}</a>
@@ -205,6 +205,13 @@ import LogoStrip from '../components/LogoStrip.astro';
   .hero-video video.playing { opacity: 1; }
   .hero-shade { background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.15) 100%); }
   @media (max-width: 899px) { .hero-shade { background: rgba(0,0,0,0.6); } }
+  /* Phones: shorter intro and tighter spacing so the estimate button shows on the first screen. */
+  @media (max-width: 599px) {
+    .home-hero { padding: 32px 0 40px; min-height: 0; }
+    .home-hero h1 { font-size: 1.75rem; }
+    .home-hero .lead { font-size: 1rem; margin-bottom: 1rem; }
+    .home-hero .lead-more { display: none; }
+  }
   .hero-content { position: relative; }
   .hero-content > div { max-width: 40rem; }
   .home-hero h1 { color: #fff; }
