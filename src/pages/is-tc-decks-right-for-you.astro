@@ -4,11 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import Faqs from '../components/Faqs.astro';
 import { business } from '../data/site';
-import { typicalProject, smallestProject, fmtRange } from '../data/pricing';
+import { typicalProject, fmtRange } from '../data/pricing';
 import { breadcrumbSchema, faqSchema } from '../lib/schema';
 
 const faqs = [
-  { q: 'What is the smallest project TC Decks takes on?', a: `Small decks and landings usually run ${fmtRange(smallestProject)}. Most of our projects land between ${fmtRange(typicalProject)}. If your budget is well under that, we are probably not the right builder, and we will tell you so on the first call.` },
   { q: 'Do you resurface an existing deck?', a: 'No. We build new decks and full tear-out rebuilds, frame and all. Putting new boards on an old frame hides the part of the deck that usually fails first, so we do not do it.' },
   { q: 'Do you build outside Utah County and Salt Lake County?', a: 'We build along the Wasatch Front in Utah County and Salt Lake County. For mountain or cabin projects outside that area, call us and we will tell you honestly whether it makes sense.' },
   { q: 'What if I am not sure we are a fit?', a: `Call ${business.phone} or send a request. A phone estimate is free, and we would rather tell you early than waste your time.` },
@@ -49,7 +48,6 @@ const faqs = [
       <ul class="no-list">
         <li><strong>Need a small fix or new boards on an old frame.</strong> We don't resurface decks or patch existing ones. If the frame is worn out, we'll talk about a <a href="/deck-replacement">full tear-out and rebuild</a>, but for a quick fix another contractor will serve you better.</li>
         <li><strong>Are shopping for the lowest bid.</strong> We're rarely the cheapest quote. Our price includes footings, a protected frame, hidden fasteners and a long warranty. If price is the only factor, read <a href="/blog/how-to-choose-a-deck-builder-in-utah">how to choose a deck builder</a> first so you can compare bids fairly.</li>
-        <li><strong>Have a budget under about {fmtRange({ low: smallestProject.low, high: smallestProject.low })}.</strong> Even our smallest decks and landings usually run {fmtRange(smallestProject)}.</li>
         <li><strong>Want a bare pressure-treated wood deck to keep costs down.</strong> We build with composite and PVC decking. A builder who specializes in wood decks will likely give you a better price.</li>
         <li><strong>Need it built next week.</strong> Good builders book out. Plan ahead, especially for spring and summer. See <a href="/blog/best-time-to-build-a-deck-in-utah">the best time to build a deck in Utah</a>.</li>
         <li><strong>Live outside the Wasatch Front.</strong> We build in Utah County and Salt Lake County.</li>
