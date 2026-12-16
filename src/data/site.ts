@@ -16,7 +16,7 @@ export const business = {
   rating: { value: 4.9, count: 49 },
   // Shown as "Now booking new builds for ..." on contact, thank-you and estimate pages. Update by hand
   // (for example 'April 2027'). Empty = the line is hidden.
-  bookingFor: '',
+  bookingFor: 'February 2027',
   // Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty = no analytics tag.
   gaId: 'G-FDHC2FZT0R',
   // Google Calendar appointment schedule for free phone estimates. Paste the booking page's
